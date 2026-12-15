@@ -23,6 +23,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1950s-classic-sedan.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "114957c523e1c11ef6c09e38fa579169962f45570495e8ba6ff407846d909995",
       "size_bytes": 2012356,
@@ -34,8 +35,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1960s-luxury-sedan",
@@ -47,6 +47,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1960s-luxury-sedan.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "fb2911b372925f785c5854a2c4a44342ff2cf69b594b290f992485f60eee5a14",
       "size_bytes": 1878100,
@@ -58,8 +59,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1970s-custom-van",
@@ -71,6 +71,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1970s-custom-van.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "2da25a8667ae988f5d63fd8770da69860122eed0dbd5a97caf0a179485493bac",
       "size_bytes": 2307616,
@@ -82,8 +83,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1980s-boxy-sedan",
@@ -95,6 +95,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1980s-boxy-sedan.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "b5964d0333eceb1c3388382fce8bc650c0cc7add3df2a7767340946fe75a04cb",
       "size_bytes": 1885544,
@@ -106,8 +107,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1980s-square-body-pickup",
@@ -119,6 +119,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1980s-square-body-pickup.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "bc55083870991a86f2d81251ee831f25cf54d3439956a03d24bfacfb147cd0e2",
       "size_bytes": 2048836,
@@ -130,8 +131,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1980s-wedge-sports-car",
@@ -143,6 +143,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1980s-wedge-sports-car.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "a12c984d955249836216c57f84e3d44b603810c452439e5929aac48a5d52b800",
       "size_bytes": 1791092,
@@ -154,8 +155,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1990s-boxy-suv",
@@ -167,6 +167,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1990s-boxy-suv.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "2218ac0f9f4cf47899cc1fac0c8347d83019e953def3a5e8c3c8000dbcf202b8",
       "size_bytes": 1710408,
@@ -178,8 +179,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1990s-family-sedan",
@@ -191,6 +191,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1990s-family-sedan.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "b38959c8955f5516e85ba17e65804fd142ec3411a4f53934a5436e1536fa6328",
       "size_bytes": 1791052,
@@ -202,8 +203,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1990s-luxury-sedan",
@@ -215,6 +215,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1990s-luxury-sedan.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "0880e5648b4ce7ca987e938255e621a8e7e7e15ed245cc2b9160c87740166061",
       "size_bytes": 1912248,
@@ -226,8 +227,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1990s-minivan",
@@ -239,6 +239,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1990s-minivan.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "181f30293cc97ac1d173b45e339572d502187e37de22fd1c610ee49d424b37d2",
       "size_bytes": 1507316,
@@ -250,8 +251,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "1990s-tuner-coupe",
@@ -263,6 +263,7 @@
       "preview_url": "https://mint.gg/free-3d-models/1990s-tuner-coupe.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "4f8795e45a4b268aa040fbe0890b4b78e14be8ec601c79cb5f366c64ff8f22b7",
       "size_bytes": 1946996,
@@ -274,8 +275,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "40-foot-shipping-container",
@@ -287,6 +287,7 @@
       "preview_url": "https://mint.gg/free-3d-models/40-foot-shipping-container.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "5f3d9789e8fc834825e17ec91823960900bb7ea1c3dcb37517fa234ecd7ebf9e",
       "size_bytes": 2152144,
@@ -298,8 +299,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "abandoned-apartment-building",
@@ -311,6 +311,7 @@
       "preview_url": "https://mint.gg/free-3d-models/abandoned-apartment-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "1cdf8682d3b696b14e87a973a019a7b726d836db2f576807e10a7d35c270d8cb",
       "size_bytes": 3354812,
@@ -322,8 +323,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "abandoned-brick-house",
@@ -335,6 +335,7 @@
       "preview_url": "https://mint.gg/free-3d-models/abandoned-brick-house.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "663086cbc504a32a20e40b667ddfdd6007e8f73a5fc72e49cae4633a9aeb4240",
       "size_bytes": 4338668,
@@ -346,8 +347,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "abandoned-factory-building",
@@ -359,6 +359,7 @@
       "preview_url": "https://mint.gg/free-3d-models/abandoned-factory-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "6ce70a067c40c13d2ded26fe7b29f65af70b20b94953a6d0f262f1283d80a49d",
       "size_bytes": 3980196,
@@ -370,8 +371,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "abandoned-gas-station",
@@ -383,6 +383,7 @@
       "preview_url": "https://mint.gg/free-3d-models/abandoned-gas-station.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "e860b1a55d05de8990377f4749d06ec005e795765fdbf8a28ecbcbcdabcad1b5",
       "size_bytes": 2937644,
@@ -394,8 +395,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "abandoned-hotel",
@@ -407,6 +407,7 @@
       "preview_url": "https://mint.gg/free-3d-models/abandoned-hotel.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "2c1cc60c0c502ddccfe9ffb4203b77e4487df856a0aaad79d1de604e8ec2f1c1",
       "size_bytes": 3731376,
@@ -418,8 +419,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "abandoned-shopping-mall",
@@ -431,6 +431,7 @@
       "preview_url": "https://mint.gg/free-3d-models/abandoned-shopping-mall.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "8c903c848392a050cb67371bbefd88088981308312cbf0ea810cc987eb9a3b06",
       "size_bytes": 2647080,
@@ -442,8 +443,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "abandoned-warehouse-building",
@@ -455,6 +455,7 @@
       "preview_url": "https://mint.gg/free-3d-models/abandoned-warehouse-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "af69cd413b10e1a79c7de7e634545bf8bd560215366004a09c6ba824b370ad87",
       "size_bytes": 2930660,
@@ -466,8 +467,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "alder-tree",
@@ -479,6 +479,7 @@
       "preview_url": "https://mint.gg/free-3d-models/alder-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "b040952117d698447544e7f927e77d46d83e3a8f3ecd1225467c8b71091900a4",
       "size_bytes": 3241468,
@@ -490,8 +491,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "antique-shop-storefront",
@@ -503,6 +503,7 @@
       "preview_url": "https://mint.gg/free-3d-models/antique-shop-storefront.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "cee957d67c67f959385268d01173f444c1d33dd179de65493d4cf3e8c92eb07a",
       "size_bytes": 1707116,
@@ -514,8 +515,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "apartment-tower-block",
@@ -527,6 +527,7 @@
       "preview_url": "https://mint.gg/free-3d-models/apartment-tower-block.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "72159039f100c6f9f43dfd6f522a06853b2f9c8e2bdf97266ef9dc86b20abda3",
       "size_bytes": 3795088,
@@ -538,8 +539,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "armored-black-suv",
@@ -551,6 +551,7 @@
       "preview_url": "https://mint.gg/free-3d-models/armored-black-suv.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "5f58e968479d4d9134baf745a07c2f62207b4aeab6b498dfae2913c35bf6e333",
       "size_bytes": 2117932,
@@ -562,8 +563,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "art-deco-apartment-building",
@@ -575,6 +575,7 @@
       "preview_url": "https://mint.gg/free-3d-models/art-deco-apartment-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "08d087ebf486eb41b6c0da03ee1250f845f07afdc896f1a0469a849780883803",
       "size_bytes": 1787992,
@@ -586,8 +587,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "ash-tree",
@@ -599,6 +599,7 @@
       "preview_url": "https://mint.gg/free-3d-models/ash-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "bde388c4f7d66dd66a4c73caa21cc4d2da3fcec5f92464527244a90a1033e5b6",
       "size_bytes": 3887660,
@@ -610,8 +611,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "auto-repair-garage",
@@ -623,6 +623,7 @@
       "preview_url": "https://mint.gg/free-3d-models/auto-repair-garage.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "e481688921d20066de3b1ef24a20103793db03f8b2574041f28d677cf4432759",
       "size_bytes": 1790392,
@@ -634,8 +635,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "autumn-aspen-tree",
@@ -647,6 +647,7 @@
       "preview_url": "https://mint.gg/free-3d-models/autumn-aspen-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "ff3120da1f978b96a6ff99b901adcef49decffd3fb4c3cd0107683c28db4c9ac",
       "size_bytes": 3669700,
@@ -658,8 +659,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "autumn-beech-tree",
@@ -671,6 +671,7 @@
       "preview_url": "https://mint.gg/free-3d-models/autumn-beech-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "7c2746164a546f6a50305fd39a67605a330d9ecc3e26776869eaa000843dbf7f",
       "size_bytes": 3771720,
@@ -682,8 +683,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "autumn-red-maple-tree",
@@ -695,6 +695,7 @@
       "preview_url": "https://mint.gg/free-3d-models/autumn-red-maple-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "bf419c7d1dee8fcd785deaefd4a8af7b7698a928463284cf05b9b7f3e8dceb72",
       "size_bytes": 3426144,
@@ -706,8 +707,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "bald-cypress-tree",
@@ -719,6 +719,7 @@
       "preview_url": "https://mint.gg/free-3d-models/bald-cypress-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "776889020dc6465dcfe7080f924a9f53d0e1c13a05ac000a289c27cb99ed6a4c",
       "size_bytes": 3532252,
@@ -730,8 +731,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "banyan-tree",
@@ -743,6 +743,7 @@
       "preview_url": "https://mint.gg/free-3d-models/banyan-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "24fe97143525fa8127333ffe4483ee389023c366beb81b7f05c4b195b366b091",
       "size_bytes": 3984196,
@@ -754,8 +755,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "baobab-tree",
@@ -767,6 +767,7 @@
       "preview_url": "https://mint.gg/free-3d-models/baobab-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "7221633aeb266f63a0f4a7593f48c54ba9df736522ab0b8a0f409ba91134ae5c",
       "size_bytes": 2818580,
@@ -778,8 +779,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "barber-shop-building",
@@ -791,6 +791,7 @@
       "preview_url": "https://mint.gg/free-3d-models/barber-shop-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "a04fe4de2ab43e4b60f8742eea66716dcb9f3798b8a87c9b342db7d54b48f73c",
       "size_bytes": 1956768,
@@ -802,8 +803,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "black-and-white-police-car",
@@ -815,6 +815,7 @@
       "preview_url": "https://mint.gg/free-3d-models/black-and-white-police-car.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "b9d921a9300f9b438a162316a1c68b251447e0993f55035fd258341b742dea99",
       "size_bytes": 1727360,
@@ -826,8 +827,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "black-city-taxi",
@@ -839,6 +839,7 @@
       "preview_url": "https://mint.gg/free-3d-models/black-city-taxi.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "a1a2961b792a423e90b851d6f19f3ae57431cc8d0e048d2212f4bbfdce123088",
       "size_bytes": 1993832,
@@ -850,8 +851,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "black-sedan-car",
@@ -863,6 +863,7 @@
       "preview_url": "https://mint.gg/free-3d-models/black-sedan-car.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "ed598c0e29afe7ab97c3da7d028e184c8a3886ce7146d808bba387c8a2783b1d",
       "size_bytes": 1864892,
@@ -874,8 +875,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "blank-shop-signboard",
@@ -887,6 +887,7 @@
       "preview_url": "https://mint.gg/free-3d-models/blank-shop-signboard.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "5a17233c58228a39432421da42cd08e5e57078c9bcc1efdd63c48ecb28fffc8a",
       "size_bytes": 1256244,
@@ -898,8 +899,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "blue-hatchback-car",
@@ -911,6 +911,7 @@
       "preview_url": "https://mint.gg/free-3d-models/blue-hatchback-car.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "c6101adf77792ef7932049ec9828a8a87348ee7f0d35e382fc43cfb3361f6c35",
       "size_bytes": 1681056,
@@ -922,8 +923,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "blue-pickup-truck",
@@ -935,6 +935,7 @@
       "preview_url": "https://mint.gg/free-3d-models/blue-pickup-truck.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "fe3fa88437feb5ee4e4c6a86dec94c577562d29db6a7e4cdf8a2029da0969536",
       "size_bytes": 1911972,
@@ -946,8 +947,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "blue-sports-car",
@@ -959,6 +959,7 @@
       "preview_url": "https://mint.gg/free-3d-models/blue-sports-car.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "47f312f8a06a82506844c1f9ad25b364a7e03a82ee991ae32c5be4ac24657aed",
       "size_bytes": 1820884,
@@ -970,8 +971,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "blue-spruce-tree",
@@ -983,6 +983,7 @@
       "preview_url": "https://mint.gg/free-3d-models/blue-spruce-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "b141ed8e5c0aadd5ad60c98b64584cde200da612be32c3dd37347e537ad12c2c",
       "size_bytes": 4143488,
@@ -994,8 +995,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "blue-suv",
@@ -1007,6 +1007,7 @@
       "preview_url": "https://mint.gg/free-3d-models/blue-suv.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "03946abd057ffb34d7ea4029908c938a8a9b0b878487e88735eee3a11e5e5e33",
       "size_bytes": 2000320,
@@ -1018,8 +1019,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "bookstore-storefront",
@@ -1031,6 +1031,7 @@
       "preview_url": "https://mint.gg/free-3d-models/bookstore-storefront.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "ee5b915270195609797e21fbf205a5f4dc524ccf4b26ac1d2c0806984fd269dd",
       "size_bytes": 1794912,
@@ -1042,8 +1043,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "bottle-palm-tree",
@@ -1055,6 +1055,7 @@
       "preview_url": "https://mint.gg/free-3d-models/bottle-palm-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "09c0a4fab6c1c37c2687d7321aad085e0e51a9fbbdcad4c20ca32cdd1cb88034",
       "size_bytes": 3503948,
@@ -1066,8 +1067,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "boxwood-hedge-section",
@@ -1079,6 +1079,7 @@
       "preview_url": "https://mint.gg/free-3d-models/boxwood-hedge-section.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "8ea1120992d6080b69677da383ce91a9c8c87cc6cb6f0b960f8ebe1bff4e1d82",
       "size_bytes": 2832168,
@@ -1090,8 +1091,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "brick-apartment-building",
@@ -1103,6 +1103,7 @@
       "preview_url": "https://mint.gg/free-3d-models/brick-apartment-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "37e32792098043dc54f7ea88e4b71db8e472d17a1bef71845375784ce90a1abf",
       "size_bytes": 3497704,
@@ -1114,8 +1115,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "bristlecone-pine-tree",
@@ -1127,6 +1127,7 @@
       "preview_url": "https://mint.gg/free-3d-models/bristlecone-pine-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "0b15688e9db1992056f5293f4f84b8e7075d0b0e7cd33e099e7e5ae326981950",
       "size_bytes": 3150976,
@@ -1138,8 +1139,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "bulldozer",
@@ -1151,6 +1151,7 @@
       "preview_url": "https://mint.gg/free-3d-models/bulldozer.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "0418d8114555a67c642ef06bcecc54ed182b82a0aec4c50ed00ac670b2d44e45",
       "size_bytes": 2891256,
@@ -1162,8 +1163,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "bus-stop-shelter",
@@ -1175,6 +1175,7 @@
       "preview_url": "https://mint.gg/free-3d-models/bus-stop-shelter.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "7003ac414677041b98d8e72e7a7c057ea353261fe1cb8caca9b8faccd2e937d1",
       "size_bytes": 1947916,
@@ -1186,8 +1187,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "car-mechanic-workshop",
@@ -1199,6 +1199,7 @@
       "preview_url": "https://mint.gg/free-3d-models/car-mechanic-workshop.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "162c4ff8e5032248e6195b010df8ebcd0322d66c51047ea3343285b3336f1300",
       "size_bytes": 1865368,
@@ -1210,8 +1211,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "cedar-tree",
@@ -1223,6 +1223,7 @@
       "preview_url": "https://mint.gg/free-3d-models/cedar-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "f352abbc7cc2618fc89824490117dfdea9603988f709b1639234b86ed16209ee",
       "size_bytes": 3525772,
@@ -1234,8 +1235,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "cement-factory",
@@ -1247,6 +1247,7 @@
       "preview_url": "https://mint.gg/free-3d-models/cement-factory.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "bed315138a2369c018d34b311144a7270655bed712d3ba23f85ee231dcb9250a",
       "size_bytes": 2778344,
@@ -1258,8 +1259,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "city-hall-building",
@@ -1271,6 +1271,7 @@
       "preview_url": "https://mint.gg/free-3d-models/city-hall-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "9c10e8d4f36568a331de07538cdf437864fb2ad84e286aa2d0316ea0cea1308f",
       "size_bytes": 3213108,
@@ -1282,8 +1283,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "coconut-palm-tree",
@@ -1295,6 +1295,7 @@
       "preview_url": "https://mint.gg/free-3d-models/coconut-palm-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "0d7ec0e181c5c94b5de2893368f6c65402f02a2c7dc919ca8ea80a3ad265006c",
       "size_bytes": 3628664,
@@ -1306,8 +1307,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "coffee-shop-interior",
@@ -1319,6 +1319,7 @@
       "preview_url": "https://mint.gg/free-3d-models/coffee-shop-interior.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "c4d2d827554529918af03388b155f8340a2faec44d5afc7760df17078a97e6d2",
       "size_bytes": 1393580,
@@ -1330,8 +1331,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "compact-cargo-van",
@@ -1343,6 +1343,7 @@
       "preview_url": "https://mint.gg/free-3d-models/compact-cargo-van.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "28e48e7df2bb5918cfff8d2aafd4024f975952b9313e075fec28ebbf682939f1",
       "size_bytes": 1629200,
@@ -1354,8 +1355,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "concrete-block-bench",
@@ -1367,6 +1367,7 @@
       "preview_url": "https://mint.gg/free-3d-models/concrete-block-bench.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "6ac959be4ab3b53356ef57d5617f17b0b92023951eccd98c3a85a361e9f0fbe3",
       "size_bytes": 1169432,
@@ -1378,8 +1379,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "concrete-parking-garage",
@@ -1391,6 +1391,7 @@
       "preview_url": "https://mint.gg/free-3d-models/concrete-parking-garage.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "cd9a09cd6f3ec25f648706bfb7e85b596404979269a4f8e07d15d3fbac8db3b0",
       "size_bytes": 1889840,
@@ -1402,8 +1403,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "construction-site-office-container",
@@ -1415,6 +1415,7 @@
       "preview_url": "https://mint.gg/free-3d-models/construction-site-office-container.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "08b6dc170561f1ced253e70874068b81e823b85be6274b1a7280c4e5b62dffeb",
       "size_bytes": 2044000,
@@ -1426,8 +1427,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "cork-oak-tree",
@@ -1439,6 +1439,7 @@
       "preview_url": "https://mint.gg/free-3d-models/cork-oak-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "86f5f0ffc16f2dc815f8a6f9d61b7c91090a1484d573ba35e6d02f8963e5e14f",
       "size_bytes": 3302016,
@@ -1450,8 +1451,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "cottonwood-tree",
@@ -1463,6 +1463,7 @@
       "preview_url": "https://mint.gg/free-3d-models/cottonwood-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "4c0184ec2b12c39607b6d7153733e3c97f7b120f79f2713183c7d98bf5cd3120",
       "size_bytes": 3899096,
@@ -1474,8 +1475,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "courthouse-building",
@@ -1487,6 +1487,7 @@
       "preview_url": "https://mint.gg/free-3d-models/courthouse-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "00b412d5d1cf886d813cc9dbb57436f172abe96fe592919e5596463eccae217a",
       "size_bytes": 3879348,
@@ -1498,8 +1499,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "crawler-crane",
@@ -1511,6 +1511,7 @@
       "preview_url": "https://mint.gg/free-3d-models/crawler-crane.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "dde81b7db2cbda845f6dc740de67ae6c9a89944f954c5a41b749afecc934eecd",
       "size_bytes": 2769420,
@@ -1522,8 +1523,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "crepe-myrtle-tree",
@@ -1535,6 +1535,7 @@
       "preview_url": "https://mint.gg/free-3d-models/crepe-myrtle-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "4c88c32bd3b2f9b1e0aa10aa3a46393cba327ab01425d1ecf0a8054ec62db1ab",
       "size_bytes": 3982292,
@@ -1546,8 +1547,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "curbside-collection-mailbox",
@@ -1559,6 +1559,7 @@
       "preview_url": "https://mint.gg/free-3d-models/curbside-collection-mailbox.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "1d0bc601f94a4d013af1100b88c124176f8e593756e1e823f2d567b0b4a71f92",
       "size_bytes": 1291444,
@@ -1570,8 +1571,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "cypress-tree",
@@ -1583,6 +1583,7 @@
       "preview_url": "https://mint.gg/free-3d-models/cypress-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "4393603ea5154c7a4514538fa102f5e7705c4fa33e7466620ac893cc98abfad5",
       "size_bytes": 2963896,
@@ -1594,8 +1595,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "date-palm-tree",
@@ -1607,6 +1607,7 @@
       "preview_url": "https://mint.gg/free-3d-models/date-palm-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "ec0afed5e6d6ca5857fc5e8f4db1b5413b42a05f1f11a1da1a2a0119d8f6c7c0",
       "size_bytes": 3662212,
@@ -1618,8 +1619,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "double-arm-street-lamp",
@@ -1631,6 +1631,7 @@
       "preview_url": "https://mint.gg/free-3d-models/double-arm-street-lamp.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "86f0b1e95c6566c4d6d5f2703013896f4f8fa520b313cdb293dd87f342cc0223",
       "size_bytes": 1402272,
@@ -1642,8 +1643,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "downtown-storefront-row",
@@ -1655,6 +1655,7 @@
       "preview_url": "https://mint.gg/free-3d-models/downtown-storefront-row.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "a905b19dafcb8206e47d269e3e9fcce3ae2343c3f457950a99de63eb796a673e",
       "size_bytes": 2331128,
@@ -1666,8 +1667,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "drooping-willow-tree",
@@ -1679,6 +1679,7 @@
       "preview_url": "https://mint.gg/free-3d-models/drooping-willow-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "9a0100b43759d61f30baf0f82addfc487a30e7393093cf810244e1e2da7e9e14",
       "size_bytes": 4511928,
@@ -1690,8 +1691,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "dump-truck",
@@ -1703,6 +1703,7 @@
       "preview_url": "https://mint.gg/free-3d-models/dump-truck.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "5b84b589fd88414e267f6c6f70818c4b2ccc576e15e8e5fc6fe1a20b3d935335",
       "size_bytes": 1950244,
@@ -1714,8 +1715,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "electric-taxi-car",
@@ -1727,6 +1727,7 @@
       "preview_url": "https://mint.gg/free-3d-models/electric-taxi-car.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "39f2fa356914f190438dfe4bc408b4f8b409516e7a706dd3d8d041367b83440d",
       "size_bytes": 1871056,
@@ -1738,8 +1739,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "eucalyptus-tree",
@@ -1751,6 +1751,7 @@
       "preview_url": "https://mint.gg/free-3d-models/eucalyptus-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "6b53a7888061bd83ccbb7facc0fe19748302e2b769788453c43fae03a1f29b8e",
       "size_bytes": 3317560,
@@ -1762,8 +1763,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "european-police-car",
@@ -1775,6 +1775,7 @@
       "preview_url": "https://mint.gg/free-3d-models/european-police-car.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "af304a6dc5b61c27564a08b6da1db000b90f36e8c6b1a433a1e70a743fe0e2d6",
       "size_bytes": 1979328,
@@ -1786,8 +1787,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "evergreen-tree",
@@ -1799,6 +1799,7 @@
       "preview_url": "https://mint.gg/free-3d-models/evergreen-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "efbb5eabfd623084bb83b006ca057803ea2796c60ec639fdbac9f31d1d22f71c",
       "size_bytes": 3190632,
@@ -1810,8 +1811,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "factory-complex-diorama",
@@ -1823,6 +1823,7 @@
       "preview_url": "https://mint.gg/free-3d-models/factory-complex-diorama.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "26e2f4b25c61d2a2d7f93bb0e9ee74dfb93e9d465126481ae2c663641aab30c3",
       "size_bytes": 2755056,
@@ -1834,8 +1835,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "fast-food-restaurant",
@@ -1847,6 +1847,7 @@
       "preview_url": "https://mint.gg/free-3d-models/fast-food-restaurant.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "fc5ca4d19e6f563b8005ecfd418c74d730484ac4860ce4feded52d4a30b495bd",
       "size_bytes": 2123244,
@@ -1858,8 +1859,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "fire-chief-suv",
@@ -1871,6 +1871,7 @@
       "preview_url": "https://mint.gg/free-3d-models/fire-chief-suv.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "f49c3d846770da3f98e62d893f40ebc932d2e543de879a3d6f29bbd7a88631c1",
       "size_bytes": 1864744,
@@ -1882,8 +1883,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "florida-stucco-house",
@@ -1895,6 +1895,7 @@
       "preview_url": "https://mint.gg/free-3d-models/florida-stucco-house.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "773ac88f433990493312d8e7c3704910892c2ffe842af863f2e28e5b0ca3beed",
       "size_bytes": 2615256,
@@ -1906,8 +1907,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "flowering-hydrangea-shrub",
@@ -1919,6 +1919,7 @@
       "preview_url": "https://mint.gg/free-3d-models/flowering-hydrangea-shrub.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "aaeb5789fe3c94c2b68e71bffce38873dc94d3e036f20e875c66ad6fa23aa36a",
       "size_bytes": 2760300,
@@ -1930,8 +1931,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "flowering-rose-bush",
@@ -1943,6 +1943,7 @@
       "preview_url": "https://mint.gg/free-3d-models/flowering-rose-bush.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "86a587753207887ff0b746559836df1a53e2b06efa206d3e5248a5af0277599b",
       "size_bytes": 2684712,
@@ -1954,8 +1955,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "forklift",
@@ -1967,6 +1967,7 @@
       "preview_url": "https://mint.gg/free-3d-models/forklift.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "fab77d65ceebd344b0b4b022af0d474216084ac02069319e9b4d79e98e150ad1",
       "size_bytes": 1902920,
@@ -1978,8 +1979,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "giant-redwood-tree",
@@ -1991,6 +1991,7 @@
       "preview_url": "https://mint.gg/free-3d-models/giant-redwood-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "22f500a85850fd88ae90e16496931e98807a29b72ff5c7dd8d057c16e87948f5",
       "size_bytes": 2177480,
@@ -2002,8 +2003,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "gray-crossover-suv",
@@ -2015,6 +2015,7 @@
       "preview_url": "https://mint.gg/free-3d-models/gray-crossover-suv.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "7c25fd9eacce1fd243f268b446086ba296400128bd85ceca126a5b162bde7077",
       "size_bytes": 1996980,
@@ -2026,8 +2027,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "green-fern-frond",
@@ -2039,6 +2039,7 @@
       "preview_url": "https://mint.gg/free-3d-models/green-fern-frond.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "95b9fdfc878555af6dad1ba8c16af9ac32abd1071992747d8139ddd84937abab",
       "size_bytes": 2696704,
@@ -2050,8 +2051,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "green-grass-clump",
@@ -2063,6 +2063,7 @@
       "preview_url": "https://mint.gg/free-3d-models/green-grass-clump.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "3b09954194e4dcf2f16d46b8bf1fb1584d4f6d1c8dacb921a32a05b2150c173d",
       "size_bytes": 2624540,
@@ -2074,8 +2075,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "hazelnut-tree",
@@ -2087,6 +2087,7 @@
       "preview_url": "https://mint.gg/free-3d-models/hazelnut-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "8c276abbe8d43179cd430f2ade3b75946e35301b24470ecbe90e9203e420ade8",
       "size_bytes": 3765400,
@@ -2098,8 +2099,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "hospital-building",
@@ -2111,6 +2111,7 @@
       "preview_url": "https://mint.gg/free-3d-models/hospital-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "18577cfbef0aa8e697d4583e03708eb5ed9aa5c8338363a3500545db293ddb72",
       "size_bytes": 2323812,
@@ -2122,8 +2123,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "italian-cypress-tree",
@@ -2135,6 +2135,7 @@
       "preview_url": "https://mint.gg/free-3d-models/italian-cypress-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "9f5ce1080a4d4a045986a5b7754382a08478445490570e985e07d9f8a06fbaf2",
       "size_bytes": 2785448,
@@ -2146,8 +2147,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "linden-tree",
@@ -2159,6 +2159,7 @@
       "preview_url": "https://mint.gg/free-3d-models/linden-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "dfbb9c543e496dd374106edd01ce8aca296bace6ce2a2254926914615e84fe26",
       "size_bytes": 3802988,
@@ -2170,8 +2171,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "mango-tree",
@@ -2183,6 +2183,7 @@
       "preview_url": "https://mint.gg/free-3d-models/mango-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "ea2ee2d810a7f1e7764ebe34b8849650fc499287db3dd43966d1ceb305c45b69",
       "size_bytes": 3184392,
@@ -2194,8 +2195,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "metal-street-trash-can",
@@ -2207,6 +2207,7 @@
       "preview_url": "https://mint.gg/free-3d-models/metal-street-trash-can.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "a23f4400c370c56b24ccf9ee77b88d091fe1d4f2817af395a1c8566251b6de21",
       "size_bytes": 1342132,
@@ -2218,8 +2219,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "metal-street-tree-guard",
@@ -2231,6 +2231,7 @@
       "preview_url": "https://mint.gg/free-3d-models/metal-street-tree-guard.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "63908884e1dd549fd104b6050ad939d181bc3c52ab97e9681c7b15f161b8d609",
       "size_bytes": 1827848,
@@ -2242,8 +2243,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "mini-excavator",
@@ -2255,6 +2255,7 @@
       "preview_url": "https://mint.gg/free-3d-models/mini-excavator.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "87add159ba35f21dab22aa2c099ddb4d23cfb45cb3e684948a8a0c52567404a1",
       "size_bytes": 2141732,
@@ -2266,8 +2267,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "mobile-crane",
@@ -2279,6 +2279,7 @@
       "preview_url": "https://mint.gg/free-3d-models/mobile-crane.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "caea53362e8c81db7233c40ac75a51a4a0811a4e2b984d02735ca735915eacc4",
       "size_bytes": 2151080,
@@ -2290,8 +2291,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "modern-led-street-light",
@@ -2303,6 +2303,7 @@
       "preview_url": "https://mint.gg/free-3d-models/modern-led-street-light.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "8077354a2c00721ccc29156a41fbcddb74561c5064d4227cb2b830293c15abd4",
       "size_bytes": 1262756,
@@ -2314,8 +2315,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "modern-office-building",
@@ -2327,6 +2327,7 @@
       "preview_url": "https://mint.gg/free-3d-models/modern-office-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "a921e261cdf239f5ad7229ecae6c03f13385695c082c4863b7cfc235bd8493df",
       "size_bytes": 2476328,
@@ -2338,8 +2339,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "olive-tree",
@@ -2351,6 +2351,7 @@
       "preview_url": "https://mint.gg/free-3d-models/olive-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "6c92b4f06af7c55b3e2e0bae1e93b6491fd8eac0f9cbdf798088ab04ccd93bab",
       "size_bytes": 3592188,
@@ -2362,8 +2363,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "outdoor-areca-palm-tree",
@@ -2375,6 +2375,7 @@
       "preview_url": "https://mint.gg/free-3d-models/outdoor-areca-palm-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "0f86fdd951175935f9982ea8618164677bf53a4a0ea4dfe4368cecb9762390c5",
       "size_bytes": 3034936,
@@ -2386,8 +2387,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "palm-tree",
@@ -2399,6 +2399,7 @@
       "preview_url": "https://mint.gg/free-3d-models/palm-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "02ff8775fc742e86dc514d2331525404cd541b4cd3ce8aed443f2046da91c203",
       "size_bytes": 3438356,
@@ -2410,8 +2411,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "pampas-grass-plant",
@@ -2423,6 +2423,7 @@
       "preview_url": "https://mint.gg/free-3d-models/pampas-grass-plant.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "dc27d267f0bb23bf96c8ac21da481fea5d1e1fcb9abbca21b8127ee87835c0e2",
       "size_bytes": 2613844,
@@ -2434,8 +2435,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "parking-boom-barrier-gate",
@@ -2447,6 +2447,7 @@
       "preview_url": "https://mint.gg/free-3d-models/parking-boom-barrier-gate.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "e3f4c30282fcd806d1315ca3b2219f9838f0cac6551018dce9331ba1b3b0f126",
       "size_bytes": 1587308,
@@ -2458,8 +2459,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "pedestrian-crossing-signal",
@@ -2471,6 +2471,7 @@
       "preview_url": "https://mint.gg/free-3d-models/pedestrian-crossing-signal.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "81d1ec615a5c2ea68ecb9e098457adc7b48fd693269a13592384268ce161652a",
       "size_bytes": 1337064,
@@ -2482,8 +2483,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "pink-azalea-bush",
@@ -2495,6 +2495,7 @@
       "preview_url": "https://mint.gg/free-3d-models/pink-azalea-bush.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "d50203d530104781b5a0263ef9bed918543bf62031c3f38ed9f79d3bc3db360f",
       "size_bytes": 3568748,
@@ -2506,8 +2507,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "pink-cherry-blossom-tree",
@@ -2519,6 +2519,7 @@
       "preview_url": "https://mint.gg/free-3d-models/pink-cherry-blossom-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "7e4fec8faeeb37f3d5de890ba0f08cf257a85340a8bd40d6068f932a2ffda43f",
       "size_bytes": 2869868,
@@ -2530,8 +2531,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "port-container-crane",
@@ -2543,6 +2543,7 @@
       "preview_url": "https://mint.gg/free-3d-models/port-container-crane.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "17bb568003444e412e62a711203af2205bf4e70458e487af3a8bbcda03e7c11f",
       "size_bytes": 2742944,
@@ -2554,8 +2555,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "post-street-clock",
@@ -2567,6 +2567,7 @@
       "preview_url": "https://mint.gg/free-3d-models/post-street-clock.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "22420f6dd00d4c891c302c0859d7aad609dc49477155b4e0892594f51c476e1c",
       "size_bytes": 1688912,
@@ -2578,8 +2579,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "railroad-crossing-signal",
@@ -2591,6 +2591,7 @@
       "preview_url": "https://mint.gg/free-3d-models/railroad-crossing-signal.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "d2893fcb4d97fb3b66886ed5ccfb5a89d79832108f0bf241602199284dc00f95",
       "size_bytes": 1917112,
@@ -2602,8 +2603,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "red-fire-hydrant",
@@ -2615,6 +2615,7 @@
       "preview_url": "https://mint.gg/free-3d-models/red-fire-hydrant.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "49f6c46a9da2cde8fcf922a126bae79eabca1395dad14283bc78256e9e8da292",
       "size_bytes": 2507116,
@@ -2626,8 +2627,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "red-octagonal-stop-sign",
@@ -2639,6 +2639,7 @@
       "preview_url": "https://mint.gg/free-3d-models/red-octagonal-stop-sign.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "acfcef596211798b327396c17cba3429075f1c696678ace732e473e08644d1e7",
       "size_bytes": 2171104,
@@ -2650,8 +2651,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "round-green-bush",
@@ -2663,6 +2663,7 @@
       "preview_url": "https://mint.gg/free-3d-models/round-green-bush.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "4f68969c8d559c699839724a00bef7e3311723c602114aaa7030f5f8d24ee5e9",
       "size_bytes": 3273828,
@@ -2674,8 +2675,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "royal-palm-tree",
@@ -2687,6 +2687,7 @@
       "preview_url": "https://mint.gg/free-3d-models/royal-palm-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "261fd8cd1dc20c39656d8ecefabf0fab138fb307f3b55f28277f9284e9338ced",
       "size_bytes": 3266676,
@@ -2698,8 +2699,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "steel-street-bollard",
@@ -2711,6 +2711,7 @@
       "preview_url": "https://mint.gg/free-3d-models/steel-street-bollard.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "2c0200510650d3344d0383d378db82a8da6948a0c8ccf29dab68c0a4d208c6ef",
       "size_bytes": 1235336,
@@ -2722,8 +2723,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "street-electrical-box",
@@ -2735,6 +2735,7 @@
       "preview_url": "https://mint.gg/free-3d-models/street-electrical-box.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "ee2a1f385e325615f0cd8584606969a608cd256ec0526651895f7988522d4320",
       "size_bytes": 1386000,
@@ -2746,8 +2747,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "supermarket-building",
@@ -2759,6 +2759,7 @@
       "preview_url": "https://mint.gg/free-3d-models/supermarket-building.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "63bba881d75a291c752d2c7a34794a803ee5daa5a943b9f16532e8638b0430e7",
       "size_bytes": 1865740,
@@ -2770,8 +2771,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "sycamore-tree",
@@ -2783,6 +2783,7 @@
       "preview_url": "https://mint.gg/free-3d-models/sycamore-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "8146d85c7d400d5dc1c2aa8bf65033c2da80f100b41a82402b04be8bc0eb2d53",
       "size_bytes": 3287940,
@@ -2794,8 +2795,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "tall-green-pine-tree",
@@ -2807,6 +2807,7 @@
       "preview_url": "https://mint.gg/free-3d-models/tall-green-pine-tree.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "d79611166925b7c9a499a02f802ecbc58fa134239cec609fc4332893c8735c7f",
       "size_bytes": 2494876,
@@ -2818,8 +2819,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "three-lamp-traffic-light",
@@ -2831,6 +2831,7 @@
       "preview_url": "https://mint.gg/free-3d-models/three-lamp-traffic-light.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "db7474c5ce9542add230a7a412e513d4bf658d5227d5094fe73017c2f7537faf",
       "size_bytes": 1582472,
@@ -2842,8 +2843,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "victorian-street-lamp",
@@ -2855,6 +2855,7 @@
       "preview_url": "https://mint.gg/free-3d-models/victorian-street-lamp.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "e7fe58043f44b8f055e450c079fc0edd37baaac265b88e33d0c2a95772bd1896",
       "size_bytes": 1909556,
@@ -2866,8 +2867,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "wheeled-trash-bin",
@@ -2879,6 +2879,7 @@
       "preview_url": "https://mint.gg/free-3d-models/wheeled-trash-bin.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "b26781e0a053fee664da3fe03acb50e30979dde99f43623ba96a80e4bb88d839",
       "size_bytes": 1179448,
@@ -2890,8 +2891,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "wooden-park-bench",
@@ -2903,6 +2903,7 @@
       "preview_url": "https://mint.gg/free-3d-models/wooden-park-bench.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "6dbb79d88d001ff8bd786792ee02789637bcd9e5b738827c83584abe06abc3ab",
       "size_bytes": 1909732,
@@ -2914,8 +2915,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     },
     {
       "id": "yellow-excavator",
@@ -2927,6 +2927,7 @@
       "preview_url": "https://mint.gg/free-3d-models/yellow-excavator.webp",
       "license": "CC0-1.0",
       "license_url": "https://mint.gg/free-3d-models",
+      "license_verified": true,
       "author": "Mint Modeler (AI-generated Mint original)",
       "sha256": "938e6a70c031fe917027496e66b2c55b596fd3e816ad2a71af8da742cd8adfad",
       "size_bytes": 2159532,
@@ -2938,8 +2939,7 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false,
-      "license_verified": true
+      "rigged": false
     }
   ],
   "acquisition_source": "Mint CC0 catalog pinned at cd7040e9998ce6d682a93c91bccd8d8107c3dc7e",
