@@ -7,9 +7,13 @@ on:
       - ".github/workflows/validate-production-assets.yml"
       - "scripts/validate_production_asset_imports.gd"
       - "scripts/production_asset_gallery.gd"
+      - "scripts/world.gd"
+      - "scripts/pbr_material_library.gd"
+      - "scripts/validate_pbr_materials.gd"
       - "scenes/production_asset_gallery.tscn"
       - "assets/production/**"
       - "production_assets/asset-manifest.json"
+      - "assets/production/pbr/**"
   workflow_dispatch:
 
 permissions:
@@ -37,3 +41,5 @@ jobs:
         run: godot --headless --path . --editor --quit
       - name: Load and instantiate every GLB
         run: godot --headless --path . --script res://scripts/validate_production_asset_imports.gd
+      - name: Validate city PBR material loading and world script parsing
+        run: godot --headless --path . --script res://scripts/validate_pbr_materials.gd
