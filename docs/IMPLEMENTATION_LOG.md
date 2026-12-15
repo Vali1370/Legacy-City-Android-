@@ -1,5 +1,14 @@
 # Implementation Log
 
+## 2026-12-15 — Police visibility, emergency lights and arrest prototype
+- Corrected police unit instantiation to use CharacterBody3D, matching the police controller's base class.
+- Added physics ray-query line-of-sight checks against world collision layer 1 and a configurable sight range.
+- Police now pursue the last known player position while sight is blocked, then stop searching after a bounded interval.
+- Added alternating red/blue emissive emergency light meshes.
+- Added proximity arrest when a police unit reaches the player with direct sight; the player and active vehicle are returned to the starting station position and the wanted state is cleared.
+- Scope note: direct steering is still not road/path navigation; there is no siren audio, arrest animation, dispatch system or advanced police tactics.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, ray-query behavior, collision layers, arrest state, visual animation and Android performance are NOT verified.
+
 ## 2026-12-15 — Wanted level and police pursuit prototype
 - Added a wanted manager with a five-star alert level, incident cooldown, status HUD and escape timer.
 - Added collision-based incident reporting from the player sedan: pedestrian impacts at sufficient speed raise a higher alert; traffic-vehicle impacts register reckless driving.
