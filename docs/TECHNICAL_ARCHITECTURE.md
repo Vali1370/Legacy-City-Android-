@@ -10,24 +10,27 @@
 - `scenes/main.tscn`: world root and procedural district creation.
 - `scenes/player.tscn`: CharacterBody3D, capsule collision, camera pivot, spring arm, camera.
 - `scenes/mobile_hud.tscn`: touch controls for movement, jump and vehicle interaction.
-- `scenes/vehicle.tscn`: starter sedan graybox with collision and drive controller.
-- `scripts/world.gd`: lighting, ground, road grid, blockout buildings, vehicle, player and HUD spawn.
+- `scenes/vehicle.tscn`: player-controlled starter sedan graybox.
+- `scenes/traffic_vehicle.tscn`: lightweight AI traffic car.
+- `scenes/pedestrian.tscn`: capsule pedestrian following a sidewalk route.
+- `scripts/world.gd`: lighting, road grid, blockout buildings, player vehicle, traffic, pedestrians, player and HUD spawn.
 - `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input.
 - `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse and braking.
+- `scripts/traffic_vehicle.gd`: lane-following patrol between district bounds.
+- `scripts/pedestrian.gd`: simple back-and-forth waypoint walking.
 
 ## Current prototype scope
-The current environment is a procedural graybox. The player can walk and jump, approach the starter sedan, enter/exit it, and drive using the movement controls. Vehicle handling is an early arcade prototype; it has no suspension, wheel physics, damage, traffic AI, or vehicle camera yet. It is not the final art pass and does not yet include pedestrians, missions, combat, police AI, persistence, or district streaming.
+The environment is still a procedural graybox. The player can walk and jump, enter/exit the starter sedan, and drive using the movement controls. Six lightweight traffic cars patrol two opposing lanes on the main north-south road. Eight capsule pedestrians walk back and forth along four sidewalk corridors. These are deterministic prototype agents, not a full traffic simulation or navigation system: they do not yet avoid obstacles, obey signals, cross at lights, react to the player, or reroute around blocked paths.
 
 ## Controls
-- Desktop: WASD / arrow keys to move or drive, Space to jump on foot, E to enter/exit the nearby car, mouse to orbit camera, Escape to release the mouse.
-- Android: lower-left directional buttons to walk/steer, lower-right jump button, ENTER / EXIT button near a car; drag in the upper screen area to orbit the camera.
+- Desktop: WASD / arrow keys to move or drive, Space to jump on foot, E to enter/exit the player car, mouse to orbit camera, Escape to release the mouse.
+- Android: lower-left directional buttons to walk/steer, lower-right jump button, ENTER / EXIT button near the player car; drag in the upper screen area to orbit the camera.
 
 ## Performance plan
-- Begin with a compact district and conservative shadow distance.
+- Keep the first slice to six traffic agents and eight pedestrians; add distance-based activation before scaling population.
 - Add visibility ranges and LODs before expanding geometry density.
-- Keep material count and draw calls under review.
-- Use texture compression and Android import presets once production assets are added.
-- Profile sustained frame time, memory and thermal behavior on the actual target phone before raising visual settings.
+- Keep material count, physics bodies and draw calls under review.
+- Profile sustained frame time, memory and thermal behavior on the actual target phone before raising population or visual settings.
 
 ## Verification status
-The repository contains source files only. Godot editor/headless validation and Android export have not yet been run in this environment. Vehicle behavior is implemented in source but remains unverified in-engine and on the target phone.
+The repository contains source files only. Godot editor/headless validation and Android export have not yet been run in this environment. Traffic and pedestrian behavior is implemented in source but remains unverified in-engine and on the target phone.
