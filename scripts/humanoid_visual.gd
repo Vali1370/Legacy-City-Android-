@@ -1,0 +1,150 @@
+extends Node3D
+## Original low-cost humanoid placeholder. Visual only; player collision stays on Player.
+
+@export var skin_color: Color = Color(0.66, 0.43, 0.31)
+@export var shirt_color: Color = Color(0.12, 0.34, 0.58)
+@export var pants_color: Color = Color(0.075, 0.105, 0.16)
+@export var shoe_color: Color = Color(0.035, 0.04, 0.05)
+
+var _left_arm: Node3D
+var _right_arm: Node3D
+var _left_leg: Node3D
+var _right_leg: Node3D
+var _torso: MeshInstance3D
+var _phase: float = 0.0
+var _character: CharacterBody3D
+
+func _ready() -> void:
+	_character = get_parent() as CharacterBody3D
+	_build_model()
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(_character):
+		return
+	var horizontal_speed := Vector2(_character.velocity.x, _character.velocity.z).length()
+	var moving := horizontal_speed > 0.18 and _character.is_on_floor()
+	var gait_speed := clampf(horizontal_speed / 4.8, 0.0, 1.35)
+	if moving:
+		_phase += delta * (7.5 + gait_speed * 3.0)
+	var stride := sin(_phase) * 0.62 * gait_speed if moving else 0.0
+	var arm_swing := sin(_phase + PI) * 0.48 * gait_speed if moving else 0.0
+	var airborne := not _character.is_on_floor()
+	var blend := minf(delta * 12.0, 1.0)
+	_left_leg.rotation.x = lerpf(_left_leg.rotation.x, stride + (0.18 if airborne else 0.0), blend)
+	_right_leg.rotation.x = lerpf(_right_leg.rotation.x, -stride + (0.18 if airborne else 0.0), blend)
+	_left_arm.rotation.x = lerpf(_left_arm.rotation.x, arm_swing - (0.5 if airborne else 0.0), blend)
+	_right_arm.rotation.x = lerpf(_right_arm.rotation.x, -arm_swing - (0.5 if airborne else 0.0), blend)
+	_torso.scale.y = lerpf(_torso.scale.y, 1.0 + (sin(_phase * 2.0) * 0.012 if not moving else 0.0), blend)
+
+func _build_model() -> void:
+	var skin := _material(skin_color)
+	var shirt := _material(shirt_color)
+	var pants := _material(pants_color)
+	var shoes := _material(shoe_color)
+	var hair := _material(Color(0.075, 0.055, 0.045))
+
+	_torso = _capsule("Torso", Vector3(0.0, 1.22, 0.0), 0.255, 0.88, shirt)
+	_capsule("Neck", Vector3(0.0, 1.72, 0.0), 0.095, 0.22, skin)
+	_sphere("Head", Vector3(0.0, 1.91, 0.0), Vector3(0.175, 0.22, 0.16), skin)
+	_sphere("Hair", Vector3(0.0, 2.055, 0.015), Vector3(0.178, 0.09, 0.165), hair)
+	_sphere("Nose", Vector3(0.0, 1.91, -0.158), Vector3(0.035, 0.045, 0.045), skin)
+
+	_left_arm = _limb_pivot("LeftArm", Vector3(-0.29, 1.55, 0.0))
+	_add_limb(_left_arm, "UpperArm", Vector3(0.0, -0.19, 0.0), 0.105, 0.48, shirt)
+	var left_elbow := Node3D.new()
+	left_elbow.position = Vector3(0.0, -0.39, 0.0)
+	_left_arm.add_child(left_elbow)
+	_add_limb(left_elbow, "Forearm", Vector3(0.0, -0.16, 0.0), 0.082, 0.39, skin)
+	_sphere_child(left_elbow, "Hand", Vector3(0.0, -0.36, 0.0), Vector3(0.075, 0.09, 0.065), skin)
+
+	_right_arm = _limb_pivot("RightArm", Vector3(0.29, 1.55, 0.0))
+	_add_limb(_right_arm, "UpperArm", Vector3(0.0, -0.19, 0.0), 0.105, 0.48, shirt)
+	var right_elbow := Node3D.new()
+	right_elbow.position = Vector3(0.0, -0.39, 0.0)
+	_right_arm.add_child(right_elbow)
+	_add_limb(right_elbow, "Forearm", Vector3(0.0, -0.16, 0.0), 0.082, 0.39, skin)
+	_sphere_child(right_elbow, "Hand", Vector3(0.0, -0.36, 0.0), Vector3(0.075, 0.09, 0.065), skin)
+
+	_left_leg = _limb_pivot("LeftLeg", Vector3(-0.135, 0.83, 0.0))
+	_add_limb(_left_leg, "Thigh", Vector3(0.0, -0.20, 0.0), 0.125, 0.48, pants)
+	var left_knee := Node3D.new()
+	left_knee.position = Vector3(0.0, -0.40, 0.0)
+	_left_leg.add_child(left_knee)
+	_add_limb(left_knee, "Shin", Vector3(0.0, -0.17, 0.0), 0.095, 0.42, pants)
+	_sphere_child(left_knee, "Shoe", Vector3(0.0, -0.37, -0.045), Vector3(0.105, 0.075, 0.17), shoes)
+
+	_right_leg = _limb_pivot("RightLeg", Vector3(0.135, 0.83, 0.0))
+	_add_limb(_right_leg, "Thigh", Vector3(0.0, -0.20, 0.0), 0.125, 0.48, pants)
+	var right_knee := Node3D.new()
+	right_knee.position = Vector3(0.0, -0.40, 0.0)
+	_right_leg.add_child(right_knee)
+	_add_limb(right_knee, "Shin", Vector3(0.0, -0.17, 0.0), 0.095, 0.42, pants)
+	_sphere_child(right_knee, "Shoe", Vector3(0.0, -0.37, -0.045), Vector3(0.105, 0.075, 0.17), shoes)
+
+func _limb_pivot(node_name: String, local_position: Vector3) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.name = node_name
+	pivot.position = local_position
+	add_child(pivot)
+	return pivot
+
+func _capsule(node_name: String, local_position: Vector3, radius: float, height: float, material: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.name = node_name
+	part.position = local_position
+	var mesh := CapsuleMesh.new()
+	mesh.radius = radius
+	mesh.height = height
+	mesh.radial_segments = 12
+	mesh.rings = 6
+	part.mesh = mesh
+	part.material_override = material
+	add_child(part)
+	return part
+
+func _add_limb(parent: Node3D, node_name: String, local_position: Vector3, radius: float, height: float, material: Material) -> void:
+	var part := MeshInstance3D.new()
+	part.name = node_name
+	part.position = local_position
+	var mesh := CapsuleMesh.new()
+	mesh.radius = radius
+	mesh.height = height
+	mesh.radial_segments = 10
+	mesh.rings = 5
+	part.mesh = mesh
+	part.material_override = material
+	parent.add_child(part)
+
+func _sphere(node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
+	var part := MeshInstance3D.new()
+	part.name = node_name
+	part.position = local_position
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	mesh.radial_segments = 12
+	mesh.rings = 8
+	part.mesh = mesh
+	part.scale = dimensions * 2.0
+	part.material_override = material
+	add_child(part)
+
+func _sphere_child(parent: Node3D, node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
+	var part := MeshInstance3D.new()
+	part.name = node_name
+	part.position = local_position
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	mesh.radial_segments = 10
+	mesh.rings = 6
+	part.mesh = mesh
+	part.scale = dimensions * 2.0
+	part.material_override = material
+	parent.add_child(part)
+
+func _material(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.86
+	return material
