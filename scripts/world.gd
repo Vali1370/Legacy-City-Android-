@@ -10,6 +10,8 @@ const MISSION_MANAGER_SCRIPT = preload("res://scripts/mission_manager.gd")
 const WANTED_MANAGER_SCRIPT = preload("res://scripts/wanted_manager.gd")
 
 var rng := RandomNumberGenerator.new()
+var building_window_transforms: Array[Transform3D] = []
+var rooftop_unit_transforms: Array[Transform3D] = []
 
 func _ready() -> void:
 	rng.seed = 73421
@@ -17,6 +19,7 @@ func _ready() -> void:
 	_create_ground()
 	_create_roads()
 	_create_city_blocks()
+	_create_city_details()
 	_spawn_player_vehicle()
 	_spawn_traffic_signal()
 	_spawn_traffic()
@@ -156,12 +159,134 @@ func _create_city_blocks() -> void:
 				color
 			)
 
+	_create_building_detail_batches()
+
 func _add_building(position_3d: Vector3, size_3d: Vector3, color: Color) -> void:
 	_add_box(self, position_3d, size_3d, color, true)
+	_collect_building_windows(position_3d, size_3d)
+	if size_3d.y > 15.0:
+		var roof_origin := position_3d + Vector3(0.0, size_3d.y * 0.5 + 0.65, 0.0)
+		rooftop_unit_transforms.append(Transform3D(Basis.from_scale(Vector3(2.2, 1.0, 1.5)), roof_origin))
 	if size_3d.y > 18.0:
 		var roof_size := Vector3(size_3d.x * 0.28, 1.2, size_3d.z * 0.28)
 		var roof_position := position_3d + Vector3(size_3d.x * 0.18, size_3d.y * 0.5 + 0.6, 0.0)
 		_add_box(self, roof_position, roof_size, color.darkened(0.22), false)
+
+
+func _collect_building_windows(center: Vector3, dimensions: Vector3) -> void:
+	var rows := clampi(floori(dimensions.y / 4.0), 1, 6)
+	var columns_z_face := clampi(floori(dimensions.x / 3.0), 2, 6)
+	var columns_x_face := clampi(floori(dimensions.z / 3.0), 2, 6)
+	for row in range(rows):
+		var y := center.y - dimensions.y * 0.5 + 2.4 + float(row) * 3.25
+		if y > center.y + dimensions.y * 0.5 - 1.0:
+			continue
+		for column in range(columns_z_face):
+			var x := center.x - dimensions.x * 0.5 + (float(column) + 0.5) * dimensions.x / float(columns_z_face)
+			for side in [-1.0, 1.0]:
+				var z := center.z + side * (dimensions.z * 0.5 + 0.065)
+				building_window_transforms.append(Transform3D(Basis.from_scale(Vector3(1.05, 1.35, 0.10)), Vector3(x, y, z)))
+		for column in range(columns_x_face):
+			var z := center.z - dimensions.z * 0.5 + (float(column) + 0.5) * dimensions.z / float(columns_x_face)
+			for side in [-1.0, 1.0]:
+				var x := center.x + side * (dimensions.x * 0.5 + 0.065)
+				var rotation := Basis(Vector3.UP, PI * 0.5)
+				var scale := Basis.from_scale(Vector3(0.10, 1.35, 1.05))
+				building_window_transforms.append(Transform3D(rotation * scale, Vector3(x, y, z)))
+
+func _create_building_detail_batches() -> void:
+	var window_mesh := BoxMesh.new()
+	window_mesh.size = Vector3.ONE
+	var window_material := StandardMaterial3D.new()
+	window_material.albedo_color = Color(0.12, 0.22, 0.29)
+	window_material.metallic = 0.28
+	window_material.roughness = 0.24
+	window_material.emission_enabled = true
+	window_material.emission = Color(0.035, 0.07, 0.10)
+	window_material.emission_energy_multiplier = 0.35
+	_add_multimesh_batch("BuildingWindows", window_mesh, window_material, building_window_transforms)
+
+	var roof_mesh := BoxMesh.new()
+	roof_mesh.size = Vector3.ONE
+	var roof_material := StandardMaterial3D.new()
+	roof_material.albedo_color = Color(0.25, 0.27, 0.28)
+	roof_material.roughness = 0.92
+	_add_multimesh_batch("RooftopHVAC", roof_mesh, roof_material, rooftop_unit_transforms)
+
+func _create_city_details() -> void:
+	var road_marking_transforms: Array[Transform3D] = []
+	for dash_index in range(-13, 14):
+		var along := float(dash_index) * 8.0
+		road_marking_transforms.append(Transform3D(Basis.from_scale(Vector3(0.14, 0.025, 3.2)), Vector3(0.0, 0.085, along)))
+		road_marking_transforms.append(Transform3D(Basis.from_scale(Vector3(3.2, 0.025, 0.14)), Vector3(along, 0.086, 0.0)))
+	var marking_mesh := BoxMesh.new()
+	marking_mesh.size = Vector3.ONE
+	var marking_material := StandardMaterial3D.new()
+	marking_material.albedo_color = Color(0.88, 0.76, 0.38)
+	marking_material.roughness = 0.8
+	_add_multimesh_batch("RoadCenterMarkings", marking_mesh, marking_material, road_marking_transforms)
+
+	var lamp_pole_transforms: Array[Transform3D] = []
+	var lamp_head_transforms: Array[Transform3D] = []
+	for side in [-1.0, 1.0]:
+		for index in range(-3, 4):
+			var z := float(index) * 32.0 + 14.0
+			var position := Vector3(side * 6.7, 0.0, z)
+			lamp_pole_transforms.append(Transform3D(Basis.from_scale(Vector3(0.13, 5.6, 0.13)), position + Vector3(0.0, 2.8, 0.0)))
+			lamp_head_transforms.append(Transform3D(Basis.from_scale(Vector3(1.15, 0.16, 0.28)), position + Vector3(-side * 0.42, 5.55, 0.0)))
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.065
+	pole_mesh.bottom_radius = 0.11
+	pole_mesh.height = 1.0
+	var pole_material := StandardMaterial3D.new()
+	pole_material.albedo_color = Color(0.12, 0.14, 0.16)
+	_add_multimesh_batch("StreetLightPoles", pole_mesh, pole_material, lamp_pole_transforms)
+	var lamp_mesh := BoxMesh.new()
+	lamp_mesh.size = Vector3.ONE
+	var lamp_material := StandardMaterial3D.new()
+	lamp_material.albedo_color = Color(0.82, 0.78, 0.60)
+	lamp_material.emission_enabled = true
+	lamp_material.emission = Color(0.45, 0.34, 0.16)
+	lamp_material.emission_energy_multiplier = 0.65
+	_add_multimesh_batch("StreetLightHeads", lamp_mesh, lamp_material, lamp_head_transforms)
+
+	var trunk_transforms: Array[Transform3D] = []
+	var canopy_transforms: Array[Transform3D] = []
+	for side in [-1.0, 1.0]:
+		for index in range(-3, 4):
+			var x := float(index) * 32.0 + 14.0
+			var base := Vector3(x, 0.0, side * 6.8)
+			trunk_transforms.append(Transform3D(Basis.from_scale(Vector3(0.32, 2.2, 0.32)), base + Vector3(0.0, 1.1, 0.0)))
+			canopy_transforms.append(Transform3D(Basis.from_scale(Vector3(2.2, 2.8, 2.2)), base + Vector3(0.0, 3.0, 0.0)))
+	var trunk_mesh := CylinderMesh.new()
+	trunk_mesh.top_radius = 0.32
+	trunk_mesh.bottom_radius = 0.42
+	trunk_mesh.height = 1.0
+	var trunk_material := StandardMaterial3D.new()
+	trunk_material.albedo_color = Color(0.25, 0.17, 0.10)
+	_add_multimesh_batch("StreetTreesTrunks", trunk_mesh, trunk_material, trunk_transforms)
+	var canopy_mesh := SphereMesh.new()
+	canopy_mesh.radius = 1.0
+	canopy_mesh.height = 2.0
+	var canopy_material := StandardMaterial3D.new()
+	canopy_material.albedo_color = Color(0.13, 0.29, 0.17)
+	canopy_material.roughness = 0.95
+	_add_multimesh_batch("StreetTreesCanopies", canopy_mesh, canopy_material, canopy_transforms)
+
+func _add_multimesh_batch(batch_name: String, mesh: Mesh, material: Material, transforms: Array[Transform3D]) -> void:
+	if transforms.is_empty():
+		return
+	var multi_mesh := MultiMesh.new()
+	multi_mesh.transform_format = MultiMesh.TRANSFORM_3D
+	multi_mesh.mesh = mesh
+	multi_mesh.instance_count = transforms.size()
+	for index in range(transforms.size()):
+		multi_mesh.set_instance_transform(index, transforms[index])
+	var instance := MultiMeshInstance3D.new()
+	instance.name = batch_name
+	instance.multimesh = multi_mesh
+	instance.material_override = material
+	add_child(instance)
 
 func _add_box(parent: Node3D, position_3d: Vector3, size_3d: Vector3, color: Color, with_collision: bool) -> void:
 	var material := StandardMaterial3D.new()
