@@ -1,5 +1,13 @@
 # Implementation Log
 
+## 2026-12-15 — Reactive pedestrian behavior prototype
+- Upgraded the generic pedestrian agents with player awareness: they pause at close range and turn toward the player, then resume their route when the player moves away.
+- Added lightweight separation steering between pedestrians to reduce crowd overlap, plus short pauses and direction changes at route endpoints.
+- Kept the signal-gated crosswalk behavior and vertical movement/gravity handling.
+- Assigned pedestrians to a dedicated collision layer while retaining collision checks against the world and other pedestrians.
+- Scope note: this is a lightweight steering prototype, not full navigation. Static obstacle pathfinding, schedules, animation blending, and advanced crowd avoidance remain future work.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, collision behavior, steering stability, scene integration and Android performance are NOT verified.
+
 ## 2026-12-15 — Procedural mission-giver NPCs
 - Added `scripts/mission_giver.gd`, which builds a lightweight character from primitive 3D meshes (torso, head, arms and legs) and displays a billboard Label3D above the character.
 - Spawned one distinct contact NPC for each of the three mission definitions. Outfit colors match the mission contact marker.
