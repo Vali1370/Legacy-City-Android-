@@ -7,13 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/production/animations/kinemiq"
 INDEX = OUT / "asset-index.json"
-RELEASE_API = "https://api.github.com/repos/Kinemiq/free-game-animations/releases/tags/v1.0"
+ARCHIVE_URL = "https://huggingface.co/datasets/Kinemiq/free-game-animations/resolve/main/KinemIQ_Free_Animations_CC0_GLB.zip"
 GLB_NAME = "KinemIQ_Free_Animations_CC0_GLB.zip"
 EXPECTED_SIZE = 2_224_141
 EXPECTED_SHA256 = "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc"
 LICENSE_URL = "https://raw.githubusercontent.com/Kinemiq/free-game-animations/main/LICENSE"
-SOURCE_URL = "https://github.com/Kinemiq/free-game-animations/releases/tag/v1.0"
-HEADERS = {"User-Agent":"LEGACY-CITY-Android-Asset-Acquirer/1.0","Accept":"application/vnd.github+json"}
+SOURCE_URL = "https://github.com/Kinemiq/free-game-animations/releases/tag/v1.0"\nARCHIVE_SOURCE_URL = "https://huggingface.co/datasets/Kinemiq/free-game-animations/resolve/main/KinemIQ_Free_Animations_CC0_GLB.zip"
+HEADERS = {"User-Agent":"LEGACY-CITY-Android-Asset-Acquirer/1.0"}
 
 def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers=HEADERS)
@@ -39,14 +39,7 @@ def parse_glb_animations(data: bytes) -> list[str]:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    release = json.loads(get(RELEASE_API).decode("utf-8"))
-    asset = next((a for a in release.get("assets",[]) if a.get("name")==GLB_NAME), None)
-    if not asset:
-        raise RuntimeError(f"Release does not contain {GLB_NAME}.")
-    if int(asset.get("size",0)) != EXPECTED_SIZE:
-        raise RuntimeError("Pinned release asset size changed; review before updating the pin.")
-    url = asset.get("browser_download_url","")
-    archive = get(url)
+    archive = get(ARCHIVE_URL)
     if len(archive) != EXPECTED_SIZE:
         raise RuntimeError(f"Archive size mismatch: {len(archive)}.")
     digest = hashlib.sha256(archive).hexdigest()
