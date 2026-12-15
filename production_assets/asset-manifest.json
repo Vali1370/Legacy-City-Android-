@@ -3917,6 +3917,639 @@
       "pose_type": "static",
       "visual_reviewed": false,
       "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-asphalt",
+      "name": "Concrete 049",
+      "category": "pbr_materials",
+      "material_role": "asphalt",
+      "source_url": "https://ambientcg.com/a/Concrete049",
+      "download_url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Concrete049/Concrete049_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "ae4a5b26f542dadea536416d72084c8c50296bbb1148802dec5a9d858cafdc77",
+          "size_bytes": 3389988
+        },
+        {
+          "file": "assets/production/pbr/Concrete049/Concrete049_2K-JPG_Color.jpg",
+          "sha256": "42d98767a1c34136c77df6a080c46323f76f3c5bc187c3b70acaf5ca22a23e4c",
+          "size_bytes": 7546038
+        },
+        {
+          "file": "assets/production/pbr/Concrete049/Concrete049_2K-JPG_Displacement.jpg",
+          "sha256": "3cf0ba0f2b0a807fb3f5f23a152471965e3ff9d3425026104f58e36c35ea56e9",
+          "size_bytes": 2533818
+        },
+        {
+          "file": "assets/production/pbr/Concrete049/Concrete049_2K-JPG_NormalDX.jpg",
+          "sha256": "daccdcf05a743a97f50832877e41abaa70cdfa47ba963f14a8873f0fe8bda1b2",
+          "size_bytes": 9082047
+        },
+        {
+          "file": "assets/production/pbr/Concrete049/Concrete049_2K-JPG_NormalGL.jpg",
+          "sha256": "788e3a06eab3b5c065cc18f9c4481ff37363fc831ba72a480f12d5f3c51876c4",
+          "size_bytes": 9070950
+        },
+        {
+          "file": "assets/production/pbr/Concrete049/Concrete049_2K-JPG_Roughness.jpg",
+          "sha256": "d121aca3a0cf4bbc092a06714e4d74a52b9a1470a2d0a8b3300b6538d0129195",
+          "size_bytes": 2956237
+        }
+      ],
+      "archive_sha256": "ecffb635133e48f16edf5c5eb173fb8cd18524bef9390e8491e0d11142363422",
+      "archive_size_bytes": 36432631,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-concrete",
+      "name": "Concrete 048",
+      "category": "pbr_materials",
+      "material_role": "concrete",
+      "source_url": "https://ambientcg.com/a/Concrete048",
+      "download_url": "https://ambientcg.com/get?file=Concrete048_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "0bec053c0c83577a305144065bc675f72a95df99dc0920dde94c8e7551e1a60a",
+          "size_bytes": 2962142
+        },
+        {
+          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_Color.jpg",
+          "sha256": "46e5f6a7670eb797ecbd6f6a45497d3cb4d9f44fac25792d9253a948bde28c9a",
+          "size_bytes": 4839090
+        },
+        {
+          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_Displacement.jpg",
+          "sha256": "0d68d47f3e324235e47cbe2d3a4085e1cb1ca79f12ce321f0e546dec1a56bc14",
+          "size_bytes": 1887023
+        },
+        {
+          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_NormalDX.jpg",
+          "sha256": "633ff847f3b9930a27ab5b5b92b4797cae283232bf52f598d616320232661751",
+          "size_bytes": 7389082
+        },
+        {
+          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_NormalGL.jpg",
+          "sha256": "b36f38f3ae9e706918616f777e5772cd00acf19cfb02de5e5431d8c42a7fbd3e",
+          "size_bytes": 7369067
+        },
+        {
+          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_Roughness.jpg",
+          "sha256": "875f1872565c8f80fed3a220e0183737b28cf9e2e79d18e26a37309f19689577",
+          "size_bytes": 3076529
+        }
+      ],
+      "archive_sha256": "c61a3e7f03c625889c7fd71351a928217a15e81ea26e6f7dda16865b2882e483",
+      "archive_size_bytes": 28990525,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-brick",
+      "name": "Bricks 113 A",
+      "category": "pbr_materials",
+      "material_role": "brick",
+      "source_url": "https://ambientcg.com/a/Bricks113A",
+      "download_url": "https://ambientcg.com/get?file=Bricks113A_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Bricks113A/Bricks113A_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "478571e0da4355498f54790a0ab8b124006a84e69f0c2517486016fede275aa8",
+          "size_bytes": 2826988
+        },
+        {
+          "file": "assets/production/pbr/Bricks113A/Bricks113A_2K-JPG_Color.jpg",
+          "sha256": "3c35d2861e5ea99cc960e300234db39c36a193a87f9b44a76ad886015bcc6257",
+          "size_bytes": 4417304
+        },
+        {
+          "file": "assets/production/pbr/Bricks113A/Bricks113A_2K-JPG_Displacement.jpg",
+          "sha256": "bd5c72d12d797bb5561ba015d599f49b772fb7636b7a6d1cff58fd983dcf73d0",
+          "size_bytes": 1453626
+        },
+        {
+          "file": "assets/production/pbr/Bricks113A/Bricks113A_2K-JPG_NormalDX.jpg",
+          "sha256": "6377eca2463d3e7625d499f8ccf285160a91de21021bb360d4a59d509a279d2e",
+          "size_bytes": 6656185
+        },
+        {
+          "file": "assets/production/pbr/Bricks113A/Bricks113A_2K-JPG_NormalGL.jpg",
+          "sha256": "1329ae7c470a6c8005d8ca6f477b946c2a60a8a02049be4538983e82851ed0af",
+          "size_bytes": 6653507
+        },
+        {
+          "file": "assets/production/pbr/Bricks113A/Bricks113A_2K-JPG_Roughness.jpg",
+          "sha256": "375ee8bc4aab87cfa32d5655232adfe40ab092953d3b6b989aac53c61885cbc3",
+          "size_bytes": 2820948
+        }
+      ],
+      "archive_sha256": "70400f039bbc58aa7b65a6f4bf921b3c75d2174a6e7b27dca167b373f9d369d5",
+      "archive_size_bytes": 26521977,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-building_facade",
+      "name": "Facade 021 A",
+      "category": "pbr_materials",
+      "material_role": "building_facade",
+      "source_url": "https://ambientcg.com/a/Facade021A",
+      "download_url": "https://ambientcg.com/get?file=Facade021A_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Facade021A/Facade021A_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "9c3fd19df9d1a03c91726944fd5f90b1b3dae9e99f12aa8018a2f02b26c00868",
+          "size_bytes": 1044965
+        },
+        {
+          "file": "assets/production/pbr/Facade021A/Facade021A_2K-JPG_Color.jpg",
+          "sha256": "2516a5bc8f0be0072c3dee1476639606d1d8fc46589a24d2d881c90469d62215",
+          "size_bytes": 3288877
+        },
+        {
+          "file": "assets/production/pbr/Facade021A/Facade021A_2K-JPG_Displacement.jpg",
+          "sha256": "01aff84a1e3c2c014ab79569ac7b23cf79d53233b8720a4b57ec98c4887b8aa1",
+          "size_bytes": 548100
+        },
+        {
+          "file": "assets/production/pbr/Facade021A/Facade021A_2K-JPG_NormalDX.jpg",
+          "sha256": "7c15fa412351eccfca5df58eed313002b36e9cdaa3f66475f24752cd33a66b48",
+          "size_bytes": 2499049
+        },
+        {
+          "file": "assets/production/pbr/Facade021A/Facade021A_2K-JPG_NormalGL.jpg",
+          "sha256": "f8cc8cd2743cc6c7da21933b2975b855dc3df7b4fcf905689e3cd038eef5c545",
+          "size_bytes": 2532245
+        },
+        {
+          "file": "assets/production/pbr/Facade021A/Facade021A_2K-JPG_Roughness.jpg",
+          "sha256": "de27f2c723668bc1e03672c920180d7813ebf94c117bd40f3f719a1aa684be63",
+          "size_bytes": 1678427
+        }
+      ],
+      "archive_sha256": "1719280dec8672c4da27746573e9b3dd91cb1243ce60adfd42773a7c29775938",
+      "archive_size_bytes": 14113149,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-sidewalk_paving",
+      "name": "Paving Stones 153",
+      "category": "pbr_materials",
+      "material_role": "sidewalk_paving",
+      "source_url": "https://ambientcg.com/a/PavingStones153",
+      "download_url": "https://ambientcg.com/get?file=PavingStones153_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/PavingStones153/PavingStones153_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "021ee764df8a5297637ee3e34ea2fe3706a179eca213932d0ebb82e41600d589",
+          "size_bytes": 1204211
+        },
+        {
+          "file": "assets/production/pbr/PavingStones153/PavingStones153_2K-JPG_Color.jpg",
+          "sha256": "d2dc5156bcbc23f307ba94e86f801174fc100213d030203231aa3ccca304acc9",
+          "size_bytes": 2827349
+        },
+        {
+          "file": "assets/production/pbr/PavingStones153/PavingStones153_2K-JPG_Displacement.jpg",
+          "sha256": "cc98f0482159046560572892085ceff1f4e3745f72d8e61ee0bf92c7b4173671",
+          "size_bytes": 793629
+        },
+        {
+          "file": "assets/production/pbr/PavingStones153/PavingStones153_2K-JPG_NormalDX.jpg",
+          "sha256": "b416c350d2105675f56868385f8abe2fa8bec8e96ea0facb28533cf1629ddd79",
+          "size_bytes": 3156983
+        },
+        {
+          "file": "assets/production/pbr/PavingStones153/PavingStones153_2K-JPG_NormalGL.jpg",
+          "sha256": "0863ca8c7b4ea9529a35a69ac669031994de75074329b39aade7ce698d580c8b",
+          "size_bytes": 3144592
+        },
+        {
+          "file": "assets/production/pbr/PavingStones153/PavingStones153_2K-JPG_Roughness.jpg",
+          "sha256": "c3d1aa01dfe88a441725e18531c4869d10ffc09618ae142fbe541ef9e84050d8",
+          "size_bytes": 1317156
+        }
+      ],
+      "archive_sha256": "401c555f643829b02cdf9f2b8fce6dd82448204be08bc8bf4deb30293f69ce7a",
+      "archive_size_bytes": 14242738,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-weathered_metal",
+      "name": "Metal 064",
+      "category": "pbr_materials",
+      "material_role": "weathered_metal",
+      "source_url": "https://ambientcg.com/a/Metal064",
+      "download_url": "https://ambientcg.com/get?file=Metal064_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Metal064/Metal064_2K-JPG_Color.jpg",
+          "sha256": "9421da91aae705e263c0db5a0be427710610a60a384799ea077a7cfd85553b13",
+          "size_bytes": 5528832
+        },
+        {
+          "file": "assets/production/pbr/Metal064/Metal064_2K-JPG_Displacement.jpg",
+          "sha256": "4dec79707bfc54352cc0f7ff7640dfa44e584fbd539e0432fc74131917c12ecc",
+          "size_bytes": 3309156
+        },
+        {
+          "file": "assets/production/pbr/Metal064/Metal064_2K-JPG_NormalDX.jpg",
+          "sha256": "9488868a4b05137c96d7aba5c8e6a48de4ab07ccf3a56921d68b8fb1b6818f53",
+          "size_bytes": 3555312
+        },
+        {
+          "file": "assets/production/pbr/Metal064/Metal064_2K-JPG_NormalGL.jpg",
+          "sha256": "fa83b360a0c7819a6580ec5112244bb4ea162334b35f749ceb9b91565a163b4c",
+          "size_bytes": 3552538
+        },
+        {
+          "file": "assets/production/pbr/Metal064/Metal064_2K-JPG_Roughness.jpg",
+          "sha256": "13b50b5cd275a59be1eb1e716fb689014e349ddd48e69d3794689aefa483d9ea",
+          "size_bytes": 3384788
+        }
+      ],
+      "archive_sha256": "f15fdf4fc0e2c99f0c0f009b3e017928f7a9707d533419f967a8654a8c38ed57",
+      "archive_size_bytes": 24034978,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-wood",
+      "name": "Wood 099",
+      "category": "pbr_materials",
+      "material_role": "wood",
+      "source_url": "https://ambientcg.com/a/Wood099",
+      "download_url": "https://ambientcg.com/get?file=Wood099_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Wood099/Wood099_2K-JPG_Color.jpg",
+          "sha256": "61cc296ca4f1c81348d6cdd780d49c32c498a5ab80683a50daa8243aec928259",
+          "size_bytes": 1644712
+        },
+        {
+          "file": "assets/production/pbr/Wood099/Wood099_2K-JPG_Displacement.jpg",
+          "sha256": "11ee005d341192e02c4a0ba3da48a49cb77fe78f30c363a983d2ad183025a595",
+          "size_bytes": 906377
+        },
+        {
+          "file": "assets/production/pbr/Wood099/Wood099_2K-JPG_NormalDX.jpg",
+          "sha256": "d47f07285ade421b573fbe252fdfec6bf7617b27fae4bc51b93dc888ef3d7db0",
+          "size_bytes": 1231307
+        },
+        {
+          "file": "assets/production/pbr/Wood099/Wood099_2K-JPG_NormalGL.jpg",
+          "sha256": "5f952d270a0bc0fdd2fea928cecfafc40d1a5b0e6e33c5c98994caa03bd918b6",
+          "size_bytes": 1229633
+        },
+        {
+          "file": "assets/production/pbr/Wood099/Wood099_2K-JPG_Roughness.jpg",
+          "sha256": "5d94fdbe92f70f8f21fe1d657e4f7c108a663359b88959ec6441edcead420b73",
+          "size_bytes": 935399
+        }
+      ],
+      "archive_sha256": "40c086a0d7e6a4aef366bb1c8146cac72dd8cc196a945099f935b509c8434d95",
+      "archive_size_bytes": 7562357,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-soil",
+      "name": "Ground 109",
+      "category": "pbr_materials",
+      "material_role": "soil",
+      "source_url": "https://ambientcg.com/a/Ground109",
+      "download_url": "https://ambientcg.com/get?file=Ground109_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Ground109/Ground109_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "5cee035431380e1824e6d5020330ebe22ca638c6064c73233befe95ce6e609fc",
+          "size_bytes": 3290360
+        },
+        {
+          "file": "assets/production/pbr/Ground109/Ground109_2K-JPG_Color.jpg",
+          "sha256": "0d96216c34be43b166151172e2b884849ec9b3fc24b221a0179a27c4dc876d0b",
+          "size_bytes": 5881439
+        },
+        {
+          "file": "assets/production/pbr/Ground109/Ground109_2K-JPG_Displacement.jpg",
+          "sha256": "60c1f135c46d6d36a720eaed12aeb96cf5771e1d548550cad3cfd44a723a0682",
+          "size_bytes": 1455330
+        },
+        {
+          "file": "assets/production/pbr/Ground109/Ground109_2K-JPG_NormalDX.jpg",
+          "sha256": "2009eb840999d02f64cd8fb09482219b8d3d7195ee147a6b7c6399a2edc9ed75",
+          "size_bytes": 8354079
+        },
+        {
+          "file": "assets/production/pbr/Ground109/Ground109_2K-JPG_NormalGL.jpg",
+          "sha256": "68b01962ac79d49b86fcaabbdf2d24f957b4d76fa03617da729869650fde4ef0",
+          "size_bytes": 8350263
+        },
+        {
+          "file": "assets/production/pbr/Ground109/Ground109_2K-JPG_Roughness.jpg",
+          "sha256": "495ac3077f9a36b542a4feb4599f19fd58d9221107a7983a9534a10795c3c2b2",
+          "size_bytes": 2660000
+        }
+      ],
+      "archive_sha256": "1f32c5ffa599e32c61405417d9b682dcc23e6ccc38f8a3a09880f204a481e0c8",
+      "archive_size_bytes": 31761974,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-grass",
+      "name": "Grass 005",
+      "category": "pbr_materials",
+      "material_role": "grass",
+      "source_url": "https://ambientcg.com/a/Grass005",
+      "download_url": "https://ambientcg.com/get?file=Grass005_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Grass005/Grass005_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "cfb633134b164b376c9cbbd06774c6465570e3f156caa8ece080104ac00c7d09",
+          "size_bytes": 4167608
+        },
+        {
+          "file": "assets/production/pbr/Grass005/Grass005_2K-JPG_Color.jpg",
+          "sha256": "2acdf15d09e790a114743f21bc0332a86e386cb77c54507323d626f67f0f2e10",
+          "size_bytes": 7710363
+        },
+        {
+          "file": "assets/production/pbr/Grass005/Grass005_2K-JPG_Displacement.jpg",
+          "sha256": "b58d794d468457cc0e57539fde2bb55905e85d1af3fd692afc0fb064d870937e",
+          "size_bytes": 3275876
+        },
+        {
+          "file": "assets/production/pbr/Grass005/Grass005_2K-JPG_NormalDX.jpg",
+          "sha256": "d3b852042a4b314dbefc2d1738d10d2573fc54c10c93ba98a8bbc8fa5432405e",
+          "size_bytes": 9636597
+        },
+        {
+          "file": "assets/production/pbr/Grass005/Grass005_2K-JPG_NormalGL.jpg",
+          "sha256": "c8406e8b784fbcd22d706fbe0c24175c327bca7e19ad8d09457fad8a05089548",
+          "size_bytes": 9634506
+        },
+        {
+          "file": "assets/production/pbr/Grass005/Grass005_2K-JPG_Roughness.jpg",
+          "sha256": "20c302c4cf059d6676d83528ae7cbf62ca35944e691dc6377a164ce9c31c8e67",
+          "size_bytes": 3473702
+        }
+      ],
+      "archive_sha256": "89183d8dceabc3c23a26978f426e1662143dd2f84f1dc3586a1592d101e5234b",
+      "archive_size_bytes": 39523019,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-gravel",
+      "name": "Ground 111",
+      "category": "pbr_materials",
+      "material_role": "gravel",
+      "source_url": "https://ambientcg.com/a/Ground111",
+      "download_url": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Ground111/Ground111_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "d989b20b24f43131c46f9069a53a7e05d3dd6ffdfa4b688caf346e5398aa7fa8",
+          "size_bytes": 3007403
+        },
+        {
+          "file": "assets/production/pbr/Ground111/Ground111_2K-JPG_Color.jpg",
+          "sha256": "645743b4e675e92c94ccc9ae50d68bd06e51c82d469a0113a46bc3e693703e61",
+          "size_bytes": 7561605
+        },
+        {
+          "file": "assets/production/pbr/Ground111/Ground111_2K-JPG_Displacement.jpg",
+          "sha256": "f5811300f3b5274acf9b17bac934a36b87d6313e9106533cd54b36a01602260e",
+          "size_bytes": 1641432
+        },
+        {
+          "file": "assets/production/pbr/Ground111/Ground111_2K-JPG_NormalDX.jpg",
+          "sha256": "053f82ad3ee0efbf16576f2bc6c630c1d8b7df54d44b8b091f8a28f99bdc46f5",
+          "size_bytes": 8597058
+        },
+        {
+          "file": "assets/production/pbr/Ground111/Ground111_2K-JPG_NormalGL.jpg",
+          "sha256": "3f56c22abaa19873134e704f774c2de86eabd071d2244c747e5f2a43d59cf711",
+          "size_bytes": 8593665
+        },
+        {
+          "file": "assets/production/pbr/Ground111/Ground111_2K-JPG_Roughness.jpg",
+          "sha256": "bdf15d178cc444c0174b3a6dcbd7a99cf2f3c2d34233fdc82bfeafed8a02d74e",
+          "size_bytes": 3194070
+        }
+      ],
+      "archive_sha256": "691ca982a0ca075082c43d4e158310433a795bb68edad580a80adfe2e0a3e3c9",
+      "archive_size_bytes": 34401646,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-stone",
+      "name": "Facade 022 A",
+      "category": "pbr_materials",
+      "material_role": "stone",
+      "source_url": "https://ambientcg.com/a/Facade022A",
+      "download_url": "https://ambientcg.com/get?file=Facade022A_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Facade022A/Facade022A_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "0655b2b92cb02f360e0cb42338bed228cdcea55463b245b9b41779e08a4f8c1b",
+          "size_bytes": 1854869
+        },
+        {
+          "file": "assets/production/pbr/Facade022A/Facade022A_2K-JPG_Color.jpg",
+          "sha256": "0fdf21bb26c9b210d952b01787a04d23dc448b1c12031a6100144d13427c0e41",
+          "size_bytes": 3473458
+        },
+        {
+          "file": "assets/production/pbr/Facade022A/Facade022A_2K-JPG_Displacement.jpg",
+          "sha256": "9e0ed2b2aaeaa821039a101081df98a208db851998b25b3e0e89ea21124edb6a",
+          "size_bytes": 827323
+        },
+        {
+          "file": "assets/production/pbr/Facade022A/Facade022A_2K-JPG_NormalDX.jpg",
+          "sha256": "5a151cb67e29ec1f59eef08e2d4fbd21dd68d08d27c9b7a46553a6494ef4656b",
+          "size_bytes": 4075895
+        },
+        {
+          "file": "assets/production/pbr/Facade022A/Facade022A_2K-JPG_NormalGL.jpg",
+          "sha256": "030bfc2fc0b827b9998d9a753076f0a7e413d804a9f5cc658f3e1e8046a706d6",
+          "size_bytes": 4084880
+        },
+        {
+          "file": "assets/production/pbr/Facade022A/Facade022A_2K-JPG_Roughness.jpg",
+          "sha256": "0ea0c55b33a6bb3ef214ca06fdd2a57fdc3ff21ce8c95720dc8b72c2bd25aa48",
+          "size_bytes": 1964844
+        }
+      ],
+      "archive_sha256": "d5de71f06f7f780a7bd1696b900bcc4fc689e041b84c5a52b7992d0259492a62",
+      "archive_size_bytes": 18570120,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-plaster",
+      "name": "Concrete 034",
+      "category": "pbr_materials",
+      "material_role": "plaster",
+      "source_url": "https://ambientcg.com/a/Concrete034",
+      "download_url": "https://ambientcg.com/get?file=Concrete034_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Concrete034/Concrete034_2K-JPG_Color.jpg",
+          "sha256": "fa27982687596d7aa080db1e9b88c30f48a3c32eb3e50b27a2ea27c431e4cde9",
+          "size_bytes": 1156573
+        },
+        {
+          "file": "assets/production/pbr/Concrete034/Concrete034_2K-JPG_Displacement.jpg",
+          "sha256": "b962954034be53c994877c4ef91b9083ca91196e098cf279111449e138090405",
+          "size_bytes": 572145
+        },
+        {
+          "file": "assets/production/pbr/Concrete034/Concrete034_2K-JPG_NormalDX.jpg",
+          "sha256": "9161603c65b2056e2bdf2c28042a801e84e73a60574f086221b6c8f984971f8e",
+          "size_bytes": 3329071
+        },
+        {
+          "file": "assets/production/pbr/Concrete034/Concrete034_2K-JPG_NormalGL.jpg",
+          "sha256": "b077dfe6b3b8fbe794d82b9014d030fa01984a25ab67d2e21310995e6ea5b881",
+          "size_bytes": 3325261
+        },
+        {
+          "file": "assets/production/pbr/Concrete034/Concrete034_2K-JPG_Roughness.jpg",
+          "sha256": "fd39973b8ef8212d1c99d18b6665595db3ab96f1c124e062fea52b9bda4ffa63",
+          "size_bytes": 879275
+        }
+      ],
+      "archive_sha256": "fafd7cd3aee2b703abbb12b7810ef565ab76ac7ea3b1ea9a73b088e423e670b3",
+      "archive_size_bytes": 10598720,
+      "visual_reviewed": false,
+      "game_ready": false
     }
   ],
   "acquisition_source": "Mint CC0 catalog pinned at cd7040e9998ce6d682a93c91bccd8d8107c3dc7e",
@@ -3924,5 +4557,6 @@
   "release_blocked_until_visual_review": true,
   "animation_source": "KinemIQ v1.0 CC0 GLB release",
   "player_character_candidate": "charactercreator-base-body-anim",
-  "npc_character_note": "Five distinct realistic CC0 static human GLBs are registered as NPC candidates. They are not rigged or animated; do not treat them as gameplay-ready until rigging and visual/mobile review are complete."
+  "npc_character_note": "Five distinct realistic CC0 static human GLBs are registered as NPC candidates. They are not rigged or animated; do not treat them as gameplay-ready until rigging and visual/mobile review are complete.",
+  "pbr_material_note": "Twelve distinct ambientCG CC0 2K PBR sets imported; each includes Color, Normal and Roughness maps. All remain unapproved pending visual, UV-scale and Android performance review."
 }
