@@ -11,8 +11,12 @@ var _right_arm: Node3D
 var _left_leg: Node3D
 var _right_leg: Node3D
 var _torso: MeshInstance3D
+var _head: MeshInstance3D
 var _phase: float = 0.0
+var _land_blend: float = 0.0
+var _was_on_floor: bool = true
 var _character: CharacterBody3D
+var _motion_state: String = "idle"
 
 func _ready() -> void:
 	_character = get_parent() as CharacterBody3D
@@ -21,20 +25,50 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(_character):
 		return
+
 	var horizontal_speed := Vector2(_character.velocity.x, _character.velocity.z).length()
-	var moving := horizontal_speed > 0.18 and _character.is_on_floor()
-	var gait_speed := clampf(horizontal_speed / 4.8, 0.0, 1.35)
+	var grounded := _character.is_on_floor()
+	var vertical_speed := _character.velocity.y
+	var moving := horizontal_speed > 0.18 and grounded
+	var running := horizontal_speed >= 4.2 and grounded
+	var airborne := not grounded
+
+	if grounded and not _was_on_floor:
+		_land_blend = 1.0
+	_land_blend = move_toward(_land_blend, 0.0, delta * 3.8)
+	_was_on_floor = grounded
+
+	if airborne:
+		_motion_state = "jump" if vertical_speed > 0.1 else "fall"
+	elif running:
+		_motion_state = "run"
+	elif moving:
+		_motion_state = "walk"
+	else:
+		_motion_state = "idle"
+
+	var gait_amount := clampf(horizontal_speed / 5.2, 0.0, 1.0) if grounded else 0.0
+	var gait_frequency := 8.0 if _motion_state == "walk" else 11.5
 	if moving:
-		_phase += delta * (7.5 + gait_speed * 3.0)
-	var stride := sin(_phase) * 0.62 * gait_speed if moving else 0.0
-	var arm_swing := sin(_phase + PI) * 0.48 * gait_speed if moving else 0.0
-	var airborne := not _character.is_on_floor()
-	var blend := minf(delta * 12.0, 1.0)
-	_left_leg.rotation.x = lerpf(_left_leg.rotation.x, stride + (0.18 if airborne else 0.0), blend)
-	_right_leg.rotation.x = lerpf(_right_leg.rotation.x, -stride + (0.18 if airborne else 0.0), blend)
-	_left_arm.rotation.x = lerpf(_left_arm.rotation.x, arm_swing - (0.5 if airborne else 0.0), blend)
-	_right_arm.rotation.x = lerpf(_right_arm.rotation.x, -arm_swing - (0.5 if airborne else 0.0), blend)
-	_torso.scale.y = lerpf(_torso.scale.y, 1.0 + (sin(_phase * 2.0) * 0.012 if not moving else 0.0), blend)
+		_phase += delta * gait_frequency * (0.72 + gait_amount * 0.42)
+
+	var stride_amplitude := 0.52 if _motion_state == "walk" else 0.78
+	var stride := sin(_phase) * stride_amplitude * gait_amount if moving else 0.0
+	var arm_amplitude := 0.42 if _motion_state == "walk" else 0.62
+	var arm_swing := sin(_phase + PI) * arm_amplitude * gait_amount if moving else 0.0
+	var airborne_leg_pose := -0.22 if vertical_speed > 0.0 else 0.30
+	var airborne_arm_pose := -0.62 if vertical_speed > 0.0 else -0.35
+	var blend := minf(delta * 14.0, 1.0)
+
+	_left_leg.rotation.x = lerpf(_left_leg.rotation.x, stride + (airborne_leg_pose if airborne else 0.0) + _land_blend * 0.16, blend)
+	_right_leg.rotation.x = lerpf(_right_leg.rotation.x, -stride + (airborne_leg_pose if airborne else 0.0) + _land_blend * 0.16, blend)
+	_left_arm.rotation.x = lerpf(_left_arm.rotation.x, arm_swing + (airborne_arm_pose if airborne else 0.0), blend)
+	_right_arm.rotation.x = lerpf(_right_arm.rotation.x, -arm_swing + (airborne_arm_pose if airborne else 0.0), blend)
+
+	var idle_breath := sin(_phase * 1.7) * 0.012 if _motion_state == "idle" else 0.0
+	var run_bob := absf(sin(_phase * 2.0)) * 0.018 if _motion_state == "run" else 0.0
+	_torso.scale.y = lerpf(_torso.scale.y, 1.0 + idle_breath + run_bob - _land_blend * 0.035, blend)
+	_head.rotation.x = lerpf(_head.rotation.x, -0.035 if _motion_state == "run" else 0.0, blend)
 
 func _build_model() -> void:
 	var skin := _material(skin_color)
@@ -42,12 +76,19 @@ func _build_model() -> void:
 	var pants := _material(pants_color)
 	var shoes := _material(shoe_color)
 	var hair := _material(Color(0.075, 0.055, 0.045))
+	var eye_material := _material(Color(0.035, 0.025, 0.02))
+	var shirt_detail := _material(shirt_color.lightened(0.18))
+	var belt_material := _material(Color(0.045, 0.055, 0.07))
 
 	_torso = _capsule("Torso", Vector3(0.0, 1.22, 0.0), 0.255, 0.88, shirt)
 	_capsule("Neck", Vector3(0.0, 1.72, 0.0), 0.095, 0.22, skin)
-	_sphere("Head", Vector3(0.0, 1.91, 0.0), Vector3(0.175, 0.22, 0.16), skin)
+	_head = _sphere("Head", Vector3(0.0, 1.91, 0.0), Vector3(0.175, 0.22, 0.16), skin)
 	_sphere("Hair", Vector3(0.0, 2.055, 0.015), Vector3(0.178, 0.09, 0.165), hair)
 	_sphere("Nose", Vector3(0.0, 1.91, -0.158), Vector3(0.035, 0.045, 0.045), skin)
+	_sphere("LeftEye", Vector3(-0.064, 1.945, -0.139), Vector3(0.018, 0.022, 0.012), eye_material)
+	_sphere("RightEye", Vector3(0.064, 1.945, -0.139), Vector3(0.018, 0.022, 0.012), eye_material)
+	_capsule("ShirtHem", Vector3(0.0, 0.84, 0.0), 0.252, 0.12, shirt_detail)
+	_capsule("Belt", Vector3(0.0, 0.80, 0.0), 0.252, 0.065, belt_material)
 
 	_left_arm = _limb_pivot("LeftArm", Vector3(-0.29, 1.55, 0.0))
 	_add_limb(_left_arm, "UpperArm", Vector3(0.0, -0.19, 0.0), 0.105, 0.48, shirt)
@@ -115,7 +156,7 @@ func _add_limb(parent: Node3D, node_name: String, local_position: Vector3, radiu
 	part.material_override = material
 	parent.add_child(part)
 
-func _sphere(node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
+func _sphere(node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> MeshInstance3D:
 	var part := MeshInstance3D.new()
 	part.name = node_name
 	part.position = local_position
@@ -128,6 +169,7 @@ func _sphere(node_name: String, local_position: Vector3, dimensions: Vector3, ma
 	part.scale = dimensions * 2.0
 	part.material_override = material
 	add_child(part)
+	return part
 
 func _sphere_child(parent: Node3D, node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
 	var part := MeshInstance3D.new()
