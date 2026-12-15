@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/traffic_vehicle.gd" id="1_traffic"]
+
+[sub_resource type="BoxShape3D" id="TrafficCollision"]
+size = Vector3(1.7, 1.0, 3.4)
+
+[sub_resource type="BoxMesh" id="TrafficBody"]
+size = Vector3(1.7, 0.62, 3.4)
+
+[sub_resource type="StandardMaterial3D" id="TrafficPaint"]
+albedo_color = Color(0.68, 0.24, 0.12, 1)
+roughness = 0.42
+metallic = 0.25
+
+[sub_resource type="BoxMesh" id="TrafficCabin"]
+size = Vector3(1.35, 0.58, 1.65)
+
+[sub_resource type="StandardMaterial3D" id="TrafficGlass"]
+albedo_color = Color(0.07, 0.13, 0.17, 1)
+roughness = 0.2
+metallic = 0.18
+
+[node name="TrafficCar" type="CharacterBody3D"]
+script = ExtResource("1_traffic")
+floor_snap_length = 0.25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.52, 0)
+shape = SubResource("TrafficCollision")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.52, 0)
+mesh = SubResource("TrafficBody")
+surface_material_override/0 = SubResource("TrafficPaint")
+
+[node name="Cabin" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.08, -0.08)
+mesh = SubResource("TrafficCabin")
+surface_material_override/0 = SubResource("TrafficGlass")
