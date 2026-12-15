@@ -58,7 +58,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     archive = get_archive()
     license_text = get(LICENSE_URL).decode("utf-8")
-    if "CREATIVE COMMONS" not in license_text.upper() or "PUBLIC DOMAIN" not in license_text.upper():
+    if "CREATIVE COMMONS LEGAL CODE" not in license_text.upper() or "CC0 1.0 UNIVERSAL" not in license_text.upper():
         raise RuntimeError("Official Creative Commons CC0 legal code could not be verified.")
     extracted=[]
     with zipfile.ZipFile(io.BytesIO(archive)) as zf:
