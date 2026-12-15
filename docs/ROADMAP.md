@@ -5,7 +5,8 @@
 - [x] Record the Android target and rendering strategy
 - [x] Define the first vertical-slice acceptance criteria
 - [x] Add Godot 4 project configuration and main scene
-- [ ] Verify the project opens and runs in the Godot editor (engine not available in current environment)
+- [ ] Verify the project opens and runs in the Godot editor (pending CI result)
+- [x] Add a pinned Godot 4.4.1 Android CI workflow and arm64 debug export preset (workflow execution pending)
 
 ## Phase 1 — Playable vertical slice
 - [ ] One small, optimized city district with streaming boundaries
@@ -46,7 +47,8 @@
 - [ ] Thermal and sustained-performance profiling on target hardware
 
 ## Phase 4 — Android release candidate
-- [ ] Android export templates and reproducible APK build
+- [x] Add reproducible CI configuration for Godot Android debug APK export (first successful run pending)
+- [ ] Confirm Godot import and Android APK export through a successful GitHub Actions run
 - [ ] Install and smoke-test on physical Android devices
 - [ ] Test pause/resume, app backgrounding, storage, and save recovery
 - [ ] Verify controls across common aspect ratios
