@@ -2,6 +2,7 @@ extends Node3D
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/mobile_hud.tscn")
+const VEHICLE_SCENE: PackedScene = preload("res://scenes/vehicle.tscn")
 
 var rng := RandomNumberGenerator.new()
 
@@ -12,8 +13,12 @@ func _ready() -> void:
 	_create_roads()
 	_create_city_blocks()
 
+	var vehicle := VEHICLE_SCENE.instantiate() as Node3D
+	vehicle.position = Vector3(0.0, 0.2, 5.5)
+	add_child(vehicle)
+
 	var player := PLAYER_SCENE.instantiate() as CharacterBody3D
-	player.position = Vector3(0.0, 0.1, 13.0)
+	player.position = Vector3(0.0, 0.1, 10.0)
 	add_child(player)
 
 	var hud := HUD_SCENE.instantiate()
@@ -45,13 +50,7 @@ func _setup_environment() -> void:
 	add_child(sun)
 
 func _create_ground() -> void:
-	_add_box(
-		self,
-		Vector3(0.0, -0.25, 0.0),
-		Vector3(240.0, 0.5, 240.0),
-		Color(0.19, 0.25, 0.20),
-		true
-	)
+	_add_box(self, Vector3(0.0, -0.25, 0.0), Vector3(240.0, 0.5, 240.0), Color(0.19, 0.25, 0.20), true)
 
 func _create_roads() -> void:
 	var asphalt := Color(0.105, 0.12, 0.135)
@@ -92,7 +91,6 @@ func _create_city_blocks() -> void:
 
 func _add_building(position_3d: Vector3, size_3d: Vector3, color: Color) -> void:
 	_add_box(self, position_3d, size_3d, color, true)
-	# Simple rooftop utility block adds silhouette variation without expensive detail.
 	if size_3d.y > 18.0:
 		var roof_size := Vector3(size_3d.x * 0.28, 1.2, size_3d.z * 0.28)
 		var roof_position := position_3d + Vector3(size_3d.x * 0.18, size_3d.y * 0.5 + 0.6, 0.0)
