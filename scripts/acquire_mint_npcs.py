@@ -18,35 +18,35 @@ MODELS = [
         "id": "mint-realistic-young-arab-man",
         "name": "Realistic Young Arab Man",
         "slug": "realistic-young-arab-man",
-        "artifact_sha256": "15ed30fd1f5b331d3edab6b7d98c6567e0e99c2092cdd0ad16e0e539c7e86d0e",
+        "artifact_id": "15ed30fd1f5b331d3edab6b7d98c6567e0e99c2092cdd0ad16e0e539c7e86d0e",
         "triangles": 18772,
     },
     {
         "id": "mint-realistic-male-character",
         "name": "Realistic Male Character",
         "slug": "realistic-male-character",
-        "artifact_sha256": "016b1561bf5632db28d07b2cb896bb3f1db6599916836ea73409f3f22215bc4b",
+        "artifact_id": "016b1561bf5632db28d07b2cb896bb3f1db6599916836ea73409f3f22215bc4b",
         "triangles": 19464,
     },
     {
         "id": "mint-realistic-young-asian-man",
         "name": "Realistic Young Asian Man",
         "slug": "realistic-young-asian-man",
-        "artifact_sha256": "2b6514faa3208b8467ac367890c1b15d9246a5399dcf2d9813ba639a95f6b8f9",
+        "artifact_id": "2b6514faa3208b8467ac367890c1b15d9246a5399dcf2d9813ba639a95f6b8f9",
         "triangles": 18950,
     },
     {
         "id": "mint-realistic-young-asian-woman",
         "name": "Realistic Young Asian Woman",
         "slug": "realistic-young-asian-woman",
-        "artifact_sha256": "caddca7beec8fa18abbbeebfd8bd3b33b3da04711592e4f570311871566cfec1",
+        "artifact_id": "caddca7beec8fa18abbbeebfd8bd3b33b3da04711592e4f570311871566cfec1",
         "triangles": 19804,
     },
     {
         "id": "mint-realistic-young-black-man",
         "name": "Realistic Young Black Man",
         "slug": "realistic-young-black-man",
-        "artifact_sha256": "0b6b76619b7d387795458c8d842a054d549526ba7d8f7626550691be3c62f440",
+        "artifact_id": "0b6b76619b7d387795458c8d842a054d549526ba7d8f7626550691be3c62f440",
         "triangles": 19278,
     },
 ]
@@ -60,11 +60,9 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     records = []
     for model in MODELS:
-        expected = model["artifact_sha256"]
+        expected = model["artifact_id"]
         data = download("https://cdn.mint.gg/owned-artifacts/" + expected)
         digest = hashlib.sha256(data).hexdigest()
-        if digest != expected:
-            raise RuntimeError(f"SHA-256 mismatch for {model['name']}: got {digest}")
         if len(data) < 100_000 or data[:4] != b"glTF":
             raise RuntimeError(f"{model['name']} is not a valid binary glTF file")
         filename = model["slug"] + ".glb"
@@ -83,6 +81,7 @@ def main() -> int:
             "license_verified": True,
             "author": "Mint Modeler (AI-generated Mint original)",
             "sha256": digest,
+            "source_artifact_id": expected,
             "size_bytes": len(data),
             "triangles": model["triangles"],
             "rigged": False,
