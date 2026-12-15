@@ -12,14 +12,14 @@
 - [x] Third-person character controller and camera (source committed; runtime verification pending)
 - [ ] Touch UI with multi-touch movement, camera, and action controls (basic buttons committed; multi-touch verification pending)
 - [x] One drivable vehicle with enter/exit interaction (source committed; runtime verification pending)
-- [ ] Basic pedestrian and traffic spawners
+- [x] Basic traffic and pedestrian agents (source committed; runtime verification pending; no obstacle avoidance yet)
 - [ ] One mission with start, objective, completion, and reward
 - [ ] Save/load for player and mission state
 
 ## Phase 2 — Core open-world systems
 - [ ] District streaming and spawn/despawn rules
-- [ ] Vehicle roster and traffic behavior
-- [ ] Pedestrian schedules and reactions
+- [ ] Traffic lights, obstacle avoidance and route-aware traffic
+- [ ] Pedestrian navigation, crossing and reactions
 - [ ] Police alert / pursuit loop
 - [ ] Combat and interaction systems
 - [ ] Map, pause, settings, and accessibility UI
