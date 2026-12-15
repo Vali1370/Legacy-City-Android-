@@ -26,6 +26,12 @@ A vertical slice containing one compact city district, third-person player movem
 - Treat Android performance and touch controls as first-class requirements.
 
 ## Current status
-Godot starter project committed: procedural city blockout, third-person capsule controller, follow camera, keyboard controls, and Android touch HUD. This is an early graybox prototype; final 3D assets, vehicles, traffic, missions, save system, Android export, and physical-device verification are not complete.
+Source-level graybox prototype committed:
+- Procedural city blockout and third-person capsule controller.
+- Follow camera, keyboard movement, jump, and Android touch HUD.
+- Starter sedan scene with arcade throttle, reverse, steering, and collision.
+- Player enter/exit interaction (E on desktop; ENTER / EXIT on touch HUD).
 
-See [the roadmap](docs/ROADMAP.md) and [asset policy](docs/ASSET_POLICY.md).
+The vehicle and player interaction code has been committed but not yet validated in the Godot editor or on a device. Final quality assets, traffic, pedestrians, missions, save/load, district streaming, Android export, and physical-device verification remain incomplete.
+
+See [the roadmap](docs/ROADMAP.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
