@@ -6,6 +6,7 @@ const VEHICLE_SCENE: PackedScene = preload("res://scenes/vehicle.tscn")
 const TRAFFIC_SCENE: PackedScene = preload("res://scenes/traffic_vehicle.tscn")
 const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/pedestrian.tscn")
 const TRAFFIC_SIGNAL_SCENE: PackedScene = preload("res://scenes/traffic_signal_controller.tscn")
+const MISSION_MANAGER_SCRIPT = preload("res://scripts/mission_manager.gd")
 
 var rng := RandomNumberGenerator.new()
 
@@ -20,6 +21,7 @@ func _ready() -> void:
 	_spawn_traffic()
 	_create_crosswalk_markings()
 	_spawn_pedestrians()
+	_spawn_mission_manager()
 
 	var player := PLAYER_SCENE.instantiate() as CharacterBody3D
 	player.position = Vector3(0.0, 0.1, 10.0)
@@ -27,6 +29,11 @@ func _ready() -> void:
 
 	var hud := HUD_SCENE.instantiate()
 	add_child(hud)
+
+func _spawn_mission_manager() -> void:
+	var mission_manager := Node3D.new()
+	mission_manager.set_script(MISSION_MANAGER_SCRIPT)
+	add_child(mission_manager)
 
 func _spawn_player_vehicle() -> void:
 	var vehicle := VEHICLE_SCENE.instantiate() as Node3D
