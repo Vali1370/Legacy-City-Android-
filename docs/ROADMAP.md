@@ -25,7 +25,8 @@
 - [x] Basic pedestrian walk phase and signal-gated crossing prototype (source committed; runtime verification pending)
 - [x] Pedestrian player-awareness, close-range yielding, endpoint pauses and lightweight crowd separation (source committed; runtime verification pending)
 - [ ] Navigation around static obstacles, pedestrian schedules and richer reactions
-- [ ] Police alert / pursuit loop
+- [x] Basic wanted-level and police pursuit prototype (source committed; runtime verification pending)
+- [ ] Police line-of-sight, road navigation, arrest, siren/audio and advanced pursuit tactics
 - [ ] Combat and interaction systems
 - [x] Data-driven mission board with three mission contacts, distinct objectives/rewards, one active job at a time and persistent progression (source committed; runtime verification pending)
 - [ ] Map, pause, settings, and accessibility UI
