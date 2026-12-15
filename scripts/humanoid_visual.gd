@@ -18,11 +18,25 @@ var _was_on_floor: bool = true
 var _character: CharacterBody3D
 var _motion_state: String = "idle"
 
+## Optional imported glTF/GLB character scene. Leave empty to use the original procedural fallback.
+@export var rigged_character_scene: PackedScene
+var _rigged_character: Node3D
+
 func _ready() -> void:
 	_character = get_parent() as CharacterBody3D
+	if rigged_character_scene != null:
+		var instance := rigged_character_scene.instantiate()
+		if instance is Node3D:
+			_rigged_character = instance as Node3D
+			_rigged_character.name = "ImportedRiggedCharacter"
+			add_child(_rigged_character)
+			return
+		instance.queue_free()
 	_build_model()
 
 func _process(delta: float) -> void:
+	if is_instance_valid(_rigged_character):
+		return # Imported animation playback is configured after the exact pack files are inspected.
 	if not is_instance_valid(_character):
 		return
 
