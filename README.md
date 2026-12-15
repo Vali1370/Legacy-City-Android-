@@ -34,10 +34,11 @@ The graybox prototype currently includes:
 - Eight pedestrians walking along four sidewalk waypoint routes.
 - Basic central north-south traffic signal, same-lane headway braking, and a signal-gated pedestrian crossing prototype.
 - Data-driven mission board with courier delivery (250 credits), mechanic parts run (400 credits), and city photo tour (350 credits).
+- Three procedural NPC mission givers with distinct outfit colors, floating status labels and simple idle sway.
 - Three contact markers, one active destination marker, nearest-contact acceptance, single-active-mission progression and a mission-status HUD.
 - Version-2 JSON persistence for all mission states, active mission ID and credits, with migration from the previous version-1 courier save.
 
-Traffic and pedestrian agents remain lightweight prototypes, not a full simulation. Cross-traffic routing, general obstacle avoidance, navigation meshes, player reactions, player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
+Traffic and pedestrian agents remain lightweight prototypes, not a full simulation. Mission givers are stationary contact NPCs, not walking AI. Cross-traffic routing, general obstacle avoidance, pedestrian navigation/reactions, player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
 
 ## Verification status
 Source changes are committed, but Godot editor/headless validation and Android export have not been run in the current environment. No APK or physical-device test is claimed. See [the roadmap](docs/ROADMAP.md), [implementation log](docs/IMPLEMENTATION_LOG.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
