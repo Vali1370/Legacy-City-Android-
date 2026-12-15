@@ -33,7 +33,7 @@ The target is a real game package of at least 250,000,000 bytes, achieved throug
 ## Current source status
 Gameplay systems remain an early graybox prototype: player controller/camera, vehicle interaction, traffic, pedestrians, traffic lights, missions, persistence and basic police pursuit are present in source. The current player, city, trees and vehicles still use procedural primitive placeholder art. They are explicitly not final art and must be replaced before a visual test build is approved.
 
-A production asset acquisition plan and automated release gate are now committed. Candidate sources include Poly Haven (hand-crafted CC0 PBR models/materials), 3D Valley (per-model CC0 rigged/animated catalog), and KinemIQ (CC0 humanoid animation clips). Catalogs are not treated as blanket license grants: each individual file must be inspected and recorded. Low-poly city packs and static posed characters are not accepted as hero assets.
+A production asset acquisition plan and automated release gate are now committed. Candidate sources include Poly Haven (hand-crafted CC0 PBR models/materials), 3D Valley's MakeHuman-based character creator and CC0 model catalog, and KinemIQ (CC0 humanoid animation clips). Catalogs are not treated as blanket license grants: each individual file must be inspected and recorded. Low-poly city packs and static posed characters are not accepted as hero assets.
 
 ## Verification status
 - GitHub Actions previously completed a successful Godot 4.4.1 Android debug export and uploaded a 26.8 MB ZIP artifact.

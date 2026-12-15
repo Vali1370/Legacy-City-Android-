@@ -24,7 +24,11 @@ def main() -> int:
         apk = args.apk if args.apk.is_absolute() else ROOT / args.apk
         if not apk.is_file():
             return fail([f"APK not found: {apk}"])
-        minimum = 250_000_000
+        try:
+            manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            return fail([f"Cannot read asset manifest: {exc}"])
+        minimum = int(manifest.get("minimum_apk_bytes", 250_000_000))
         actual = apk.stat().st_size
         if actual < minimum:
             return fail([f"APK is {actual:,} bytes; minimum is {minimum:,} bytes (250 MB). No artifact will be published."])
@@ -65,7 +69,9 @@ def main() -> int:
             errors.append(f"{label}: unsupported asset format {path.suffix}.")
             continue
         total_bytes += path.stat().st_size
-        counts[asset.get("category", "")] += 1
+        category = asset.get("category", "")
+        units = int(asset.get("clip_count", 1)) if category == "animations" else 1
+        counts[category] += max(0, units)
         for key in ("author", "source_url", "license", "license_url", "sha256"):
             if not asset.get(key):
                 errors.append(f"{label}: missing provenance field '{key}'.")

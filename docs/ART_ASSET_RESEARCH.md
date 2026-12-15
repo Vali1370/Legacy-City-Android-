@@ -10,13 +10,17 @@ Research snapshot: 2026-12-16. This is a shortlist and audit, not a claim that t
 - License: Poly Haven states that its assets are 100% free under CC0; its models are described as hyperreal, hand-crafted assets.
 - Best use: realistic nature models, selected street/industrial props, vehicles where available, and high-resolution PBR surface materials/HDRIs.
 - Limitations: its catalog is not a complete city-building kit; it has many more props/nature assets than architecture or vehicles. Do not assume it supplies a complete open-world city.
+- Example high-detail tree: https://polyhaven.com/a/pine_tree_01 (CC0; 17 million source triangles, LODs, 1.31 GB source listing). This demonstrates the quality available but must not be shipped at full source size; select/decimate LODs and create mobile texture variants.
 - Acquisition rule: select actual model IDs and the best available glTF/GLB quality tier, retain model page/author metadata, then generate LODs and mobile texture variants.
 
-### 2. 3D Valley — candidate index for rigged and animated CC0 models
-- Catalog: https://3dvalley.com/3d-models/rigged
-- The catalog describes 869 rigged CC0 models, 774 with animation clips, and filters for realistic/stylized/low-poly, humanoid and facial movement.
-- Best use: find a realistic human character with a real face, usable humanoid skeleton and locomotion clips; potentially suitable animated NPCs.
-- Limitations: this is an index, not blanket approval of every upstream model. Verify the source page and license of each individual model. Reject low-poly/cartoon candidates for the hero character.
+### 2. 3D Valley — strongest candidate for the player and city asset search
+- Free character creator: https://3dvalley.com/tools/create/character-creator
+- Rigged model catalog: https://3dvalley.com/3d-models/rigged
+- General catalog: https://3dvalley.com/3d-models
+- The character creator says it builds a real-looking person with body, face, hair and clothes, then exports the character rigged and animated. It uses MakeHuman open data for bodies/skins/hair/clothes (CC0) and Quaternius Universal Animation Library motions (CC0), and reports 84 animations plus facial mood/speech controls.
+- The general catalog reports 15,034 CC0 models, including buildings, nature and transport. The rigged catalog reports 869 rigged models, 774 with animation clips, and filters for realistic/stylized/low-poly, humanoid and facial movement.
+- Best use: create the player as a real human with a face and proper skeleton; search realistic buildings, trees, vehicles and props; export GLB and keep exact source/creator metadata.
+- Limitations: creator output still needs visual review and Godot import tests. The library's own catalog descriptions/previews are not themselves CC0; use only individual model files and retain each original maker/license proof. Do not bulk-copy the catalog.
 
 ### 3. KinemIQ Free Game Animations — supplemental motion library
 - Repository: https://github.com/Kinemiq/free-game-animations
