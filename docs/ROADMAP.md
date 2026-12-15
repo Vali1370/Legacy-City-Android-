@@ -1,0 +1,42 @@
+# Development Roadmap
+
+## Phase 0 — Project foundation
+- [x] Connect the GitHub repository
+- [x] Record the Android target and rendering strategy
+- [x] Define the first vertical-slice acceptance criteria
+- [ ] Create and open the Godot 4 project
+- [ ] Verify the project opens and runs in the editor
+
+## Phase 1 — Playable vertical slice
+- [ ] One small, optimized city district with streaming boundaries
+- [ ] Third-person character controller and camera
+- [ ] Touch UI with multi-touch movement, camera, and action controls
+- [ ] One drivable vehicle with enter/exit interaction
+- [ ] Basic pedestrian and traffic spawners
+- [ ] One mission with start, objective, completion, and reward
+- [ ] Save/load for player and mission state
+
+## Phase 2 — Core open-world systems
+- [ ] District streaming and spawn/despawn rules
+- [ ] Vehicle roster and traffic behavior
+- [ ] Pedestrian schedules and reactions
+- [ ] Police alert / pursuit loop
+- [ ] Combat and interaction systems
+- [ ] Map, pause, settings, and accessibility UI
+
+## Phase 3 — Content and optimization
+- [ ] Expand to the four planned districts
+- [ ] Replace placeholders with licensed, quality-controlled assets
+- [ ] LOD/HLOD and occlusion-culling passes
+- [ ] Texture, mesh, shader, audio, and memory budgets
+- [ ] Thermal and sustained-performance profiling on target hardware
+
+## Phase 4 — Android release candidate
+- [ ] Android export templates and reproducible APK build
+- [ ] Install and smoke-test on physical Android devices
+- [ ] Test pause/resume, app backgrounding, storage, and save recovery
+- [ ] Verify controls across common aspect ratios
+- [ ] Final crash, performance, and package-size audit
+
+## Acceptance rule
+A task is complete only after its implementation and relevant verification evidence are recorded. Planned or authored code is not described as device-tested until it has actually been tested on a device.
