@@ -26,6 +26,6 @@ A vertical slice containing one compact city district, third-person player movem
 - Treat Android performance and touch controls as first-class requirements.
 
 ## Current status
-Repository connected and initialized. The technical plan is being established. No APK or on-device performance result is claimed yet.
+Godot starter project committed: procedural city blockout, third-person capsule controller, follow camera, keyboard controls, and Android touch HUD. This is an early graybox prototype; final 3D assets, vehicles, traffic, missions, save system, Android export, and physical-device verification are not complete.
 
 See [the roadmap](docs/ROADMAP.md) and [asset policy](docs/ASSET_POLICY.md).
