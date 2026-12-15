@@ -9,6 +9,7 @@ on:
       - "scripts/acquire_kinemiq_animations.py"
       - "scripts/acquire_charactercreator.py"
       - "scripts/acquire_mint_npcs.py"
+      - "scripts/acquire_ambientcg_pbr.py"
       - "assets/free-assets-selection.json"
   workflow_dispatch:
 
@@ -42,6 +43,9 @@ jobs:
 
       - name: Download and verify five realistic CC0 NPC candidates
         run: python3 scripts/acquire_mint_npcs.py
+
+      - name: Download and verify twelve ambientCG CC0 PBR material sets
+        run: python3 scripts/acquire_ambientcg_pbr.py
 
       - name: Commit downloaded model files into the project
         shell: bash
