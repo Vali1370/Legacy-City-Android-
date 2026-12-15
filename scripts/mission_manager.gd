@@ -19,8 +19,8 @@ const MISSIONS: Array[Dictionary] = [
 	{
 		"id": "mechanic_parts_01",
 		"title": "Mechanic parts run",
-		"giver": Vector3(-40.0, 0.0, 12.0),
-		"destination": Vector3(-72.0, 0.0, 44.0),
+		"giver": Vector3(-37.0, 0.0, -5.0),
+		"destination": Vector3(-69.0, 0.0, 38.0),
 		"reward": 400,
 		"contact_color": Color(0.25, 0.9, 0.55),
 		"destination_color": Color(0.3, 1.0, 0.65),
@@ -30,7 +30,7 @@ const MISSIONS: Array[Dictionary] = [
 		"id": "photography_route_01",
 		"title": "City photo tour",
 		"giver": Vector3(42.0, 0.0, -38.0),
-		"destination": Vector3(70.0, 0.0, -70.0),
+		"destination": Vector3(69.0, 0.0, -58.0),
 		"reward": 350,
 		"contact_color": Color(0.8, 0.45, 1.0),
 		"destination_color": Color(1.0, 0.55, 0.9),
@@ -121,9 +121,9 @@ func _create_mission_ui() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.anchor_left = 0.34
-	panel.anchor_top = 0.02
+	panel.anchor_top = 0.14
 	panel.anchor_right = 0.985
-	panel.anchor_bottom = 0.235
+	panel.anchor_bottom = 0.30
 	panel.offset_right = -8.0
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.025, 0.045, 0.07, 0.82)
