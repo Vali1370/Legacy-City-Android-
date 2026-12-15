@@ -49,7 +49,7 @@ def main():
    "source_url":SOURCE+"/tree/master/output",
    "license":"CC0-1.0",
    "license_url":SOURCE+"/blob/master/LICENSE-NOTES.md",
-   "license_verified":True,
+   "license_verified":True,\n   "author":"Kasper Olesen (generated CharacterCreator output; MakeHuman system assets)",
    "upstream_git_blob_sha1":expected_sha,
    "sha256":hashlib.sha256(data).hexdigest(),
    "size_bytes":len(data),
