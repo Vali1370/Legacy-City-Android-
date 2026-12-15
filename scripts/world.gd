@@ -8,8 +8,10 @@ const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/pedestrian.tscn")
 const TRAFFIC_SIGNAL_SCENE: PackedScene = preload("res://scenes/traffic_signal_controller.tscn")
 const MISSION_MANAGER_SCRIPT = preload("res://scripts/mission_manager.gd")
 const WANTED_MANAGER_SCRIPT = preload("res://scripts/wanted_manager.gd")
+const PBR_LIBRARY = preload("res://scripts/pbr_material_library.gd")
 
 var rng := RandomNumberGenerator.new()
+var production_materials: Dictionary = {}
 var building_window_transforms: Array[Transform3D] = []
 var rooftop_unit_transforms: Array[Transform3D] = []
 var storefront_glass_transforms: Array[Transform3D] = []
@@ -19,6 +21,8 @@ var storefront_awning_transforms: Array[Transform3D] = []
 
 func _ready() -> void:
 	rng.seed = 73421
+	production_materials = PBR_LIBRARY.load_materials("res://production_assets/asset-manifest.json", ["asphalt", "sidewalk_paving", "building_facade", "brick", "plaster", "concrete", "stone", "grass"])
+	print("Production PBR materials loaded: ", production_materials.size())
 	_setup_environment()
 	_create_ground()
 	_create_roads()
@@ -124,19 +128,19 @@ func _setup_environment() -> void:
 	add_child(sun)
 
 func _create_ground() -> void:
-	_add_box(self, Vector3(0.0, -0.25, 0.0), Vector3(240.0, 0.5, 240.0), Color(0.19, 0.25, 0.20), true)
+	_add_box(self, Vector3(0.0, -0.25, 0.0), Vector3(240.0, 0.5, 240.0), Color(0.19, 0.25, 0.20), true, _get_pbr_material("grass"))
 
 func _create_roads() -> void:
 	var asphalt := Color(0.105, 0.12, 0.135)
 	var sidewalk := Color(0.42, 0.43, 0.42)
 	for road_index in range(-3, 4):
 		var offset := float(road_index) * 32.0
-		_add_box(self, Vector3(offset, 0.025, 0.0), Vector3(8.5, 0.08, 240.0), asphalt, false)
-		_add_box(self, Vector3(0.0, 0.026, offset), Vector3(240.0, 0.08, 8.5), asphalt, false)
-		_add_box(self, Vector3(offset - 5.0, 0.035, 0.0), Vector3(1.0, 0.12, 240.0), sidewalk, false)
-		_add_box(self, Vector3(offset + 5.0, 0.035, 0.0), Vector3(1.0, 0.12, 240.0), sidewalk, false)
-		_add_box(self, Vector3(0.0, 0.035, offset - 5.0), Vector3(240.0, 0.12, 1.0), sidewalk, false)
-		_add_box(self, Vector3(0.0, 0.035, offset + 5.0), Vector3(240.0, 0.12, 1.0), sidewalk, false)
+		_add_box(self, Vector3(offset, 0.025, 0.0), Vector3(8.5, 0.08, 240.0), asphalt, false, _get_pbr_material("asphalt"))
+		_add_box(self, Vector3(0.0, 0.026, offset), Vector3(240.0, 0.08, 8.5), asphalt, false, _get_pbr_material("asphalt"))
+		_add_box(self, Vector3(offset - 5.0, 0.035, 0.0), Vector3(1.0, 0.12, 240.0), sidewalk, false, _get_pbr_material("sidewalk_paving"))
+		_add_box(self, Vector3(offset + 5.0, 0.035, 0.0), Vector3(1.0, 0.12, 240.0), sidewalk, false, _get_pbr_material("sidewalk_paving"))
+		_add_box(self, Vector3(0.0, 0.035, offset - 5.0), Vector3(240.0, 0.12, 1.0), sidewalk, false, _get_pbr_material("sidewalk_paving"))
+		_add_box(self, Vector3(0.0, 0.035, offset + 5.0), Vector3(240.0, 0.12, 1.0), sidewalk, false, _get_pbr_material("sidewalk_paving"))
 
 func _create_city_blocks() -> void:
 	var facade_colors: Array[Color] = [
@@ -166,7 +170,9 @@ func _create_city_blocks() -> void:
 	_create_building_detail_batches()
 
 func _add_building(position_3d: Vector3, size_3d: Vector3, color: Color) -> void:
-	_add_box(self, position_3d, size_3d, color, true)
+	var facade_roles: Array[String] = ["building_facade", "brick", "plaster", "concrete", "stone"]
+	var facade_role: String = facade_roles[rng.randi_range(0, facade_roles.size() - 1)]
+	_add_box(self, position_3d, size_3d, color, true, _get_pbr_material(facade_role))
 	_collect_building_windows(position_3d, size_3d)
 	_collect_storefronts(position_3d, size_3d)
 	if size_3d.y > 15.0:
@@ -359,10 +365,16 @@ func _add_multimesh_batch(batch_name: String, mesh: Mesh, material: Material, tr
 	instance.material_override = material
 	add_child(instance)
 
-func _add_box(parent: Node3D, position_3d: Vector3, size_3d: Vector3, color: Color, with_collision: bool) -> void:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.roughness = 0.88
+func _get_pbr_material(role: String) -> Material:
+	return production_materials.get(role) as Material
+
+func _add_box(parent: Node3D, position_3d: Vector3, size_3d: Vector3, color: Color, with_collision: bool, material_override: Material = null) -> void:
+	var material: Material = material_override
+	if material == null:
+		var fallback := StandardMaterial3D.new()
+		fallback.albedo_color = color
+		fallback.roughness = 0.88
+		material = fallback
 
 	var mesh_instance := MeshInstance3D.new()
 	var box_mesh := BoxMesh.new()
