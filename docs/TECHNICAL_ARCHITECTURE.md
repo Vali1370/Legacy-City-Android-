@@ -8,7 +8,8 @@
 
 ## Scene layout
 - `scenes/main.tscn`: world root and procedural district creation.
-- `scenes/player.tscn`: CharacterBody3D, capsule collision, camera pivot, spring arm, camera.
+- `scenes/player.tscn`: CharacterBody3D, capsule collision, separate humanoid visual child, camera pivot, spring arm and camera.
+- `scenes/humanoid_visual.tscn` / `scripts/humanoid_visual.gd`: original low-poly procedural human silhouette and lightweight velocity-driven limb gait; visual-only and scaled to fit the player collider.
 - `scenes/mobile_hud.tscn`: touch controls for movement, jump and vehicle interaction.
 - `scenes/vehicle.tscn`: player-controlled starter sedan graybox with bodywork, cabin, four tire/hub assemblies, bumpers, grille, mirrors, headlamps and tail lamps.
 - `scenes/traffic_vehicle.tscn`: lightweight AI traffic car.
@@ -19,11 +20,14 @@
 - `scripts/wanted_manager.gd`: wanted level, incident cooldown, pursuit spawning, line-of-sight checks, escape timer and arrest handling.
 - `scripts/police_unit.gd`: procedural graybox police cruiser with last-known-position pursuit, visibility checks and alternating emergency light meshes.
 - `scripts/mission_giver.gd`: procedural mission-contact character, floating mission label and lightweight idle animation.
-- `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input.
+- `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input; turns the visual child toward travel direction.
 - `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse, braking and collision-based crime reports.
 - `scripts/traffic_vehicle.gd`: lane patrol, signal-aware braking and same-lane headway control.
 - `scripts/traffic_signal_controller.gd`: timed north-south vehicle phases, all-red clearance and pedestrian walk phase.
 - `scripts/pedestrian.gd`: sidewalk waypoint walking, player awareness, separation steering and optional signal-gated crossing.
+
+## Player visual and animation
+The player collider and movement remain on the root CharacterBody3D. A separate child scene builds an original human-shaped placeholder from low-poly capsules and spheres: torso, neck, head, hair, nose, upper/lower arms, hands, thighs, shins and shoes. The visual script reads the parent velocity and floor state to animate a simple alternating walk/run gait, counter-swing the arms, and tuck the arms/legs slightly while airborne. The visual is hidden while driving; the existing vehicle interaction, camera and collision code remain separate. This is a procedural placeholder, not a rigged production character: there is no facial rig, clothing simulation, skeletal retargeting, authored animation set or final character texture.
 
 ## Police and wanted system
 The wanted manager is spawned with the world. The player sedan reports a pedestrian impact as a higher-severity incident and a traffic-vehicle impact as reckless driving when impact speed exceeds a threshold. Reports are rate-limited; wanted level is capped at five stars. One procedural police cruiser is spawned for lower alert levels and a second at three stars or above. Police use a physics ray query to check line of sight against world collision layer 1. When blocked or outside sight range, a cruiser pursues the player's last known position for a limited search interval instead of tracking the live position through walls. Red/blue emergency light meshes alternate while the cruiser is active. If a cruiser reaches arrest distance with direct sight, the player is returned to the starting station position and the alert is cleared. The prototype still lacks road graph navigation, actual siren audio, arrest animation, police dispatch, and advanced tactics.
