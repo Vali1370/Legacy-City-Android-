@@ -18,6 +18,7 @@ func _ready() -> void:
 	_spawn_player_vehicle()
 	_spawn_traffic_signal()
 	_spawn_traffic()
+	_create_crosswalk_markings()
 	_spawn_pedestrians()
 
 	var player := PLAYER_SCENE.instantiate() as CharacterBody3D
@@ -44,6 +45,12 @@ func _spawn_traffic() -> void:
 			traffic_car.set("travel_sign", 1 if lane_x < 0.0 else -1)
 			add_child(traffic_car)
 
+func _create_crosswalk_markings() -> void:
+	var stripe_color := Color(0.88, 0.89, 0.86)
+	for stripe_index in range(7):
+		var stripe_x := -3.6 + float(stripe_index) * 1.2
+		_add_box(self, Vector3(stripe_x, 0.09, -5.65), Vector3(0.62, 0.025, 0.42), stripe_color, false)
+
 func _spawn_pedestrians() -> void:
 	var routes: Array[Array] = [
 		[Vector3(-5.65, 0.08, -105.0), Vector3(-5.65, 0.08, 105.0)],
@@ -51,6 +58,16 @@ func _spawn_pedestrians() -> void:
 		[Vector3(-105.0, 0.08, -5.65), Vector3(105.0, 0.08, -5.65)],
 		[Vector3(105.0, 0.08, 5.65), Vector3(-105.0, 0.08, 5.65)]
 	]
+	var crossing_route: Array[Vector3] = [
+		Vector3(-5.65, 0.08, -5.65),
+		Vector3(5.65, 0.08, -5.65)
+	]
+	var crossing_pedestrian := PEDESTRIAN_SCENE.instantiate() as CharacterBody3D
+	crossing_pedestrian.position = crossing_route[0]
+	crossing_pedestrian.set("requires_crossing_signal", true)
+	add_child(crossing_pedestrian)
+	crossing_pedestrian.call("set_route", crossing_route)
+
 	for route_index in range(routes.size()):
 		var route: Array[Vector3] = routes[route_index]
 		for walker_index in range(2):
