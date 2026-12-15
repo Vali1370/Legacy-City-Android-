@@ -12,6 +12,10 @@ const WANTED_MANAGER_SCRIPT = preload("res://scripts/wanted_manager.gd")
 var rng := RandomNumberGenerator.new()
 var building_window_transforms: Array[Transform3D] = []
 var rooftop_unit_transforms: Array[Transform3D] = []
+var storefront_glass_transforms: Array[Transform3D] = []
+var storefront_door_transforms: Array[Transform3D] = []
+var storefront_sign_transforms: Array[Transform3D] = []
+var storefront_awning_transforms: Array[Transform3D] = []
 
 func _ready() -> void:
 	rng.seed = 73421
@@ -164,6 +168,7 @@ func _create_city_blocks() -> void:
 func _add_building(position_3d: Vector3, size_3d: Vector3, color: Color) -> void:
 	_add_box(self, position_3d, size_3d, color, true)
 	_collect_building_windows(position_3d, size_3d)
+	_collect_storefronts(position_3d, size_3d)
 	if size_3d.y > 15.0:
 		var roof_origin := position_3d + Vector3(0.0, size_3d.y * 0.5 + 0.65, 0.0)
 		rooftop_unit_transforms.append(Transform3D(Basis.from_scale(Vector3(2.2, 1.0, 1.5)), roof_origin))
@@ -212,6 +217,72 @@ func _create_building_detail_batches() -> void:
 	roof_material.albedo_color = Color(0.25, 0.27, 0.28)
 	roof_material.roughness = 0.92
 	_add_multimesh_batch("RooftopHVAC", roof_mesh, roof_material, rooftop_unit_transforms)
+
+	var glass_mesh := BoxMesh.new()
+	glass_mesh.size = Vector3.ONE
+	var glass_material := StandardMaterial3D.new()
+	glass_material.albedo_color = Color(0.055, 0.18, 0.23)
+	glass_material.metallic = 0.38
+	glass_material.roughness = 0.2
+	glass_material.emission_enabled = true
+	glass_material.emission = Color(0.015, 0.045, 0.055)
+	glass_material.emission_energy_multiplier = 0.4
+	_add_multimesh_batch("StorefrontGlass", glass_mesh, glass_material, storefront_glass_transforms)
+
+	var door_mesh := BoxMesh.new()
+	door_mesh.size = Vector3.ONE
+	var door_material := StandardMaterial3D.new()
+	door_material.albedo_color = Color(0.12, 0.105, 0.085)
+	door_material.roughness = 0.58
+	_add_multimesh_batch("StorefrontDoors", door_mesh, door_material, storefront_door_transforms)
+
+	var sign_mesh := BoxMesh.new()
+	sign_mesh.size = Vector3.ONE
+	var sign_material := StandardMaterial3D.new()
+	sign_material.albedo_color = Color(0.55, 0.28, 0.12)
+	sign_material.roughness = 0.72
+	_add_multimesh_batch("StorefrontSignPanels", sign_mesh, sign_material, storefront_sign_transforms)
+
+	var awning_mesh := BoxMesh.new()
+	awning_mesh.size = Vector3.ONE
+	var awning_material := StandardMaterial3D.new()
+	awning_material.albedo_color = Color(0.18, 0.31, 0.32)
+	awning_material.roughness = 0.82
+	_add_multimesh_batch("StorefrontAwnings", awning_mesh, awning_material, storefront_awning_transforms)
+
+
+func _collect_storefronts(center: Vector3, dimensions: Vector3) -> void:
+	if dimensions.y < 8.0:
+		return
+	var panel_width_x := minf(3.2, dimensions.x * 0.30)
+	var panel_width_z := minf(3.2, dimensions.z * 0.30)
+	var door_width := 1.0
+	var door_height := 2.45
+	var glass_height := 2.15
+	var facade_y := 1.55
+	var sign_y := 3.05
+	for side in [-1.0, 1.0]:
+		var z := center.z + side * (dimensions.z * 0.5 + 0.09)
+		for offset in [-1.0, 1.0]:
+			var x := center.x + offset * dimensions.x * 0.23
+			storefront_glass_transforms.append(Transform3D(Basis.from_scale(Vector3(panel_width_x, glass_height, 0.12)), Vector3(x, facade_y, z)))
+		storefront_door_transforms.append(Transform3D(Basis.from_scale(Vector3(door_width, door_height, 0.16)), Vector3(center.x, door_height * 0.5, z + side * 0.025)))
+		storefront_sign_transforms.append(Transform3D(Basis.from_scale(Vector3(dimensions.x * 0.78, 0.62, 0.22)), Vector3(center.x, sign_y, z)))
+		storefront_awning_transforms.append(Transform3D(Basis.from_scale(Vector3(dimensions.x * 0.82, 0.16, 0.85)), Vector3(center.x, 2.75, z + side * 0.42)))
+
+	for side in [-1.0, 1.0]:
+		var x := center.x + side * (dimensions.x * 0.5 + 0.09)
+		var rotation := Basis(Vector3.UP, PI * 0.5)
+		for offset in [-1.0, 1.0]:
+			var z := center.z + offset * dimensions.z * 0.23
+			var glass_basis := rotation * Basis.from_scale(Vector3(0.12, glass_height, panel_width_z))
+			storefront_glass_transforms.append(Transform3D(glass_basis, Vector3(x, facade_y, z)))
+		var door_basis := rotation * Basis.from_scale(Vector3(0.16, door_height, door_width))
+		storefront_door_transforms.append(Transform3D(door_basis, Vector3(x + side * 0.025, door_height * 0.5, center.z)))
+		var sign_basis := rotation * Basis.from_scale(Vector3(0.22, 0.62, dimensions.z * 0.78))
+		storefront_sign_transforms.append(Transform3D(sign_basis, Vector3(x, sign_y, center.z)))
+		var awning_basis := rotation * Basis.from_scale(Vector3(0.85, 0.16, dimensions.z * 0.82))
+		storefront_awning_transforms.append(Transform3D(awning_basis, Vector3(x + side * 0.42, 2.75, center.z)))
 
 func _create_city_details() -> void:
 	var road_marking_transforms: Array[Transform3D] = []
