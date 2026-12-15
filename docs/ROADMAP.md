@@ -36,6 +36,7 @@
 - [x] Add procedural facade windows, rooftop equipment, road markings, streetlights and sidewalk trees using batched geometry (source committed; runtime verification pending)
 - [x] Add ground-floor storefront glass, doors, sign panels and awnings with MultiMesh batching (source committed; runtime verification pending)
 - [x] Add an original procedural humanoid player placeholder with scripted gait and basic motion states (source committed; runtime verification pending)
+- [x] Add optional rigged-character PackedScene hook with procedural fallback and documented licensed-asset import checklist (source committed; no external model imported yet)
 - [ ] Acquire and import a licensed rigged player character and retarget locomotion animations
 - [ ] Replace primitive architecture with modular licensed building kits
 - [ ] Add PBR material variation, storefronts, signage and street furniture
