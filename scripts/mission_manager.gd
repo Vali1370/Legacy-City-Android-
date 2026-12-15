@@ -10,7 +10,7 @@ const MISSIONS: Array[Dictionary] = [
 	{
 		"id": "courier_delivery_01",
 		"title": "Courier delivery",
-		"giver": Vector3(7.0, 0.0, 10.0),
+		"giver": Vector3(5.65, 0.0, 10.0),
 		"destination": Vector3(12.0, 0.0, -32.0),
 		"reward": 250,
 		"contact_color": Color(1.0, 0.68, 0.12),
@@ -30,7 +30,7 @@ const MISSIONS: Array[Dictionary] = [
 	{
 		"id": "photography_route_01",
 		"title": "City photo tour",
-		"giver": Vector3(42.0, 0.0, -38.0),
+		"giver": Vector3(37.0, 0.0, -37.0),
 		"destination": Vector3(69.0, 0.0, -58.0),
 		"reward": 350,
 		"contact_color": Color(0.8, 0.45, 1.0),
