@@ -10,7 +10,7 @@
 - `scenes/main.tscn`: world root and procedural district creation.
 - `scenes/player.tscn`: CharacterBody3D, capsule collision, camera pivot, spring arm, camera.
 - `scenes/mobile_hud.tscn`: touch controls for movement, jump and vehicle interaction.
-- `scenes/vehicle.tscn`: player-controlled starter sedan graybox.
+- `scenes/vehicle.tscn`: player-controlled starter sedan graybox with bodywork, cabin, four tire/hub assemblies, bumpers, grille, mirrors, headlamps and tail lamps.
 - `scenes/traffic_vehicle.tscn`: lightweight AI traffic car.
 - `scenes/traffic_signal_controller.tscn`: signal controller and visible signal lamps.
 - `scenes/pedestrian.tscn`: capsule pedestrian following a sidewalk route.
