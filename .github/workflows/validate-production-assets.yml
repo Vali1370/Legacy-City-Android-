@@ -6,6 +6,8 @@ on:
     paths:
       - ".github/workflows/validate-production-assets.yml"
       - "scripts/validate_production_asset_imports.gd"
+      - "scripts/production_asset_gallery.gd"
+      - "scenes/production_asset_gallery.tscn"
       - "assets/production/**"
       - "production_assets/asset-manifest.json"
   workflow_dispatch:
