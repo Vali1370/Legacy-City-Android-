@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/vehicle.gd" id="1_vehicle"]
 
@@ -21,6 +21,52 @@ albedo_color = Color(0.08, 0.14, 0.18, 1)
 metallic = 0.25
 roughness = 0.18
 
+[sub_resource type="CylinderMesh" id="WheelTireMesh"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.28
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="WheelTireMaterial"]
+albedo_color = Color(0.035, 0.04, 0.045, 1)
+roughness = 0.94
+
+[sub_resource type="CylinderMesh" id="WheelHubMesh"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.30
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="WheelHubMaterial"]
+albedo_color = Color(0.48, 0.51, 0.53, 1)
+metallic = 0.78
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="TrimMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="TrimMaterial"]
+albedo_color = Color(0.075, 0.085, 0.09, 1)
+metallic = 0.42
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="LightMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="HeadlampMaterial"]
+albedo_color = Color(0.88, 0.84, 0.68, 1)
+emission_enabled = true
+emission = Color(0.65, 0.56, 0.34, 1)
+emission_energy_multiplier = 0.8
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="TailLampMaterial"]
+albedo_color = Color(0.62, 0.035, 0.025, 1)
+emission_enabled = true
+emission = Color(0.38, 0.012, 0.008, 1)
+emission_energy_multiplier = 0.7
+roughness = 0.28
+
 [node name="StarterSedan" type="CharacterBody3D"]
 script = ExtResource("1_vehicle")
 floor_snap_length = 0.25
@@ -38,3 +84,117 @@ surface_material_override/0 = SubResource("BodyPaint")
 position = Vector3(0, 1.12, -0.12)
 mesh = SubResource("VehicleCabin")
 surface_material_override/0 = SubResource("Glass")
+
+[node name="Hood" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.86, -1.15)
+mesh = SubResource("TrimMesh")
+scale = Vector3(1.72, 0.16, 1.25)
+surface_material_override/0 = SubResource("BodyPaint")
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.85, 1.28)
+mesh = SubResource("TrimMesh")
+scale = Vector3(1.72, 0.14, 0.72)
+surface_material_override/0 = SubResource("BodyPaint")
+
+[node name="FrontBumper" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.34, -1.94)
+mesh = SubResource("TrimMesh")
+scale = Vector3(1.78, 0.2, 0.16)
+surface_material_override/0 = SubResource("TrimMaterial")
+
+[node name="RearBumper" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.34, 1.94)
+mesh = SubResource("TrimMesh")
+scale = Vector3(1.78, 0.2, 0.16)
+surface_material_override/0 = SubResource("TrimMaterial")
+
+[node name="FrontGrille" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.56, -1.94)
+mesh = SubResource("TrimMesh")
+scale = Vector3(0.72, 0.22, 0.035)
+surface_material_override/0 = SubResource("TrimMaterial")
+
+[node name="LeftHeadlamp" type="MeshInstance3D" parent="."]
+position = Vector3(-0.63, 0.64, -1.94)
+mesh = SubResource("LightMesh")
+scale = Vector3(0.38, 0.2, 0.045)
+surface_material_override/0 = SubResource("HeadlampMaterial")
+
+[node name="RightHeadlamp" type="MeshInstance3D" parent="."]
+position = Vector3(0.63, 0.64, -1.94)
+mesh = SubResource("LightMesh")
+scale = Vector3(0.38, 0.2, 0.045)
+surface_material_override/0 = SubResource("HeadlampMaterial")
+
+[node name="LeftTailLamp" type="MeshInstance3D" parent="."]
+position = Vector3(-0.66, 0.62, 1.94)
+mesh = SubResource("LightMesh")
+scale = Vector3(0.34, 0.22, 0.045)
+surface_material_override/0 = SubResource("TailLampMaterial")
+
+[node name="RightTailLamp" type="MeshInstance3D" parent="."]
+position = Vector3(0.66, 0.62, 1.94)
+mesh = SubResource("LightMesh")
+scale = Vector3(0.34, 0.22, 0.045)
+surface_material_override/0 = SubResource("TailLampMaterial")
+
+[node name="LeftMirror" type="MeshInstance3D" parent="."]
+position = Vector3(-0.91, 1.04, -0.55)
+mesh = SubResource("TrimMesh")
+scale = Vector3(0.18, 0.13, 0.25)
+surface_material_override/0 = SubResource("TrimMaterial")
+
+[node name="RightMirror" type="MeshInstance3D" parent="."]
+position = Vector3(0.91, 1.04, -0.55)
+mesh = SubResource("TrimMesh")
+scale = Vector3(0.18, 0.13, 0.25)
+surface_material_override/0 = SubResource("TrimMaterial")
+
+[node name="FrontLeftWheel" type="MeshInstance3D" parent="."]
+position = Vector3(-0.91, 0.38, -1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelTireMesh")
+surface_material_override/0 = SubResource("WheelTireMaterial")
+
+[node name="FrontLeftWheelHub" type="MeshInstance3D" parent="."]
+position = Vector3(-0.91, 0.38, -1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelHubMesh")
+surface_material_override/0 = SubResource("WheelHubMaterial")
+
+[node name="FrontRightWheel" type="MeshInstance3D" parent="."]
+position = Vector3(0.91, 0.38, -1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelTireMesh")
+surface_material_override/0 = SubResource("WheelTireMaterial")
+
+[node name="FrontRightWheelHub" type="MeshInstance3D" parent="."]
+position = Vector3(0.91, 0.38, -1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelHubMesh")
+surface_material_override/0 = SubResource("WheelHubMaterial")
+
+[node name="RearLeftWheel" type="MeshInstance3D" parent="."]
+position = Vector3(-0.91, 0.38, 1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelTireMesh")
+surface_material_override/0 = SubResource("WheelTireMaterial")
+
+[node name="RearLeftWheelHub" type="MeshInstance3D" parent="."]
+position = Vector3(-0.91, 0.38, 1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelHubMesh")
+surface_material_override/0 = SubResource("WheelHubMaterial")
+
+[node name="RearRightWheel" type="MeshInstance3D" parent="."]
+position = Vector3(0.91, 0.38, 1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelTireMesh")
+surface_material_override/0 = SubResource("WheelTireMaterial")
+
+[node name="RearRightWheelHub" type="MeshInstance3D" parent="."]
+position = Vector3(0.91, 0.38, 1.2)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("WheelHubMesh")
+surface_material_override/0 = SubResource("WheelHubMaterial")
