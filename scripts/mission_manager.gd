@@ -237,7 +237,10 @@ func _sync_markers() -> void:
 			marker.visible = str(mission_states.get(mission_id, "available")) == "available" and active_mission_id == ""
 		var giver: Node3D = mission_givers.get(mission_id)
 		if is_instance_valid(giver):
-			giver.call("set_mission_state", str(mission_states.get(mission_id, "available")))
+			var giver_state := str(mission_states.get(mission_id, "available"))
+			if active_mission_id != "" and mission_id != active_mission_id and giver_state == "available":
+				giver_state = "locked"
+			giver.call("set_mission_state", giver_state)
 	if is_instance_valid(destination_marker):
 		destination_marker.visible = active_mission_id != ""
 		if active_mission_id != "":
