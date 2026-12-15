@@ -1,0 +1,3 @@
+asset_id,asset_name,category,source_url,author,license,license_proof,project_path,modifications,validation_status
+ENV_BLOCKOUT_001,Procedural city blockout,environment,Original project code,Legacy City team,Original code,Repository history,res://scripts/world.gd,Procedural primitive geometry,Prototype only
+PLAYER_BLOCKOUT_001,Procedural capsule player,character,Original project code,Legacy City team,Original code,Repository history,res://scenes/player.tscn,Primitive capsule mesh and collision,Prototype only
