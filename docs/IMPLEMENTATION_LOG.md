@@ -1,11 +1,22 @@
 # Implementation Log
 
+## 2026-12-15 — Procedural city visual-detail pass
+- Added instanced facade windows to all generated building shells, with separate transforms for front/back and side elevations.
+- Added simple rooftop HVAC blocks to taller buildings.
+- Added dashed center markings on the main north-south and east-west roads.
+- Added repeated streetlight poles and lamp heads along the main road corridors.
+- Added sidewalk tree trunks and canopies as batched meshes.
+- Used MultiMesh batches for repeated geometry to reduce per-object scene-node and draw-call overhead compared with one MeshInstance3D per detail.
+- Updated the asset register to identify these original procedural placeholders and their unverified status.
+- Scope note: this is a visual graybox improvement, not final realistic art. No external models or textures were downloaded.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, visual placement, MultiMesh transforms, occlusion, frame time and Android performance are NOT verified.
+
 ## 2026-12-15 — Police visibility, emergency lights and arrest prototype
 - Corrected police unit instantiation to use CharacterBody3D, matching the police controller's base class.
 - Added physics ray-query line-of-sight checks against world collision layer 1 and a configurable sight range.
 - Police now pursue the last known player position while sight is blocked, then stop searching after a bounded interval.
 - Added alternating red/blue emissive emergency light meshes.
-- Added proximity arrest when a police unit reaches the player with direct sight; the player and active vehicle are returned to the starting station position and the wanted state is cleared.
+- Added proximity arrest when a police unit reaches the player with direct sight; the player and active vehicle are returned to the starting station position and the alert is cleared.
 - Scope note: direct steering is still not road/path navigation; there is no siren audio, arrest animation, dispatch system or advanced police tactics.
 - Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, ray-query behavior, collision layers, arrest state, visual animation and Android performance are NOT verified.
 
@@ -31,7 +42,7 @@
 - Added idle sway and label states for MISSION AVAILABLE, JOB IN PROGRESS and THANK YOU.
 - Moved the contacts onto sidewalk/corner positions in the graybox layout.
 - Mission acceptance remains distance-gated and uses the existing MISSION touch action / M keyboard action.
-- Scope note: these are static mission contacts with a simple idle animation, not full walking or conversational NPC AI.
+- Scope note: these are static mission contacts with a simple idle animation, not full walking AI.
 - Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, Label3D rendering, scene integration, interaction distances, animation and Android performance are NOT verified.
 
 ## 2026-12-15 — Multi-mission board and save migration
