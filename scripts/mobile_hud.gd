@@ -13,6 +13,7 @@ func _ready() -> void:
 	_add_action_button(root, "◀", "move_left", Vector4(0.01, 0.85, 0.12, 0.97))
 	_add_action_button(root, "▶", "move_right", Vector4(0.23, 0.85, 0.34, 0.97))
 	_add_action_button(root, "JUMP", "jump", Vector4(0.86, 0.82, 0.99, 0.97))
+	_add_action_button(root, "ENTER / EXIT", "interact", Vector4(0.72, 0.66, 0.98, 0.78))
 
 func _add_action_button(parent: Control, label_text: String, action_name: StringName, anchors: Vector4) -> void:
 	var button := Button.new()
@@ -26,7 +27,7 @@ func _add_action_button(parent: Control, label_text: String, action_name: String
 	button.offset_right = -3.0
 	button.offset_bottom = -3.0
 	button.focus_mode = Control.FOCUS_NONE
-	button.add_theme_font_size_override("font_size", 22)
+	button.add_theme_font_size_override("font_size", 18 if action_name == "interact" else 22)
 	button.add_theme_stylebox_override("normal", BUTTON_STYLE.make_style(Color(0.06, 0.09, 0.13, 0.62)))
 	button.add_theme_stylebox_override("pressed", BUTTON_STYLE.make_style(Color(0.12, 0.38, 0.62, 0.88)))
 	button.button_down.connect(_press_action.bind(action_name))
