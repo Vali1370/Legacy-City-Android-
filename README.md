@@ -10,7 +10,7 @@ An original third-person open-world action game for Android, developed with Godo
 - World: medium-sized, streamed by districts
 
 ## First playable milestone
-A vertical slice containing one compact city district, third-person player movement, one drivable vehicle, basic traffic/NPCs, and short missions with persistent progress.
+A vertical slice containing one compact city district, third-person player movement, one drivable vehicle, basic traffic/NPCs, short missions and persistent progress.
 
 ## Planned districts
 1. Downtown
@@ -36,10 +36,10 @@ The graybox prototype currently includes:
 - Basic central north-south traffic signal and same-lane headway braking.
 - Data-driven mission board with courier delivery (250 credits), mechanic parts run (400 credits), and city photo tour (350 credits).
 - Three procedural NPC mission givers with distinct outfit colors, floating status labels and simple idle sway.
-- Three contact markers, one active destination marker, nearest-contact acceptance, single-active-mission progression and a mission-status HUD.
-- Version-2 JSON persistence for all mission states, active mission ID and credits, with migration from the previous version-1 courier save.
+- Version-2 JSON persistence for mission states, active mission ID and credits, with migration from the previous version-1 courier save.
+- Basic five-star wanted level and a procedural police cruiser pursuit triggered by high-speed pedestrian or traffic collisions; higher alert levels can spawn a second cruiser.
 
-Traffic and pedestrian agents remain lightweight prototypes, not a full simulation. Pedestrian steering does not yet provide full static-obstacle navigation, schedules or advanced crowd behavior. Mission givers are stationary contact NPCs, not walking AI. Player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
+This remains an early graybox. Police behavior is a direct-steering prototype without line-of-sight, road pathfinding, arrest, siren audio or advanced tactics. Pedestrian steering does not yet provide full static-obstacle navigation or schedules. Mission givers are stationary contacts. Player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
 
 ## Verification status
 Source changes are committed, but Godot editor/headless validation and Android export have not been run in the current environment. No APK or physical-device test is claimed. See [the roadmap](docs/ROADMAP.md), [implementation log](docs/IMPLEMENTATION_LOG.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
