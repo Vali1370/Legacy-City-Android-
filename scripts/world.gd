@@ -5,6 +5,7 @@ const HUD_SCENE: PackedScene = preload("res://scenes/mobile_hud.tscn")
 const VEHICLE_SCENE: PackedScene = preload("res://scenes/vehicle.tscn")
 const TRAFFIC_SCENE: PackedScene = preload("res://scenes/traffic_vehicle.tscn")
 const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/pedestrian.tscn")
+const TRAFFIC_SIGNAL_SCENE: PackedScene = preload("res://scenes/traffic_signal_controller.tscn")
 
 var rng := RandomNumberGenerator.new()
 
@@ -15,6 +16,7 @@ func _ready() -> void:
 	_create_roads()
 	_create_city_blocks()
 	_spawn_player_vehicle()
+	_spawn_traffic_signal()
 	_spawn_traffic()
 	_spawn_pedestrians()
 
@@ -29,6 +31,10 @@ func _spawn_player_vehicle() -> void:
 	var vehicle := VEHICLE_SCENE.instantiate() as Node3D
 	vehicle.position = Vector3(0.0, 0.2, 5.5)
 	add_child(vehicle)
+
+func _spawn_traffic_signal() -> void:
+	var signal_controller := TRAFFIC_SIGNAL_SCENE.instantiate()
+	add_child(signal_controller)
 
 func _spawn_traffic() -> void:
 	for lane_x in [-2.15, 2.15]:
