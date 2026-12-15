@@ -12,7 +12,7 @@
 - [x] Third-person character controller and camera (source committed; runtime verification pending)
 - [ ] Touch UI with multi-touch movement, camera, and action controls (basic buttons committed; multi-touch verification pending)
 - [x] One drivable vehicle with enter/exit interaction (source committed; runtime verification pending)
-- [x] Basic traffic and pedestrian agents (source committed; runtime verification pending; no general obstacle avoidance yet)
+- [x] Basic traffic and pedestrian agents (source committed; runtime verification pending)
 - [x] First courier mission with accept interaction, destination marker, completion and credits reward (source committed; runtime verification pending)
 - [x] Versioned JSON save/load for mission states and credits, including migration from save version 1 (source committed; runtime verification pending)
 - [x] Three visible procedural mission-giver NPCs with mission-state labels and idle animation (source committed; runtime verification pending)
@@ -23,7 +23,8 @@
 - [x] Basic north-south traffic signal cycle and same-lane headway braking (source committed; runtime verification pending)
 - [ ] Full intersection phases, cross-traffic routing and robust obstacle avoidance
 - [x] Basic pedestrian walk phase and signal-gated crossing prototype (source committed; runtime verification pending)
-- [ ] Walking NPC navigation, avoidance, schedules and reactions to the player
+- [x] Pedestrian player-awareness, close-range yielding, endpoint pauses and lightweight crowd separation (source committed; runtime verification pending)
+- [ ] Navigation around static obstacles, pedestrian schedules and richer reactions
 - [ ] Police alert / pursuit loop
 - [ ] Combat and interaction systems
 - [x] Data-driven mission board with three mission contacts, distinct objectives/rewards, one active job at a time and persistent progression (source committed; runtime verification pending)
