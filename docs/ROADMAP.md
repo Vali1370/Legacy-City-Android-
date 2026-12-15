@@ -35,7 +35,9 @@
 - [x] Curate 122 realistic CC0 GLB candidates and add automated download/verification/commit workflow (acquisition run pending)
 - [x] Define an automated production-asset and package-size gate
 - [ ] Import and visually approve a production-quality rigged player with a real face and detailed clothing
-- [ ] Import at least five distinct human NPCs and verified humanoid animations
+- [ ] Import at least five distinct human NPCs
+- [x] Add pinned KinemIQ CC0 animation-pack acquisition and checksum/license verification to the asset workflow (download pending next workflow run)
+- [ ] Import, inspect and retarget KinemIQ clips onto the final approved humanoid skeleton
 - [ ] Replace the primitive starter car and traffic with complete detailed vehicles
 - [ ] Replace cube buildings with modular detailed city architecture and PBR materials
 - [ ] Replace sphere-canopy trees with varied, branch/leaf-detailed vegetation

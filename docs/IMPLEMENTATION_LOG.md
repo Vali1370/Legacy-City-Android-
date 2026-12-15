@@ -32,3 +32,10 @@
 - Added an optional PackedScene hook for an imported rigged character and an AnimationPlayer clip bridge.
 - Kept the procedural fallback; no external character or animation clips have yet been assigned.
 - Verification: source commits completed; model import, rig retargeting and playback remain unverified.
+
+
+## 2026-12-16 — KinemIQ animation acquisition pipeline
+- Added a pinned downloader for the official KinemIQ v1.0 GLB release (2,224,141-byte archive; SHA-256 64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc).
+- The workflow verifies the exact archive checksum, retrieves and checks the CC0 license, inspects GLB v2 structure, extracts only GLB files containing animation clips, records actual clip names and checksums, and appends entries to the production asset manifest.
+- The mannequin included in the animation release is not approved as the hero character. Clips are supplemental until retargeted and tested on the final human rig.
+- The acquisition workflow will download these files on its next run and commit them to the project. This commit adds the acquisition pipeline only; it does not claim the animation binaries are already present.

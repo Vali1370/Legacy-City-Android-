@@ -31,6 +31,9 @@ jobs:
       - name: Download and verify curated CC0 models
         run: python3 scripts/acquire_free_assets.py
 
+      - name: Download and verify CC0 humanoid animation clips
+        run: python3 scripts/acquire_kinemiq_animations.py
+
       - name: Commit downloaded model files into the project
         shell: bash
         run: |
@@ -42,5 +45,5 @@ jobs:
             echo "All curated model files already exist and are unchanged."
             exit 0
           fi
-          git commit -m "assets: import 122 free CC0 realistic GLB models"
+          git commit -m "assets: import free CC0 city models and KinemIQ animation clips"
           git push origin HEAD:main
