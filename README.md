@@ -28,6 +28,7 @@ A vertical slice containing one compact city district, third-person player movem
 ## Current source status
 The graybox prototype currently includes:
 - Procedural city blockout and third-person capsule controller.
+- Procedural facade windows, rooftop HVAC details, dashed road center markings, repeated streetlights and sidewalk trees using batched MultiMesh geometry.
 - Follow camera, keyboard movement, jump, and Android touch HUD.
 - Starter sedan with arcade driving and enter/exit interaction.
 - Six AI traffic cars patrolling two opposing lanes.
@@ -39,7 +40,7 @@ The graybox prototype currently includes:
 - Version-2 JSON persistence for mission states, active mission ID and credits, with migration from the previous version-1 courier save.
 - Five-star wanted level and police pursuit with direct visibility checks, last-known-position searching, alternating emergency lights and proximity arrest.
 
-This remains an early graybox. Police behavior uses direct steering rather than road graph navigation and has no siren audio, dispatch system or arrest animation. Pedestrian steering does not yet provide full static-obstacle navigation or schedules. Mission givers are stationary contacts. Player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
+This remains an early graybox. The new environment details are primitive procedural placeholders, not final realistic assets. Police behavior uses direct steering rather than road graph navigation and has no siren audio, dispatch system or arrest animation. Pedestrian steering does not yet provide full static-obstacle navigation or schedules. Mission givers are stationary contacts. Player/vehicle save state, district streaming, licensed final assets and Android export remain incomplete.
 
 ## Verification status
 Source changes are committed, but Godot editor/headless validation and Android export have not been run in the current environment. No APK or physical-device test is claimed. See [the roadmap](docs/ROADMAP.md), [implementation log](docs/IMPLEMENTATION_LOG.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
