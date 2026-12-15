@@ -1,46 +1,55 @@
 # Implementation Log
 
+## 2026-12-15 — Procedural mission-giver NPCs
+- Added `scripts/mission_giver.gd`, which builds a lightweight character from primitive 3D meshes (torso, head, arms and legs) and displays a billboard Label3D above the character.
+- Spawned one distinct contact NPC for each of the three mission definitions. Outfit colors match the mission contact marker.
+- Added idle sway and label states for MISSION AVAILABLE, JOB IN PROGRESS and THANK YOU.
+- Moved the contacts onto sidewalk/corner positions in the graybox layout.
+- Mission acceptance remains distance-gated and uses the existing MISSION touch action / M keyboard action.
+- Scope note: these are static mission contacts with a simple idle animation, not full walking or conversational NPC AI.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, Label3D rendering, scene integration, interaction distances, animation and Android performance are NOT verified.
+
 ## 2026-12-15 — Multi-mission board and save migration
 - Replaced the single-job state machine with a data-driven mission list: courier delivery (250 credits), mechanic parts run (400 credits), and city photo tour (350 credits).
 - Added three distinct contact markers and one destination marker for the currently active mission.
-- MISSION / M accepts the nearest available contact when the player is within interaction range. Only one mission can be active at a time; completed missions cannot be repeated or paid twice.
-- Expanded the HUD with mission title, objective distance, total credits and each job's AVAILABLE / ACTIVE / COMPLETED status. Moved the panel below the top-right MISSION button to avoid direct overlap.
+- MISSION / M accepts the nearest available contact when the player is within interaction range. Only one job may be active at a time; completed missions cannot be repeated or paid twice.
+- Expanded the HUD with mission title, objective distance, total credits and each job's AVAILABLE / ACTIVE / COMPLETED status.
 - Upgraded local save data to version 2, storing all mission states, active mission ID and credits. Added migration from the previous version-1 courier save.
-- Verification: GitHub source commits completed. Godot is not installed in the current execution environment, so parsing, scene integration, UI rendering, save migration and gameplay remain NOT verified in-engine or on Android.
+- Verification: source committed; runtime validation is pending.
 
 ## 2026-12-15 — Persistent mission progress and credits
 - Added a version-1 JSON save at `user://legacy_city_save.json`.
 - Mission acceptance and successful completion persist immediately; credits are restored on startup.
 - Added validation for JSON shape, save version, mission ID, mission state and numeric credits. Missing, unreadable, malformed or unsupported saves fall back to a new-game state with a warning.
-- Verification: source committed to GitHub. Runtime validation is pending.
+- Verification: source committed; runtime validation is pending.
 
 ## 2026-12-15 — First playable mission prototype
 - Added a courier mission state machine with proximity-based acceptance, active objective, destination marker, completion radius and 250-credit reward.
 - Added a mission HUD panel with a mobile MISSION button; desktop can use M.
 - Registered the player in a group so the mission manager can locate the active character.
-- Verification: source committed to GitHub. Godot editor and physical-device validation are pending.
+- Verification: source committed; Godot editor and physical-device validation are pending.
 
 ## 2026-12-15 — Signalized pedestrian crossing prototype
 - Added a pedestrian-walk phase after vehicle yellow and all-red clearance, followed by an all-red clearance before traffic resumes.
 - Added a pedestrian signal lamp, crosswalk markings and one pedestrian agent that waits for the walk phase before crossing.
-- Verification: Godot parsing, scene import, timing, pedestrian movement and vehicle/pedestrian safety are NOT verified.
+- Verification: engine parsing, scene import, timing, pedestrian movement and vehicle/pedestrian safety are NOT verified.
 
 ## 2026-12-15 — Traffic signal and headway prototype
 - Added a reusable signal controller scene with a timed green/yellow/all-red cycle and visible signal lamps at the central junction.
 - Updated traffic cars to brake for the red/all-red phase before the stop line and resume on green.
 - Added simple same-lane headway braking to reduce rear-end overlap between prototype traffic agents.
-- Verification: this is a one-axis prototype, not a complete traffic simulation; engine/runtime validation is pending.
+- Verification: one-axis prototype; engine/runtime validation is pending.
 
 ## 2026-12-15 — Traffic and pedestrian prototype
 - Added a reusable traffic car scene and lightweight lane patrol controller.
 - Spawned six traffic cars in two opposing lanes along the central north-south road.
 - Added a pedestrian capsule scene with waypoint-based walking and endpoint turnaround.
 - Spawned eight pedestrians along four sidewalk corridors.
-- Verification: Godot parsing, scene import, collision behavior, gameplay and Android export are NOT verified.
+- Verification: engine/runtime validation and Android export are pending.
 
 ## 2026-12-15 — Vehicle interaction prototype
 - Added a drivable starter sedan graybox with CharacterBody3D collision and a lightweight arcade controller.
 - Added player enter/exit interaction (desktop E and on-screen ENTER / EXIT button).
 - Reused movement controls for throttle, reverse and steering; player camera remains attached to the player anchor while driving.
 - Spawned the vehicle beside the initial player start position.
-- Verification: Godot parsing, scene import, gameplay and Android export are NOT verified.
+- Verification: engine/runtime validation and Android export are pending.
