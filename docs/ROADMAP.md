@@ -9,9 +9,9 @@
 
 ## Phase 1 — Playable vertical slice
 - [ ] One small, optimized city district with streaming boundaries
-- [ ] Third-person character controller and camera
-- [ ] Touch UI with multi-touch movement, camera, and action controls
-- [ ] One drivable vehicle with enter/exit interaction
+- [x] Third-person character controller and camera (source committed; runtime verification pending)
+- [ ] Touch UI with multi-touch movement, camera, and action controls (basic buttons committed; multi-touch verification pending)
+- [x] One drivable vehicle with enter/exit interaction (source committed; runtime verification pending)
 - [ ] Basic pedestrian and traffic spawners
 - [ ] One mission with start, objective, completion, and reward
 - [ ] Save/load for player and mission state
