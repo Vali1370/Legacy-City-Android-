@@ -14,7 +14,7 @@
 - [x] One drivable vehicle with enter/exit interaction (source committed; runtime verification pending)
 - [x] Basic traffic and pedestrian agents (source committed; runtime verification pending; no general obstacle avoidance yet)
 - [x] First courier mission with accept interaction, destination marker, completion and credits reward (source committed; runtime verification pending)
-- [x] Versioned JSON save/load for courier mission state and credits (source committed; persistence behavior not yet runtime-verified)
+- [x] Versioned JSON save/load for mission states and credits, including migration from save version 1 (source committed; runtime verification pending)
 - [ ] Save/load for player position, vehicle state and broader world progress
 
 ## Phase 2 — Core open-world systems
@@ -25,7 +25,7 @@
 - [ ] Pedestrian navigation, crossing and reactions
 - [ ] Police alert / pursuit loop
 - [ ] Combat and interaction systems
-- [ ] Multiple mission types, mission giver framework and progression
+- [x] Data-driven mission board with three mission contacts, distinct objectives/rewards, one active job at a time and persistent progression (source committed; runtime verification pending)
 - [ ] Map, pause, settings, and accessibility UI
 
 ## Phase 3 — Content and optimization
