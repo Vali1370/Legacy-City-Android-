@@ -1,0 +1,46 @@
+name: Acquire free CC0 production models
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/acquire-free-assets.yml"
+      - "scripts/acquire_free_assets.py"
+      - "assets/free-assets-selection.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legacy-city-free-assets
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: Download and commit real GLB assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download and verify curated CC0 models
+        run: python3 scripts/acquire_free_assets.py
+
+      - name: Commit downloaded model files into the project
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/production production_assets/asset-manifest.json production_assets/ASSET_REGISTER.md
+          if git diff --cached --quiet; then
+            echo "All curated model files already exist and are unchanged."
+            exit 0
+          fi
+          git commit -m "assets: import 122 free CC0 realistic GLB models"
+          git push origin HEAD:main

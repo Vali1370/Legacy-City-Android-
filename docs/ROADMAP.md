@@ -32,6 +32,7 @@
 
 ## Phase 3 — Production art (current blocking phase)
 - [x] Research high-quality free model and animation sources; record license/quality caveats
+- [x] Curate 122 realistic CC0 GLB candidates and add automated download/verification/commit workflow (acquisition run pending)
 - [x] Define an automated production-asset and package-size gate
 - [ ] Import and visually approve a production-quality rigged player with a real face and detailed clothing
 - [ ] Import at least five distinct human NPCs and verified humanoid animations

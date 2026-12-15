@@ -26,6 +26,9 @@ Every imported asset must record:
 - Rig, animation, collision, and LOD status
 - Visual-review and Godot-import validation status
 
+## Acquired candidate set
+The dedicated workflow downloads 122 selected Mint GLB files into `assets/production/mint/`, checks catalog metadata, file length and GLB signature, calculates SHA-256 hashes, and commits the binaries into the repository. A separate review gallery (`scenes/production_asset_gallery.tscn`) allows inspection before the models are substituted into gameplay.
+
 ## Rules
 - Do not use extracted GTA or other proprietary game assets, maps, characters, logos, music, or dialogue.
 - Do not assume that every asset on a marketplace has the same license.

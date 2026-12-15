@@ -30,12 +30,15 @@ Research snapshot: 2026-12-16. This is a shortlist and audit, not a claim that t
 - Best use: retarget compatible clips onto the final approved player/NPC skeleton.
 - Limitations: animation clips are not a replacement for a high-quality human mesh. The included mannequin must not become the final player character without visual approval.
 
-### 4. Mint CC0 catalog — selective static background candidates only
+### 4. Mint CC0 catalog — acquired realistic GLB candidate set
 - Realistic humans: https://mint.gg/free-3d-models/collection/realistic-humans
 - Realistic trees: https://mint.gg/free-3d-models/style/realistic/trees
 - License claimed by catalog: CC0-1.0. The catalog reports realistic human/tree meshes with embedded PBR textures, generally around 18k–20k triangles.
-- Best use: possible static distant crowd/prop candidates after visual inspection.
-- Limitations: catalog documentation describes these character entries as static posed meshes without skeletons; it also discloses AI-generated Mint models. Do not use these as the animated hero or assume their visual quality is adequate from metadata alone.
+- Best use: a curated 122-model acquisition set for vehicles, buildings, trees, plants, street props and construction equipment. Selected entries report approximately 18k–20k triangles and embedded texture maps.
+- Limitations: Mint states its own catalog models are AI-generated. A realistic style label and triangle count do not prove in-game quality. Inspect each model, textures, proportions and mesh integrity. Do not use static human GLBs as the animated hero or NPCs.
+
+## Acquired candidate batch
+A pinned Mint catalog snapshot (`cd7040e9998ce6d682a93c91bccd8d8107c3dc7e`) was used to curate 122 specific GLBs: 24 vehicles, 27 buildings, 31 trees, 10 plants, 20 street props and 10 construction/industrial assets. Catalog-reported total: 307,697,748 bytes. The acquisition workflow downloads the exact files, verifies declared size and GLB signature, computes SHA-256, writes an index/manifest and commits the binaries into the project. This is a candidate batch, not a visual quality approval.
 
 ## Rejected as the main visual foundation
 
