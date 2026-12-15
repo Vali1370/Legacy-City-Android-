@@ -8,6 +8,8 @@ extends CharacterBody3D
 
 @onready var camera_pivot: Node3D = $CameraPivot
 
+@onready var body_mesh: MeshInstance3D = $BodyMesh
+
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 
 func _ready() -> void:
@@ -58,7 +60,7 @@ func _physics_process(delta: float) -> void:
 
 	if move_direction.length_squared() > 0.001:
 		var target_yaw := atan2(-move_direction.x, -move_direction.z)
-		rotation.y = lerp_angle(rotation.y, target_yaw, minf(delta * 10.0, 1.0))
+		body_mesh.rotation.y = lerp_angle(body_mesh.rotation.y, target_yaw, minf(delta * 10.0, 1.0))
 
 	move_and_slide()
 
