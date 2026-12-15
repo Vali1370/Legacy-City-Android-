@@ -16,6 +16,8 @@ MANIFEST = ROOT / "production_assets/asset-manifest.json"
 API = "https://ambientcg.com/api/v3/assets"
 LICENSE = "https://creativecommons.org/publicdomain/zero/1.0/"
 USER_AGENT = "LegacyCityAndroidAssetPipeline/1.0 (CC0 game asset acquisition)"
+PINNED_ASPHALT = ("Asphalt033", "Asphalt 033")
+
 TARGETS = [
     ("asphalt", "asphalt"),
     ("concrete", "concrete"),
@@ -49,9 +51,15 @@ def main() -> int:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     old = [x for x in manifest.get("assets", []) if not str(x.get("id", "")).startswith("ambientcg-pbr-")]
     records, used = [], set()
+    previous_pbr = [x for x in manifest.get("assets", []) if x.get("category") == "pbr_materials"]
     for slot, query in TARGETS:
         chosen = None
-        for candidate in fetch_candidates(query):
+        if slot == "asphalt":
+            chosen = (
+                {"id": PINNED_ASPHALT[0], "title": PINNED_ASPHALT[1]},
+                {"url": "https://ambientcg.com/get?file=Asphalt033_2K-JPG.zip"}
+            )
+        for candidate in ([] if chosen else fetch_candidates(query)):
             asset_id = candidate.get("id")
             if not asset_id or asset_id in used:
                 continue
@@ -120,6 +128,18 @@ def main() -> int:
             "game_ready": False
         })
         print(f"Verified {asset_id}: {len(files)} map files, {len(archive):,} archive bytes")
+    new_file_paths = {f["file"] for record in records for f in record["files"]}
+    for previous in previous_pbr:
+        for old_file in previous.get("files", []):
+            old_rel = old_file.get("file", "")
+            if old_rel and old_rel not in new_file_paths:
+                stale_path = ROOT / old_rel
+                if stale_path.is_file():
+                    stale_path.unlink()
+                try:
+                    stale_path.parent.rmdir()
+                except OSError:
+                    pass
     manifest["assets"] = old + records
     manifest["pbr_material_note"] = "Twelve distinct ambientCG CC0 2K PBR sets imported; each includes Color, Normal and Roughness maps. All remain unapproved pending visual, UV-scale and Android performance review."
     manifest["release_blocked_until_visual_review"] = True
