@@ -12,15 +12,17 @@
 - `scenes/mobile_hud.tscn`: touch controls for movement, jump and vehicle interaction.
 - `scenes/vehicle.tscn`: player-controlled starter sedan graybox.
 - `scenes/traffic_vehicle.tscn`: lightweight AI traffic car.
+- `scenes/traffic_signal_controller.tscn`: two-phase signal controller and visible signal lamps.
 - `scenes/pedestrian.tscn`: capsule pedestrian following a sidewalk route.
 - `scripts/world.gd`: lighting, road grid, blockout buildings, player vehicle, traffic, pedestrians, player and HUD spawn.
 - `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input.
 - `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse and braking.
-- `scripts/traffic_vehicle.gd`: lane-following patrol between district bounds.
+- `scripts/traffic_vehicle.gd`: lane patrol, signal-aware braking and same-lane headway control.
+- `scripts/traffic_signal_controller.gd`: timed north-south green/yellow/all-red cycle with visible lamps.
 - `scripts/pedestrian.gd`: simple back-and-forth waypoint walking.
 
 ## Current prototype scope
-The environment is still a procedural graybox. The player can walk and jump, enter/exit the starter sedan, and drive using the movement controls. Six lightweight traffic cars patrol two opposing lanes on the main north-south road. Eight capsule pedestrians walk back and forth along four sidewalk corridors. These are deterministic prototype agents, not a full traffic simulation or navigation system: they do not yet avoid obstacles, obey signals, cross at lights, react to the player, or reroute around blocked paths.
+The environment is still a procedural graybox. The player can walk and jump, enter/exit the starter sedan, and drive using the movement controls. Six lightweight traffic cars patrol two opposing lanes on the main north-south road. Eight capsule pedestrians walk back and forth along four sidewalk corridors. These are deterministic prototype agents, not a full traffic simulation or navigation system: traffic cars now obey a simple north-south signal at the central junction and brake when a same-lane vehicle is too close. This is not yet a full four-way intersection: east-west traffic, pedestrian crossing signals, general obstacle avoidance, player reactions and route rerouting remain absent.
 
 ## Controls
 - Desktop: WASD / arrow keys to move or drive, Space to jump on foot, E to enter/exit the player car, mouse to orbit camera, Escape to release the mouse.
