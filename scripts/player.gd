@@ -8,7 +8,7 @@ extends CharacterBody3D
 @export var vehicle_interaction_range: float = 5.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
-@onready var body_mesh: MeshInstance3D = $BodyMesh
+@onready var body_visual: Node3D = $BodyVisual
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
@@ -80,7 +80,7 @@ func _physics_process(delta: float) -> void:
 
 	if move_direction.length_squared() > 0.001:
 		var target_yaw := atan2(-move_direction.x, -move_direction.z)
-		body_mesh.rotation.y = lerp_angle(body_mesh.rotation.y, target_yaw, minf(delta * 10.0, 1.0))
+		body_visual.rotation.y = lerp_angle(body_visual.rotation.y, target_yaw, minf(delta * 10.0, 1.0))
 
 	move_and_slide()
 
@@ -93,7 +93,7 @@ func _try_enter_vehicle() -> void:
 	active_vehicle = candidate
 	is_driving = true
 	velocity = Vector3.ZERO
-	body_mesh.visible = false
+	body_visual.visible = false
 	collision_shape.set_deferred("disabled", true)
 
 func _exit_vehicle() -> void:
@@ -101,7 +101,7 @@ func _exit_vehicle() -> void:
 		global_position = active_vehicle.global_position + active_vehicle.global_basis.x * 1.7 + Vector3.UP * 0.1
 	active_vehicle = null
 	is_driving = false
-	body_mesh.visible = true
+	body_visual.visible = true
 	collision_shape.set_deferred("disabled", false)
 	velocity = Vector3.ZERO
 
