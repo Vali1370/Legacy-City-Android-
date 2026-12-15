@@ -7,11 +7,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/production/animations/kinemiq"
 INDEX = OUT / "asset-index.json"
-ARCHIVE_URL = "https://huggingface.co/datasets/Kinemiq/free-game-animations/resolve/main/KinemIQ_Free_Animations_CC0_GLB.zip"
+ARCHIVE_URLS = [\n    "https://github.com/Kinemiq/free-game-animations/releases/download/v1.0/KinemIQ_Free_Animations_CC0_GLB.zip",\n    "https://huggingface.co/datasets/Kinemiq/free-game-animations/resolve/main/KinemIQ_Free_Animations_CC0_GLB.zip?download=true",\n]
 GLB_NAME = "KinemIQ_Free_Animations_CC0_GLB.zip"
 EXPECTED_SIZE = 2_224_141
 EXPECTED_SHA256 = "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc"
-LICENSE_URL = "https://raw.githubusercontent.com/Kinemiq/free-game-animations/main/LICENSE"
+LICENSE_URL = "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt"
 SOURCE_URL = "https://github.com/Kinemiq/free-game-animations/releases/tag/v1.0"\nARCHIVE_SOURCE_URL = "https://huggingface.co/datasets/Kinemiq/free-game-animations/resolve/main/KinemIQ_Free_Animations_CC0_GLB.zip"
 HEADERS = {"User-Agent":"LEGACY-CITY-Android-Asset-Acquirer/1.0"}
 
@@ -39,7 +39,7 @@ def parse_glb_animations(data: bytes) -> list[str]:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    archive = get(ARCHIVE_URL)
+    archive = get_archive()
     if len(archive) != EXPECTED_SIZE:
         raise RuntimeError(f"Archive size mismatch: {len(archive)}.")
     digest = hashlib.sha256(archive).hexdigest()
@@ -67,7 +67,7 @@ def main() -> int:
                 "name":target.stem,
                 "category":"animations",
                 "path":"res://"+target.relative_to(ROOT).as_posix(),
-                "source_url":SOURCE_URL,
+                "source_url":SOURCE_URL,\n                "archive_source_url":ARCHIVE_URLS[0],
                 "license":"CC0-1.0",
                 "license_url":LICENSE_URL,
                 "license_verified":True,
@@ -85,7 +85,7 @@ def main() -> int:
         raise RuntimeError("No animated GLB found in the pinned KinemIQ release.")
     (OUT/"LICENSE").write_text(license_text,encoding="utf-8")
     (OUT/"SOURCE-ARCHIVE-SHA256.txt").write_text(f"{EXPECTED_SHA256}  {GLB_NAME}\n",encoding="utf-8")
-    index={"source":SOURCE_URL,"license":"CC0-1.0","archive_sha256":EXPECTED_SHA256,"assets":extracted}
+    index={"source":SOURCE_URL,"archive_source_urls":ARCHIVE_URLS,"license":"CC0-1.0","license_url":LICENSE_URL,"archive_sha256":EXPECTED_SHA256,"assets":extracted}
     INDEX.write_text(json.dumps(index,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     manifest_path=ROOT/"production_assets/asset-manifest.json"
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
