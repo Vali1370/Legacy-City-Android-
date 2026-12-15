@@ -10,7 +10,7 @@ An original third-person open-world action game for Android, developed with Godo
 - World: medium-sized, streamed by districts
 
 ## First playable milestone
-A vertical slice containing one compact city district, third-person player movement, one drivable vehicle, basic traffic/NPC placeholders, and one short mission.
+A vertical slice containing one compact city district, third-person player movement, one drivable vehicle, basic traffic/NPCs, and one short mission.
 
 ## Planned districts
 1. Downtown
@@ -29,9 +29,10 @@ A vertical slice containing one compact city district, third-person player movem
 Source-level graybox prototype committed:
 - Procedural city blockout and third-person capsule controller.
 - Follow camera, keyboard movement, jump, and Android touch HUD.
-- Starter sedan scene with arcade throttle, reverse, steering, and collision.
-- Player enter/exit interaction (E on desktop; ENTER / EXIT on touch HUD).
+- Starter sedan with arcade driving and enter/exit interaction.
+- Six AI traffic cars patrolling two opposing lanes.
+- Eight pedestrians walking along four sidewalk waypoint routes.
 
-The vehicle and player interaction code has been committed but not yet validated in the Godot editor or on a device. Final quality assets, traffic, pedestrians, missions, save/load, district streaming, Android export, and physical-device verification remain incomplete.
+Traffic and pedestrian agents are simple deterministic prototypes. They do not yet use navigation meshes, traffic lights, obstacle avoidance, or player reactions. All newly added gameplay code still requires Godot editor validation and testing on a physical Android device. Final quality assets, missions, save/load, district streaming, Android export, and physical-device verification remain incomplete.
 
 See [the roadmap](docs/ROADMAP.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
