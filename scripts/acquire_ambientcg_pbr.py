@@ -83,7 +83,7 @@ def main() -> int:
             name = Path(info.filename).name
             if not name.lower().endswith((".jpg", ".jpeg", ".png")):
                 continue
-            if not re.search(r"_(Color|Color.*|NormalGL|NormalDX|Roughness|Displacement|AmbientOcclusion|AO)_", name, re.I):
+            if not re.search(r"_(Color|NormalGL|NormalDX|Roughness|Displacement|AmbientOcclusion|AO)(?:_|\\.)", name, re.I):
                 continue
             data = zf.read(info)
             if not data:
