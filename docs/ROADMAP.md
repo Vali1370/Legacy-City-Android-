@@ -32,9 +32,11 @@
 - [x] Data-driven mission board with three mission contacts, distinct objectives/rewards, one active job at a time and persistent progression (source committed; runtime verification pending)
 - [ ] Map, pause, settings, and accessibility UI
 
-## Phase 3 — Content and optimization
-- [ ] Expand to the four planned districts
-- [ ] Replace placeholders with licensed, quality-controlled assets
+## Phase 3 — Environment art and optimization
+- [x] Add procedural facade windows, rooftop equipment, road markings, streetlights and sidewalk trees using batched geometry (source committed; runtime verification pending)
+- [ ] Replace primitive architecture with modular licensed building kits
+- [ ] Add PBR material variation, storefronts, signage and street furniture
+- [ ] Replace hero vehicle and player with quality licensed/original assets
 - [ ] LOD/HLOD and occlusion-culling passes
 - [ ] Texture, mesh, shader, audio, and memory budgets
 - [ ] Thermal and sustained-performance profiling on target hardware
