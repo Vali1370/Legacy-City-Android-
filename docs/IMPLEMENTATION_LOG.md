@@ -15,3 +15,10 @@
 - Added a controlled import and acceptance guide for the free Quaternius Standard character and animation packs, including license retention, archive inspection, skeleton/rest-pose checks, root-motion precautions, and Android validation.
 - The official pack pages identify the candidate packs as CC0; neither archive has been acquired or bundled in this change. Animation playback is not configured because exact archive files and clip names have not been inspected.
 - Verification: GitHub source commits completed. Godot is not installed in the current environment; parser, scene import, rig retargeting, animation playback, APK export, and device performance are NOT verified.
+
+## 2026-12-15 — Configurable rigged animation bridge
+- Added exported clip-name fields for idle, walk, run, jump, fall, and landing, plus a configurable blend time.
+- Added recursive AnimationPlayer discovery under the optional imported character scene, with an explicit relative NodePath override.
+- Added guarded clip lookup and an idle fallback for missing state clips; empty clip names are ignored. Playback changes only when the target clip changes.
+- Preserved the procedural animation path when no rigged character scene is assigned. No external clip names or skeleton mapping were assumed.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; parser, imported AnimationPlayer discovery, clip playback, retargeting, and Android performance are NOT verified.
