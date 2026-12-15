@@ -24,6 +24,8 @@ func _ready() -> void:
 	_update_ui()
 
 func _process(_delta: float) -> void:
+	if state == State.AVAILABLE and Input.is_action_just_pressed("mission"):
+		_try_accept_mission()
 	if not is_instance_valid(player):
 		var candidate := get_tree().get_first_node_in_group("player")
 		if candidate is Node3D:
@@ -49,15 +51,15 @@ func _process(_delta: float) -> void:
 		giver_marker.visible = false
 		destination_marker.visible = false
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("mission") and state == State.AVAILABLE and is_instance_valid(player):
-		if player.global_position.distance_to(giver_position) <= interaction_radius:
-			state = State.ACTIVE
-			giver_marker.visible = false
-			destination_marker.visible = true
-			status_label.text = "MISSION STARTED"
-			objective_label.text = "Reach the marked drop-off"
-			get_viewport().set_input_as_handled()
+func _try_accept_mission() -> void:
+	if state != State.AVAILABLE or not is_instance_valid(player):
+		return
+	if player.global_position.distance_to(giver_position) <= interaction_radius:
+		state = State.ACTIVE
+		giver_marker.visible = false
+		destination_marker.visible = true
+		status_label.text = "MISSION STARTED"
+		objective_label.text = "Reach the marked drop-off"
 
 func _register_mission_action() -> void:
 	if not InputMap.has_action("mission"):
