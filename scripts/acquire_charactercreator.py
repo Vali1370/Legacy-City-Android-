@@ -61,15 +61,13 @@ def main():
  (OUT/"LICENSE-NOTES.md").write_text(notes,encoding="utf-8")
  (OUT/"asset_licenses.json").write_text(licence_register,encoding="utf-8")
  index={"source":SOURCE,"license":"CC0-1.0 for generated output assets only","license_notes_url":SOURCE+"/blob/master/LICENSE-NOTES.md","asset_license_register_url":SOURCE+"/blob/master/output/asset_licenses.json","assets":records,"approval_status":"candidate_not_visually_reviewed"}
- (OUT/"asset-index.json").write_text(json.dumps(index,indent=2,ensure_ascii=False)+"
-",encoding="utf-8")
+ (OUT/"asset-index.json").write_text(json.dumps(index,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  manifest_path=ROOT/"production_assets/asset-manifest.json"
  manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
  manifest["assets"]=[a for a in manifest.get("assets",[]) if not str(a.get("id","")).startswith("charactercreator-")]+records
  manifest["player_character_candidate"]="charactercreator-base-body-anim"
  manifest["release_blocked_until_visual_review"]=True
- manifest_path.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"
-",encoding="utf-8")
+ manifest_path.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print(f"Downloaded and verified {len(records)} CharacterCreator CC0 GLB files ({sum(x['size_bytes'] for x in records)} bytes). Candidate remains unapproved.")
 if __name__=="__main__":
  try: sys.exit(main())
