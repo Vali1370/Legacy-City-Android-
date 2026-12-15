@@ -30,7 +30,7 @@ The graybox prototype currently includes:
 - Procedural city blockout and third-person capsule controller.
 - Procedural facade windows, rooftop HVAC details, ground-floor storefront glass/doors/sign panels/awnings, dashed road center markings, repeated streetlights and sidewalk trees using batched MultiMesh geometry.
 - Follow camera, keyboard movement, jump, and Android touch HUD.
-- Starter sedan with arcade driving and enter/exit interaction.
+- Starter sedan with arcade driving and enter/exit interaction, plus procedural hood/trunk, bumpers, grille, mirrors, tire/hub assemblies and emissive lamps.
 - Six AI traffic cars patrolling two opposing lanes.
 - Eight generic pedestrians on four sidewalk routes, plus one signal-gated crosswalk pedestrian.
 - Pedestrian player-awareness, close-range yielding, turning to face the player, endpoint pauses, and lightweight separation steering.
