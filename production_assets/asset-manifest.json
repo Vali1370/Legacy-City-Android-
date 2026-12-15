@@ -3747,7 +3747,8 @@
       "size_bytes": 8212156,
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": true
+      "rigged": true,
+      "author": "Kasper Olesen (generated CharacterCreator output; MakeHuman system assets)"
     },
     {
       "id": "charactercreator-clothing-tshirt",
@@ -3763,7 +3764,8 @@
       "size_bytes": 388104,
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "author": "Kasper Olesen (generated CharacterCreator output; MakeHuman system assets)"
     },
     {
       "id": "charactercreator-clothing-jeans",
@@ -3779,7 +3781,8 @@
       "size_bytes": 428704,
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "author": "Kasper Olesen (generated CharacterCreator output; MakeHuman system assets)"
     },
     {
       "id": "charactercreator-clothing-boots",
@@ -3795,7 +3798,8 @@
       "size_bytes": 696608,
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "author": "Kasper Olesen (generated CharacterCreator output; MakeHuman system assets)"
     },
     {
       "id": "charactercreator-hair-short02",
@@ -3811,7 +3815,8 @@
       "size_bytes": 1103288,
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "author": "Kasper Olesen (generated CharacterCreator output; MakeHuman system assets)"
     }
   ],
   "acquisition_source": "Mint CC0 catalog pinned at cd7040e9998ce6d682a93c91bccd8d8107c3dc7e",
