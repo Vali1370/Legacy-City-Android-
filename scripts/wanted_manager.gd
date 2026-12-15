@@ -1,11 +1,12 @@
 extends Node3D
-## Lightweight wanted-level and pursuit prototype.
+## Lightweight wanted level, pursuit, line-of-sight and arrest prototype.
 
 const POLICE_UNIT_SCRIPT = preload("res://scripts/police_unit.gd")
 
 @export var escape_distance: float = 52.0
 @export var escape_duration: float = 12.0
 @export var crime_cooldown: float = 2.0
+@export var arrest_distance: float = 3.0
 
 var wanted_level: int = 0
 var player: Node3D
@@ -33,8 +34,13 @@ func _process(delta: float) -> void:
 
 	var nearest_police_distance := INF
 	for unit in police_units:
-		if is_instance_valid(unit):
-			nearest_police_distance = minf(nearest_police_distance, unit.global_position.distance_to(player.global_position))
+		if not is_instance_valid(unit):
+			continue
+		var distance := unit.global_position.distance_to(player.global_position)
+		nearest_police_distance = minf(nearest_police_distance, distance)
+		if distance <= arrest_distance and bool(unit.call("can_see_target")):
+			_arrest_player()
+			return
 
 	if nearest_police_distance > escape_distance:
 		escape_timer += delta
@@ -58,11 +64,11 @@ func _ensure_police_units() -> void:
 		return
 	var desired_count := 1 if wanted_level < 3 else 2
 	while police_units.size() < desired_count:
-		var unit := Node3D.new()
+		var unit := CharacterBody3D.new()
 		unit.set_script(POLICE_UNIT_SCRIPT)
 		unit.name = "PolicePursuit_%d" % (police_units.size() + 1)
 		var offset := Vector3(0.0, 0.15, 22.0 + float(police_units.size()) * 8.0)
-		unit.global_position = player.global_position + offset
+		unit.position = player.global_position + offset
 		add_child(unit)
 		unit.call("set_target", player)
 		police_units.append(unit)
@@ -72,14 +78,37 @@ func _update_police_targets() -> void:
 		if is_instance_valid(unit) and is_instance_valid(player):
 			unit.call("set_target", player)
 
+func _arrest_player() -> void:
+	if not is_instance_valid(player):
+		return
+	var return_position := Vector3(0.0, 0.1, 10.0)
+	var active_vehicle := player.get("active_vehicle") as Node3D
+	if is_instance_valid(active_vehicle):
+		active_vehicle.global_position = return_position
+		if active_vehicle is CharacterBody3D:
+			(active_vehicle as CharacterBody3D).velocity = Vector3.ZERO
+		player.global_position = return_position + Vector3.UP * 0.9
+	else:
+		player.global_position = return_position
+	if player is CharacterBody3D:
+		(player as CharacterBody3D).velocity = Vector3.ZERO
+	_clear_police_units()
+	wanted_level = 0
+	escape_timer = 0.0
+	crime_timer = 3.0
+	_refresh_ui("BUSTED — returned to the city station")
+
 func _clear_wanted() -> void:
 	wanted_level = 0
 	escape_timer = 0.0
+	_clear_police_units()
+	_refresh_ui("You escaped the pursuit")
+
+func _clear_police_units() -> void:
 	for unit in police_units:
 		if is_instance_valid(unit):
 			unit.queue_free()
 	police_units.clear()
-	_refresh_ui("You escaped the pursuit")
 
 func _create_ui() -> void:
 	var layer := CanvasLayer.new()
