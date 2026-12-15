@@ -1,0 +1,1963 @@
+{
+  "source": "Mint free 3D models",
+  "source_catalog": "https://github.com/mintdotgg/free-3d-models/blob/cd7040e9998ce6d682a93c91bccd8d8107c3dc7e/catalog.json",
+  "catalog_commit": "cd7040e9998ce6d682a93c91bccd8d8107c3dc7e",
+  "license": "CC0-1.0",
+  "license_url": "https://mint.gg/free-3d-models",
+  "minimum_source_bytes": 300000000,
+  "expected_bytes": 307697748,
+  "assets": [
+    {
+      "slug": "1990s-family-sedan",
+      "name": "1990s Family Sedan",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1791052,
+      "triangles": 19938,
+      "url": "https://cdn.mint.gg/owned-artifacts/9d427c92b969bace14d6a8feaa822a13d56051478535ccf874cef4186a0c63f4",
+      "source_url": "https://mint.gg/free-3d-models/1990s-family-sedan",
+      "preview_url": "https://mint.gg/free-3d-models/1990s-family-sedan.webp",
+      "dimensions_m": [
+        0.8039,
+        0.6113,
+        1.8994
+      ]
+    },
+    {
+      "slug": "1990s-luxury-sedan",
+      "name": "1990s Luxury Sedan",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1912248,
+      "triangles": 19772,
+      "url": "https://cdn.mint.gg/owned-artifacts/97eef3fb914ed3d42be0eb5f59d25720f34ca5b577d6f1821f551a1713ee3954",
+      "source_url": "https://mint.gg/free-3d-models/1990s-luxury-sedan",
+      "preview_url": "https://mint.gg/free-3d-models/1990s-luxury-sedan.webp",
+      "dimensions_m": [
+        0.7996,
+        0.5278,
+        1.9003
+      ]
+    },
+    {
+      "slug": "1980s-boxy-sedan",
+      "name": "1980s Boxy Sedan",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1885544,
+      "triangles": 19424,
+      "url": "https://cdn.mint.gg/owned-artifacts/6dded84be505dbbd23abc4903f2f29f208f91e6af8d09ddb533382c1d571e8fb",
+      "source_url": "https://mint.gg/free-3d-models/1980s-boxy-sedan",
+      "preview_url": "https://mint.gg/free-3d-models/1980s-boxy-sedan.webp",
+      "dimensions_m": [
+        0.8245,
+        0.645,
+        1.8895
+      ]
+    },
+    {
+      "slug": "1990s-boxy-suv",
+      "name": "1990s Boxy SUV",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1710408,
+      "triangles": 19882,
+      "url": "https://cdn.mint.gg/owned-artifacts/66266d13216ab552070ca5c84221de50572bb63a2c276d135f356a4f234ca780",
+      "source_url": "https://mint.gg/free-3d-models/1990s-boxy-suv",
+      "preview_url": "https://mint.gg/free-3d-models/1990s-boxy-suv.webp",
+      "dimensions_m": [
+        0.8917,
+        0.8112,
+        1.8949
+      ]
+    },
+    {
+      "slug": "1980s-square-body-pickup",
+      "name": "1980s Square Body Pickup",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 2048836,
+      "triangles": 19762,
+      "url": "https://cdn.mint.gg/owned-artifacts/d5a5bf68b804c7952a6bd22abb83c4557b37a3cee752c52e57a2566577d10b5a",
+      "source_url": "https://mint.gg/free-3d-models/1980s-square-body-pickup",
+      "preview_url": "https://mint.gg/free-3d-models/1980s-square-body-pickup.webp",
+      "dimensions_m": [
+        0.8152,
+        0.7287,
+        1.898
+      ]
+    },
+    {
+      "slug": "1970s-custom-van",
+      "name": "1970s Custom Van",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 2307616,
+      "triangles": 19692,
+      "url": "https://cdn.mint.gg/owned-artifacts/e095c28ccb5e597cbeca5396cd5c338c0dfebf349d60ccbb42778ee94141c982",
+      "source_url": "https://mint.gg/free-3d-models/1970s-custom-van",
+      "preview_url": "https://mint.gg/free-3d-models/1970s-custom-van.webp",
+      "dimensions_m": [
+        0.9734,
+        0.9238,
+        1.9007
+      ]
+    },
+    {
+      "slug": "1990s-minivan",
+      "name": "1990s Minivan",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1507316,
+      "triangles": 19096,
+      "url": "https://cdn.mint.gg/owned-artifacts/4ec63afd0831f2f2ed65b74b0bc8330a47564b020a3c85cb00cc7fc95ceb8ace",
+      "source_url": "https://mint.gg/free-3d-models/1990s-minivan",
+      "preview_url": "https://mint.gg/free-3d-models/1990s-minivan.webp",
+      "dimensions_m": [
+        0.9373,
+        0.7264,
+        1.8981
+      ]
+    },
+    {
+      "slug": "1980s-wedge-sports-car",
+      "name": "1980s Wedge Sports Car",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1791092,
+      "triangles": 19976,
+      "url": "https://cdn.mint.gg/owned-artifacts/f0ab800cdf830ed8b9468fac49af78a51de80b274ce2a19d1d143b3223806794",
+      "source_url": "https://mint.gg/free-3d-models/1980s-wedge-sports-car",
+      "preview_url": "https://mint.gg/free-3d-models/1980s-wedge-sports-car.webp",
+      "dimensions_m": [
+        0.9254,
+        0.5341,
+        1.8944
+      ]
+    },
+    {
+      "slug": "1990s-tuner-coupe",
+      "name": "1990s Tuner Coupe",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1946996,
+      "triangles": 19472,
+      "url": "https://cdn.mint.gg/owned-artifacts/3d80b817897f45fb03c0b2e40a1e98f76e46e3c38f81b7792763ccce1e07dd3d",
+      "source_url": "https://mint.gg/free-3d-models/1990s-tuner-coupe",
+      "preview_url": "https://mint.gg/free-3d-models/1990s-tuner-coupe.webp",
+      "dimensions_m": [
+        1.0285,
+        0.6518,
+        1.8973
+      ]
+    },
+    {
+      "slug": "1960s-luxury-sedan",
+      "name": "1960s Luxury Sedan",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1878100,
+      "triangles": 19578,
+      "url": "https://cdn.mint.gg/owned-artifacts/29a3839456a00c7251b973d28f2510d9e6357cd6bbb61d3a90e9095e702e5074",
+      "source_url": "https://mint.gg/free-3d-models/1960s-luxury-sedan",
+      "preview_url": "https://mint.gg/free-3d-models/1960s-luxury-sedan.webp",
+      "dimensions_m": [
+        0.685,
+        0.5027,
+        1.9072
+      ]
+    },
+    {
+      "slug": "1950s-classic-sedan",
+      "name": "1950s Classic Sedan",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 2012356,
+      "triangles": 19420,
+      "url": "https://cdn.mint.gg/owned-artifacts/eecd3e8eb796bc99e68544b7b6a4a3c7d7694b14a155c23f663c0a0c363bf8ac",
+      "source_url": "https://mint.gg/free-3d-models/1950s-classic-sedan",
+      "preview_url": "https://mint.gg/free-3d-models/1950s-classic-sedan.webp",
+      "dimensions_m": [
+        0.8024,
+        0.6989,
+        1.9023
+      ]
+    },
+    {
+      "slug": "armored-black-suv",
+      "name": "Armored Black SUV",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 2117932,
+      "triangles": 19086,
+      "url": "https://cdn.mint.gg/owned-artifacts/62f8efed89461b538b2b5b2d9343de7fe55a382ecb182c8783883408e3fec59a",
+      "source_url": "https://mint.gg/free-3d-models/armored-black-suv",
+      "preview_url": "https://mint.gg/free-3d-models/armored-black-suv.webp",
+      "dimensions_m": [
+        1.0796,
+        0.9366,
+        1.9002
+      ]
+    },
+    {
+      "slug": "black-sedan-car",
+      "name": "Black Sedan Car",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1864892,
+      "triangles": 19884,
+      "url": "https://cdn.mint.gg/owned-artifacts/781544459e0c069e93fd903d4bcb32cbbcd73169a61dc66e90f6a8bc2fb5a1e6",
+      "source_url": "https://mint.gg/free-3d-models/black-sedan-car",
+      "preview_url": "https://mint.gg/free-3d-models/black-sedan-car.webp",
+      "dimensions_m": [
+        0.8103,
+        0.6154,
+        1.8989
+      ]
+    },
+    {
+      "slug": "black-city-taxi",
+      "name": "Black City Taxi",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1993832,
+      "triangles": 19958,
+      "url": "https://cdn.mint.gg/owned-artifacts/aa0b6952637b07e03fccd815fd7ca57d2e1f9f8e5ad1c8b5bb499fccf03d0ca3",
+      "source_url": "https://mint.gg/free-3d-models/black-city-taxi",
+      "preview_url": "https://mint.gg/free-3d-models/black-city-taxi.webp",
+      "dimensions_m": [
+        0.817,
+        0.8483,
+        1.9091
+      ]
+    },
+    {
+      "slug": "black-and-white-police-car",
+      "name": "Black and White Police Car",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1727360,
+      "triangles": 19778,
+      "url": "https://cdn.mint.gg/owned-artifacts/4ca9977517ee4cd3c8c1a12a44be9796942fc34b1e3f9334f9b6e0ca58af716c",
+      "source_url": "https://mint.gg/free-3d-models/black-and-white-police-car",
+      "preview_url": "https://mint.gg/free-3d-models/black-and-white-police-car.webp",
+      "dimensions_m": [
+        0.786,
+        0.6246,
+        1.8916
+      ]
+    },
+    {
+      "slug": "blue-suv",
+      "name": "Blue SUV",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 2000320,
+      "triangles": 19090,
+      "url": "https://cdn.mint.gg/owned-artifacts/2655f44a0005aaad374a9419f33a02503f1cc2ba95504d17b5b026adcee01e07",
+      "source_url": "https://mint.gg/free-3d-models/blue-suv",
+      "preview_url": "https://mint.gg/free-3d-models/blue-suv.webp",
+      "dimensions_m": [
+        0.9046,
+        0.8437,
+        1.899
+      ]
+    },
+    {
+      "slug": "blue-hatchback-car",
+      "name": "Blue Hatchback Car",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1681056,
+      "triangles": 19262,
+      "url": "https://cdn.mint.gg/owned-artifacts/24409916c6a5cd556bb79b7624f1913d7b048c54545cd9d3a74c08cecd8f72bc",
+      "source_url": "https://mint.gg/free-3d-models/blue-hatchback-car",
+      "preview_url": "https://mint.gg/free-3d-models/blue-hatchback-car.webp",
+      "dimensions_m": [
+        0.9573,
+        0.7449,
+        1.903
+      ]
+    },
+    {
+      "slug": "compact-cargo-van",
+      "name": "Compact Cargo Van",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1629200,
+      "triangles": 19082,
+      "url": "https://cdn.mint.gg/owned-artifacts/bea2c3c6534c03a9f603fcdc10938fce1fc1c11112679aa1fdd5c2d1345409bc",
+      "source_url": "https://mint.gg/free-3d-models/compact-cargo-van",
+      "preview_url": "https://mint.gg/free-3d-models/compact-cargo-van.webp",
+      "dimensions_m": [
+        1.0612,
+        0.9498,
+        1.8975
+      ]
+    },
+    {
+      "slug": "electric-taxi-car",
+      "name": "Electric Taxi Car",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1871056,
+      "triangles": 18984,
+      "url": "https://cdn.mint.gg/owned-artifacts/b228c546d96859c53ffdcdc55c9215fbdb25a781bd70c415a4160fbb7913cf45",
+      "source_url": "https://mint.gg/free-3d-models/electric-taxi-car",
+      "preview_url": "https://mint.gg/free-3d-models/electric-taxi-car.webp",
+      "dimensions_m": [
+        0.9495,
+        0.7515,
+        1.9019
+      ]
+    },
+    {
+      "slug": "european-police-car",
+      "name": "European Police Car",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1979328,
+      "triangles": 18858,
+      "url": "https://cdn.mint.gg/owned-artifacts/7f34ca5d4e37738f1d5d108d6bb72d17f032575296d97ab1c26e5fbd5b9c3cb5",
+      "source_url": "https://mint.gg/free-3d-models/european-police-car",
+      "preview_url": "https://mint.gg/free-3d-models/european-police-car.webp",
+      "dimensions_m": [
+        0.9339,
+        0.745,
+        1.9001
+      ]
+    },
+    {
+      "slug": "fire-chief-suv",
+      "name": "Fire Chief SUV",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1864744,
+      "triangles": 18592,
+      "url": "https://cdn.mint.gg/owned-artifacts/21277d7715f121f6b0e734209c302b2ca49d6babb9ee826939c13a319f89f71b",
+      "source_url": "https://mint.gg/free-3d-models/fire-chief-suv",
+      "preview_url": "https://mint.gg/free-3d-models/fire-chief-suv.webp",
+      "dimensions_m": [
+        0.8967,
+        0.8133,
+        1.8988
+      ]
+    },
+    {
+      "slug": "gray-crossover-suv",
+      "name": "Gray Crossover SUV",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1996980,
+      "triangles": 19228,
+      "url": "https://cdn.mint.gg/owned-artifacts/b5347ef9c393cfb428819414815a7d983e29f6ebe48a1ebd5d01c56d9b0cabcc",
+      "source_url": "https://mint.gg/free-3d-models/gray-crossover-suv",
+      "preview_url": "https://mint.gg/free-3d-models/gray-crossover-suv.webp",
+      "dimensions_m": [
+        0.885,
+        0.7736,
+        1.908
+      ]
+    },
+    {
+      "slug": "blue-pickup-truck",
+      "name": "Blue Pickup Truck",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1911972,
+      "triangles": 18960,
+      "url": "https://cdn.mint.gg/owned-artifacts/94cdd5d52a8cc9f94a3f8f31dc74f6e0e10eb6575ed735cc589f81312bd512d8",
+      "source_url": "https://mint.gg/free-3d-models/blue-pickup-truck",
+      "preview_url": "https://mint.gg/free-3d-models/blue-pickup-truck.webp",
+      "dimensions_m": [
+        0.8152,
+        0.775,
+        1.9115
+      ]
+    },
+    {
+      "slug": "blue-sports-car",
+      "name": "Blue Sports Car",
+      "category": "cars",
+      "source_category": "cars",
+      "bytes": 1820884,
+      "triangles": 19092,
+      "url": "https://cdn.mint.gg/owned-artifacts/ae7f89e79ee0f1ac526fe373eaf9c452a6e4840aebdeeca741fa8aac7dd50947",
+      "source_url": "https://mint.gg/free-3d-models/blue-sports-car",
+      "preview_url": "https://mint.gg/free-3d-models/blue-sports-car.webp",
+      "dimensions_m": [
+        1.1439,
+        0.5663,
+        1.9014
+      ]
+    },
+    {
+      "slug": "apartment-tower-block",
+      "name": "Apartment Tower Block",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 3795088,
+      "triangles": 19944,
+      "url": "https://cdn.mint.gg/owned-artifacts/7fb990653cda8d88b941cb30e03141b28e8fd1c90cceb10ab01399bfac90972a",
+      "source_url": "https://mint.gg/free-3d-models/apartment-tower-block",
+      "preview_url": "https://mint.gg/free-3d-models/apartment-tower-block.webp",
+      "dimensions_m": [
+        0.8283,
+        1.9012,
+        0.6592
+      ]
+    },
+    {
+      "slug": "art-deco-apartment-building",
+      "name": "Art Deco Apartment Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1787992,
+      "triangles": 18982,
+      "url": "https://cdn.mint.gg/owned-artifacts/24aa5a7486e8cb05ebcf73a4b4458ac4a71cf18079bd342b8222380a3417ca5f",
+      "source_url": "https://mint.gg/free-3d-models/art-deco-apartment-building",
+      "preview_url": "https://mint.gg/free-3d-models/art-deco-apartment-building.webp",
+      "dimensions_m": [
+        1.0613,
+        1.9267,
+        1.2988
+      ]
+    },
+    {
+      "slug": "abandoned-factory-building",
+      "name": "Abandoned Factory Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 3980196,
+      "triangles": 19264,
+      "url": "https://cdn.mint.gg/owned-artifacts/204b0f0398f93f3f343884c17a580a8c0de3229979baf7b7d118932eb5d0f918",
+      "source_url": "https://mint.gg/free-3d-models/abandoned-factory-building",
+      "preview_url": "https://mint.gg/free-3d-models/abandoned-factory-building.webp",
+      "dimensions_m": [
+        1.9147,
+        1.467,
+        1.0316
+      ]
+    },
+    {
+      "slug": "abandoned-warehouse-building",
+      "name": "Abandoned Warehouse Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2930660,
+      "triangles": 18862,
+      "url": "https://cdn.mint.gg/owned-artifacts/710ffdba6ad7f70ab84c53f6e0a6f89534eef2c32428f210aa80a4e7012fb045",
+      "source_url": "https://mint.gg/free-3d-models/abandoned-warehouse-building",
+      "preview_url": "https://mint.gg/free-3d-models/abandoned-warehouse-building.webp",
+      "dimensions_m": [
+        1.894,
+        1.669,
+        1.9107
+      ]
+    },
+    {
+      "slug": "auto-repair-garage",
+      "name": "Auto Repair Garage",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1790392,
+      "triangles": 19696,
+      "url": "https://cdn.mint.gg/owned-artifacts/2d45fc442368059710be0cda6ed63575d983d491a978ab424fbf6eb340a7124b",
+      "source_url": "https://mint.gg/free-3d-models/auto-repair-garage",
+      "preview_url": "https://mint.gg/free-3d-models/auto-repair-garage.webp",
+      "dimensions_m": [
+        1.9047,
+        0.9183,
+        1.9097
+      ]
+    },
+    {
+      "slug": "abandoned-gas-station",
+      "name": "Abandoned Gas Station",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2937644,
+      "triangles": 18780,
+      "url": "https://cdn.mint.gg/owned-artifacts/4103b17f66bfc712c695a3aa30549aad83f442dbe6e5f88c66b90dce467a7974",
+      "source_url": "https://mint.gg/free-3d-models/abandoned-gas-station",
+      "preview_url": "https://mint.gg/free-3d-models/abandoned-gas-station.webp",
+      "dimensions_m": [
+        1.8496,
+        1.1063,
+        1.9136
+      ]
+    },
+    {
+      "slug": "abandoned-hotel",
+      "name": "Abandoned Hotel",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 3731376,
+      "triangles": 18958,
+      "url": "https://cdn.mint.gg/owned-artifacts/8b0a4e08319811a8d17396c0420891046852d7bb605e7078a6977d13385f7ca3",
+      "source_url": "https://mint.gg/free-3d-models/abandoned-hotel",
+      "preview_url": "https://mint.gg/free-3d-models/abandoned-hotel.webp",
+      "dimensions_m": [
+        1.2212,
+        1.9259,
+        1.4257
+      ]
+    },
+    {
+      "slug": "abandoned-shopping-mall",
+      "name": "Abandoned Shopping Mall",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2647080,
+      "triangles": 18836,
+      "url": "https://cdn.mint.gg/owned-artifacts/d41a53f0c8db5ffa0378744e9a0441bc0937220eec21e448e0fca4e618f0aa75",
+      "source_url": "https://mint.gg/free-3d-models/abandoned-shopping-mall",
+      "preview_url": "https://mint.gg/free-3d-models/abandoned-shopping-mall.webp",
+      "dimensions_m": [
+        1.8974,
+        1.1081,
+        1.6803
+      ]
+    },
+    {
+      "slug": "barber-shop-building",
+      "name": "Barber Shop Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1956768,
+      "triangles": 19318,
+      "url": "https://cdn.mint.gg/owned-artifacts/4c6a6f779d09f1f72f2da44f576afa2e93b9e0dd0cab3eba40e33a3ce9ab2117",
+      "source_url": "https://mint.gg/free-3d-models/barber-shop-building",
+      "preview_url": "https://mint.gg/free-3d-models/barber-shop-building.webp",
+      "dimensions_m": [
+        1.9024,
+        1.3165,
+        1.3963
+      ]
+    },
+    {
+      "slug": "antique-shop-storefront",
+      "name": "Antique Shop Storefront",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1707116,
+      "triangles": 19184,
+      "url": "https://cdn.mint.gg/owned-artifacts/8b801bfaa83ecae8a690dcdc4b7215a67402b0dc0d19aa32ad7ccae1f6374aec",
+      "source_url": "https://mint.gg/free-3d-models/antique-shop-storefront",
+      "preview_url": "https://mint.gg/free-3d-models/antique-shop-storefront.webp",
+      "dimensions_m": [
+        1.6288,
+        1.8693,
+        1.1419
+      ]
+    },
+    {
+      "slug": "abandoned-brick-house",
+      "name": "Abandoned Brick House",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 4338668,
+      "triangles": 18896,
+      "url": "https://cdn.mint.gg/owned-artifacts/2c8204393dda3eab364b7fab933256a46fa65c48db63e689b3956375afa27a08",
+      "source_url": "https://mint.gg/free-3d-models/abandoned-brick-house",
+      "preview_url": "https://mint.gg/free-3d-models/abandoned-brick-house.webp",
+      "dimensions_m": [
+        1.7981,
+        1.9185,
+        1.3382
+      ]
+    },
+    {
+      "slug": "abandoned-apartment-building",
+      "name": "Abandoned Apartment Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 3354812,
+      "triangles": 19404,
+      "url": "https://cdn.mint.gg/owned-artifacts/d1b19a8dd6a5f195434d0a3c5d798fb1897fddd9d500f81b932036d592d23539",
+      "source_url": "https://mint.gg/free-3d-models/abandoned-apartment-building",
+      "preview_url": "https://mint.gg/free-3d-models/abandoned-apartment-building.webp",
+      "dimensions_m": [
+        1.4404,
+        1.912,
+        1.5923
+      ]
+    },
+    {
+      "slug": "brick-apartment-building",
+      "name": "Brick Apartment Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 3497704,
+      "triangles": 18970,
+      "url": "https://cdn.mint.gg/owned-artifacts/35536cb38fec89f572411ad234812675a5af7ce3b8b6b0b5d7a3993dc7bb48bd",
+      "source_url": "https://mint.gg/free-3d-models/brick-apartment-building",
+      "preview_url": "https://mint.gg/free-3d-models/brick-apartment-building.webp",
+      "dimensions_m": [
+        1.4963,
+        1.8934,
+        1.1531
+      ]
+    },
+    {
+      "slug": "downtown-storefront-row",
+      "name": "Downtown Storefront Row",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2331128,
+      "triangles": 19120,
+      "url": "https://cdn.mint.gg/owned-artifacts/c50a50e3a3df5ddd1d2ea5a95c7147283b17b88644f43d9045376b93600f5e8f",
+      "source_url": "https://mint.gg/free-3d-models/downtown-storefront-row",
+      "preview_url": "https://mint.gg/free-3d-models/downtown-storefront-row.webp",
+      "dimensions_m": [
+        1.9012,
+        0.9692,
+        1.8844
+      ]
+    },
+    {
+      "slug": "fast-food-restaurant",
+      "name": "Fast Food Restaurant",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2123244,
+      "triangles": 19262,
+      "url": "https://cdn.mint.gg/owned-artifacts/972aec2c1d0d3d57866a5f22315b5bdff3c1ead36328b3f32768c0e5111b0f26",
+      "source_url": "https://mint.gg/free-3d-models/fast-food-restaurant",
+      "preview_url": "https://mint.gg/free-3d-models/fast-food-restaurant.webp",
+      "dimensions_m": [
+        1.8938,
+        1.1597,
+        1.3654
+      ]
+    },
+    {
+      "slug": "concrete-parking-garage",
+      "name": "Concrete Parking Garage",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1889840,
+      "triangles": 18960,
+      "url": "https://cdn.mint.gg/owned-artifacts/ef94b0faf68e7a6731f38661742dc35e799a0c094cc56aedbcc08c2c6f6abc6d",
+      "source_url": "https://mint.gg/free-3d-models/concrete-parking-garage",
+      "preview_url": "https://mint.gg/free-3d-models/concrete-parking-garage.webp",
+      "dimensions_m": [
+        1.9068,
+        0.8631,
+        1.1349
+      ]
+    },
+    {
+      "slug": "bookstore-storefront",
+      "name": "Bookstore Storefront",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1794912,
+      "triangles": 19746,
+      "url": "https://cdn.mint.gg/owned-artifacts/5106364a7ec55bf63f5532f56024b33bf1838fa7f1a0bd11bb22d9c45743c25e",
+      "source_url": "https://mint.gg/free-3d-models/bookstore-storefront",
+      "preview_url": "https://mint.gg/free-3d-models/bookstore-storefront.webp",
+      "dimensions_m": [
+        1.214,
+        1.8602,
+        0.9095
+      ]
+    },
+    {
+      "slug": "coffee-shop-interior",
+      "name": "Coffee Shop Interior",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1393580,
+      "triangles": 19352,
+      "url": "https://cdn.mint.gg/owned-artifacts/7109e81eaac13253be59331bdfbb76eb45625b670f57297cb4d96c45ea1cfcf9",
+      "source_url": "https://mint.gg/free-3d-models/coffee-shop-interior",
+      "preview_url": "https://mint.gg/free-3d-models/coffee-shop-interior.webp",
+      "dimensions_m": [
+        1.0537,
+        1.8851,
+        1.0291
+      ]
+    },
+    {
+      "slug": "car-mechanic-workshop",
+      "name": "Car Mechanic Workshop",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1865368,
+      "triangles": 18708,
+      "url": "https://cdn.mint.gg/owned-artifacts/cf371a39b96b386cdb5b1bb626813e7f1f040e3c0b714d07cca9c98291b5ca4d",
+      "source_url": "https://mint.gg/free-3d-models/car-mechanic-workshop",
+      "preview_url": "https://mint.gg/free-3d-models/car-mechanic-workshop.webp",
+      "dimensions_m": [
+        1.9065,
+        1.1078,
+        1.0887
+      ]
+    },
+    {
+      "slug": "cement-factory",
+      "name": "Cement Factory",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2778344,
+      "triangles": 19740,
+      "url": "https://cdn.mint.gg/owned-artifacts/f761ff7b403c10d5990f0c6a74c10dfbf2cb43a7ec4369630ccb7d39be07e2d5",
+      "source_url": "https://mint.gg/free-3d-models/cement-factory",
+      "preview_url": "https://mint.gg/free-3d-models/cement-factory.webp",
+      "dimensions_m": [
+        1.902,
+        1.5799,
+        1.2902
+      ]
+    },
+    {
+      "slug": "courthouse-building",
+      "name": "Courthouse Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 3879348,
+      "triangles": 18826,
+      "url": "https://cdn.mint.gg/owned-artifacts/0a412fe0072bfb5718c3091f441539815b3c6f1d7e68621e12aca93d24817aa3",
+      "source_url": "https://mint.gg/free-3d-models/courthouse-building",
+      "preview_url": "https://mint.gg/free-3d-models/courthouse-building.webp",
+      "dimensions_m": [
+        1.8907,
+        1.972,
+        1.7677
+      ]
+    },
+    {
+      "slug": "factory-complex-diorama",
+      "name": "Factory Complex Diorama",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2755056,
+      "triangles": 19630,
+      "url": "https://cdn.mint.gg/owned-artifacts/8c1518eabb71fd1165467d32cea9b3b6a9fd42fc0b59e0a397a3e513d5f69443",
+      "source_url": "https://mint.gg/free-3d-models/factory-complex-diorama",
+      "preview_url": "https://mint.gg/free-3d-models/factory-complex-diorama.webp",
+      "dimensions_m": [
+        1.7043,
+        1.1488,
+        1.8867
+      ]
+    },
+    {
+      "slug": "florida-stucco-house",
+      "name": "Florida Stucco House",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2615256,
+      "triangles": 19716,
+      "url": "https://cdn.mint.gg/owned-artifacts/e842ea3903d6f79a8b39bfb0b1a11d9d3137e0230ccc00175d912a722a9f011f",
+      "source_url": "https://mint.gg/free-3d-models/florida-stucco-house",
+      "preview_url": "https://mint.gg/free-3d-models/florida-stucco-house.webp",
+      "dimensions_m": [
+        1.8316,
+        0.9789,
+        1.8731
+      ]
+    },
+    {
+      "slug": "modern-office-building",
+      "name": "Modern Office Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2476328,
+      "triangles": 19482,
+      "url": "https://cdn.mint.gg/owned-artifacts/a2b88193aab476371d7f6775878bf43e6ff7366f1defb2578e01f3c774d9b1f3",
+      "source_url": "https://mint.gg/free-3d-models/modern-office-building",
+      "preview_url": "https://mint.gg/free-3d-models/modern-office-building.webp",
+      "dimensions_m": [
+        1.5982,
+        1.8955,
+        1.5333
+      ]
+    },
+    {
+      "slug": "supermarket-building",
+      "name": "Supermarket Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 1865740,
+      "triangles": 19690,
+      "url": "https://cdn.mint.gg/owned-artifacts/0fe1779dd8df90abec4b2b977eedac1b5ead7e1f534f1a907913e7fe9bd14bf9",
+      "source_url": "https://mint.gg/free-3d-models/supermarket-building",
+      "preview_url": "https://mint.gg/free-3d-models/supermarket-building.webp",
+      "dimensions_m": [
+        1.899,
+        0.654,
+        1.2065
+      ]
+    },
+    {
+      "slug": "city-hall-building",
+      "name": "City Hall Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 3213108,
+      "triangles": 18760,
+      "url": "https://cdn.mint.gg/owned-artifacts/ea181258a875e15d06a0f78d634c76ad1a37a23938096c94fa1a76762c7a7dee",
+      "source_url": "https://mint.gg/free-3d-models/city-hall-building",
+      "preview_url": "https://mint.gg/free-3d-models/city-hall-building.webp",
+      "dimensions_m": [
+        1.8866,
+        1.8743,
+        1.1147
+      ]
+    },
+    {
+      "slug": "hospital-building",
+      "name": "Hospital Building",
+      "category": "buildings",
+      "source_category": "buildings",
+      "bytes": 2323812,
+      "triangles": 19690,
+      "url": "https://cdn.mint.gg/owned-artifacts/7145cfefcea5448e0b982084d66776ac8f4704b14d091b013fff5e789a679ba0",
+      "source_url": "https://mint.gg/free-3d-models/hospital-building",
+      "preview_url": "https://mint.gg/free-3d-models/hospital-building.webp",
+      "dimensions_m": [
+        1.9037,
+        1.643,
+        1.4169
+      ]
+    },
+    {
+      "slug": "alder-tree",
+      "name": "Alder Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3241468,
+      "triangles": 18636,
+      "url": "https://cdn.mint.gg/owned-artifacts/bf57cc5399501e23de1677c15f2709efc47bd6006cb0a7fb6bcdfb799a0da64a",
+      "source_url": "https://mint.gg/free-3d-models/alder-tree",
+      "preview_url": "https://mint.gg/free-3d-models/alder-tree.webp",
+      "dimensions_m": [
+        1.2782,
+        1.8862,
+        1.2965
+      ]
+    },
+    {
+      "slug": "ash-tree",
+      "name": "Ash Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3887660,
+      "triangles": 18598,
+      "url": "https://cdn.mint.gg/owned-artifacts/c840aa8d837932efd14d4f68d53af06e24d03732c3803b517db0f364f865f228",
+      "source_url": "https://mint.gg/free-3d-models/ash-tree",
+      "preview_url": "https://mint.gg/free-3d-models/ash-tree.webp",
+      "dimensions_m": [
+        1.0786,
+        1.8913,
+        1.0978
+      ]
+    },
+    {
+      "slug": "autumn-aspen-tree",
+      "name": "Autumn Aspen Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3669700,
+      "triangles": 19194,
+      "url": "https://cdn.mint.gg/owned-artifacts/2a38cbd5c235a1114c2bc345d9c8f5ff655cc999c68f83d66f2f8244afefab59",
+      "source_url": "https://mint.gg/free-3d-models/autumn-aspen-tree",
+      "preview_url": "https://mint.gg/free-3d-models/autumn-aspen-tree.webp",
+      "dimensions_m": [
+        0.7985,
+        1.8956,
+        0.7903
+      ]
+    },
+    {
+      "slug": "autumn-beech-tree",
+      "name": "Autumn Beech Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3771720,
+      "triangles": 18846,
+      "url": "https://cdn.mint.gg/owned-artifacts/52a39ee18a7ef6ee34791dbdbcb56d3a4eda06416279a9c15cb50a8d458905dd",
+      "source_url": "https://mint.gg/free-3d-models/autumn-beech-tree",
+      "preview_url": "https://mint.gg/free-3d-models/autumn-beech-tree.webp",
+      "dimensions_m": [
+        1.7672,
+        1.8581,
+        1.7658
+      ]
+    },
+    {
+      "slug": "autumn-red-maple-tree",
+      "name": "Autumn Red Maple Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3426144,
+      "triangles": 18960,
+      "url": "https://cdn.mint.gg/owned-artifacts/b1d44799f0b8686a17f734e712bb8b30c50c0a3ca908abcd834edefc9dc6dbc2",
+      "source_url": "https://mint.gg/free-3d-models/autumn-red-maple-tree",
+      "preview_url": "https://mint.gg/free-3d-models/autumn-red-maple-tree.webp",
+      "dimensions_m": [
+        1.7253,
+        1.8759,
+        1.7104
+      ]
+    },
+    {
+      "slug": "bald-cypress-tree",
+      "name": "Bald Cypress Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3532252,
+      "triangles": 19360,
+      "url": "https://cdn.mint.gg/owned-artifacts/096a16cbc1488da7191f3487edb500225b0244a6dccad73052d9f86f2bf932ea",
+      "source_url": "https://mint.gg/free-3d-models/bald-cypress-tree",
+      "preview_url": "https://mint.gg/free-3d-models/bald-cypress-tree.webp",
+      "dimensions_m": [
+        1.6042,
+        1.8614,
+        1.566
+      ]
+    },
+    {
+      "slug": "banyan-tree",
+      "name": "Banyan Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3984196,
+      "triangles": 19024,
+      "url": "https://cdn.mint.gg/owned-artifacts/85cd2956507be2e63412a7e22eee3f082cabe1e3debe6d283a94998f8edb24f6",
+      "source_url": "https://mint.gg/free-3d-models/banyan-tree",
+      "preview_url": "https://mint.gg/free-3d-models/banyan-tree.webp",
+      "dimensions_m": [
+        1.8849,
+        1.361,
+        1.8859
+      ]
+    },
+    {
+      "slug": "blue-spruce-tree",
+      "name": "Blue Spruce Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 4143488,
+      "triangles": 19634,
+      "url": "https://cdn.mint.gg/owned-artifacts/3e0e871f942dffad12d1f0ab5a36ac2062cb85eaf1a055085161f86c0555c198",
+      "source_url": "https://mint.gg/free-3d-models/blue-spruce-tree",
+      "preview_url": "https://mint.gg/free-3d-models/blue-spruce-tree.webp",
+      "dimensions_m": [
+        1.1635,
+        1.8848,
+        1.1611
+      ]
+    },
+    {
+      "slug": "cypress-tree",
+      "name": "Cypress Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 2963896,
+      "triangles": 18832,
+      "url": "https://cdn.mint.gg/owned-artifacts/a2dce9ad34309c2c5c2f518b2029b4c500258aec0749c6f8e13f86fcc896a462",
+      "source_url": "https://mint.gg/free-3d-models/cypress-tree",
+      "preview_url": "https://mint.gg/free-3d-models/cypress-tree.webp",
+      "dimensions_m": [
+        0.6122,
+        1.9134,
+        0.5944
+      ]
+    },
+    {
+      "slug": "date-palm-tree",
+      "name": "Date Palm Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3662212,
+      "triangles": 19602,
+      "url": "https://cdn.mint.gg/owned-artifacts/8e1a5dc9fb724340b2c743a7c6e1948060a0244a32d13aa3021a7acf5ddd5f77",
+      "source_url": "https://mint.gg/free-3d-models/date-palm-tree",
+      "preview_url": "https://mint.gg/free-3d-models/date-palm-tree.webp",
+      "dimensions_m": [
+        1.2481,
+        1.881,
+        1.1997
+      ]
+    },
+    {
+      "slug": "baobab-tree",
+      "name": "Baobab Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 2818580,
+      "triangles": 19844,
+      "url": "https://cdn.mint.gg/owned-artifacts/c021114681a32865052374e7902436f3b17074ce79f00c08054c1368ec4b1a97",
+      "source_url": "https://mint.gg/free-3d-models/baobab-tree",
+      "preview_url": "https://mint.gg/free-3d-models/baobab-tree.webp",
+      "dimensions_m": [
+        1.4124,
+        1.8487,
+        1.4424
+      ]
+    },
+    {
+      "slug": "bottle-palm-tree",
+      "name": "Bottle Palm Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3503948,
+      "triangles": 19646,
+      "url": "https://cdn.mint.gg/owned-artifacts/8158a6236cdc5d9184341d67b22e37826fc60fc18ffa59f69de4a199463125db",
+      "source_url": "https://mint.gg/free-3d-models/bottle-palm-tree",
+      "preview_url": "https://mint.gg/free-3d-models/bottle-palm-tree.webp",
+      "dimensions_m": [
+        1.3174,
+        1.8851,
+        1.3764
+      ]
+    },
+    {
+      "slug": "bristlecone-pine-tree",
+      "name": "Bristlecone Pine Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3150976,
+      "triangles": 18814,
+      "url": "https://cdn.mint.gg/owned-artifacts/9357e17901e9d5b5b98e0c722f12e9fee87ada8393e2fdc664708f11d87e900e",
+      "source_url": "https://mint.gg/free-3d-models/bristlecone-pine-tree",
+      "preview_url": "https://mint.gg/free-3d-models/bristlecone-pine-tree.webp",
+      "dimensions_m": [
+        1.4595,
+        1.8817,
+        1.6081
+      ]
+    },
+    {
+      "slug": "cedar-tree",
+      "name": "Cedar Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3525772,
+      "triangles": 19358,
+      "url": "https://cdn.mint.gg/owned-artifacts/256a2d11199a5aacc6dae661ff67d19175b73a94c8fa3a94909a3b9261c5d530",
+      "source_url": "https://mint.gg/free-3d-models/cedar-tree",
+      "preview_url": "https://mint.gg/free-3d-models/cedar-tree.webp",
+      "dimensions_m": [
+        1.8792,
+        1.82,
+        1.7701
+      ]
+    },
+    {
+      "slug": "coconut-palm-tree",
+      "name": "Coconut Palm Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3628664,
+      "triangles": 19584,
+      "url": "https://cdn.mint.gg/owned-artifacts/8e3682817ae6257ad8068014018cf68763474c16a1012e605f82f0763c232825",
+      "source_url": "https://mint.gg/free-3d-models/coconut-palm-tree",
+      "preview_url": "https://mint.gg/free-3d-models/coconut-palm-tree.webp",
+      "dimensions_m": [
+        0.9785,
+        1.8854,
+        0.9735
+      ]
+    },
+    {
+      "slug": "cork-oak-tree",
+      "name": "Cork Oak Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3302016,
+      "triangles": 18738,
+      "url": "https://cdn.mint.gg/owned-artifacts/12cdf89304226180bb4e63b08d65a78c45ff8684ea8bce20f390c58d7ecb1496",
+      "source_url": "https://mint.gg/free-3d-models/cork-oak-tree",
+      "preview_url": "https://mint.gg/free-3d-models/cork-oak-tree.webp",
+      "dimensions_m": [
+        1.8661,
+        1.465,
+        1.8748
+      ]
+    },
+    {
+      "slug": "cottonwood-tree",
+      "name": "Cottonwood Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3899096,
+      "triangles": 18858,
+      "url": "https://cdn.mint.gg/owned-artifacts/e90033a3f55f1ed781141ad2e824ac085199c108890eded3872fdaa722e2517d",
+      "source_url": "https://mint.gg/free-3d-models/cottonwood-tree",
+      "preview_url": "https://mint.gg/free-3d-models/cottonwood-tree.webp",
+      "dimensions_m": [
+        1.8282,
+        1.8756,
+        1.7008
+      ]
+    },
+    {
+      "slug": "crepe-myrtle-tree",
+      "name": "Crepe Myrtle Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3982292,
+      "triangles": 19352,
+      "url": "https://cdn.mint.gg/owned-artifacts/1c33f57c29f20bf382ff013cc4464773c92b020fd772c00fa4dcfa767e1d5259",
+      "source_url": "https://mint.gg/free-3d-models/crepe-myrtle-tree",
+      "preview_url": "https://mint.gg/free-3d-models/crepe-myrtle-tree.webp",
+      "dimensions_m": [
+        1.5529,
+        1.9009,
+        1.5548
+      ]
+    },
+    {
+      "slug": "drooping-willow-tree",
+      "name": "Drooping Willow Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 4511928,
+      "triangles": 19834,
+      "url": "https://cdn.mint.gg/owned-artifacts/47f4574144418f497f67e5d740ccde0c24fb584992706cfff285b8d6b60d37c6",
+      "source_url": "https://mint.gg/free-3d-models/drooping-willow-tree",
+      "preview_url": "https://mint.gg/free-3d-models/drooping-willow-tree.webp",
+      "dimensions_m": [
+        1.8243,
+        1.8271,
+        1.8769
+      ]
+    },
+    {
+      "slug": "eucalyptus-tree",
+      "name": "Eucalyptus Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3317560,
+      "triangles": 18598,
+      "url": "https://cdn.mint.gg/owned-artifacts/0c9c1675458a26903928c8f747cae7e6d2fad0590261fd522e08ad9da140c621",
+      "source_url": "https://mint.gg/free-3d-models/eucalyptus-tree",
+      "preview_url": "https://mint.gg/free-3d-models/eucalyptus-tree.webp",
+      "dimensions_m": [
+        1.2298,
+        1.8938,
+        1.1331
+      ]
+    },
+    {
+      "slug": "evergreen-tree",
+      "name": "Evergreen Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3190632,
+      "triangles": 19066,
+      "url": "https://cdn.mint.gg/owned-artifacts/3dc1485a9d16ef04101f91643856e95883ee1c2480b22a4969f3514434f4ea97",
+      "source_url": "https://mint.gg/free-3d-models/evergreen-tree",
+      "preview_url": "https://mint.gg/free-3d-models/evergreen-tree.webp",
+      "dimensions_m": [
+        1.2067,
+        1.8759,
+        1.1674
+      ]
+    },
+    {
+      "slug": "giant-redwood-tree",
+      "name": "Giant Redwood Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 2177480,
+      "triangles": 19104,
+      "url": "https://cdn.mint.gg/owned-artifacts/8d3f983a1cc17793b0dd0034d41400277c0d86bfb531f9b78a1361227bb1a3b3",
+      "source_url": "https://mint.gg/free-3d-models/giant-redwood-tree",
+      "preview_url": "https://mint.gg/free-3d-models/giant-redwood-tree.webp",
+      "dimensions_m": [
+        0.6501,
+        1.8928,
+        0.6491
+      ]
+    },
+    {
+      "slug": "italian-cypress-tree",
+      "name": "Italian Cypress Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 2785448,
+      "triangles": 18498,
+      "url": "https://cdn.mint.gg/owned-artifacts/4230f542d1182ab025927c81bdd758664ac55df33a54bad50ea80135cc64c3ea",
+      "source_url": "https://mint.gg/free-3d-models/italian-cypress-tree",
+      "preview_url": "https://mint.gg/free-3d-models/italian-cypress-tree.webp",
+      "dimensions_m": [
+        0.6324,
+        1.8978,
+        0.6478
+      ]
+    },
+    {
+      "slug": "mango-tree",
+      "name": "Mango Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3184392,
+      "triangles": 19430,
+      "url": "https://cdn.mint.gg/owned-artifacts/5ddd56c4154530a04be78de5cb2b1acb18c7f78cf518e571e72963710c75e609",
+      "source_url": "https://mint.gg/free-3d-models/mango-tree",
+      "preview_url": "https://mint.gg/free-3d-models/mango-tree.webp",
+      "dimensions_m": [
+        1.8222,
+        1.8143,
+        1.8978
+      ]
+    },
+    {
+      "slug": "olive-tree",
+      "name": "Olive Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3592188,
+      "triangles": 19658,
+      "url": "https://cdn.mint.gg/owned-artifacts/ca8eee1589ab110cfca1f2151bed5909850e0c617860c2e8c1023624c9ee05e9",
+      "source_url": "https://mint.gg/free-3d-models/olive-tree",
+      "preview_url": "https://mint.gg/free-3d-models/olive-tree.webp",
+      "dimensions_m": [
+        1.637,
+        1.7898,
+        1.5889
+      ]
+    },
+    {
+      "slug": "pink-cherry-blossom-tree",
+      "name": "Pink Cherry Blossom Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 2869868,
+      "triangles": 18760,
+      "url": "https://cdn.mint.gg/owned-artifacts/639c0830a84a562959c5d7dab2c86889fcc076ec0b58a45d1923ed04d262417e",
+      "source_url": "https://mint.gg/free-3d-models/pink-cherry-blossom-tree",
+      "preview_url": "https://mint.gg/free-3d-models/pink-cherry-blossom-tree.webp",
+      "dimensions_m": [
+        1.9002,
+        1.763,
+        1.7771
+      ]
+    },
+    {
+      "slug": "royal-palm-tree",
+      "name": "Royal Palm Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3266676,
+      "triangles": 19048,
+      "url": "https://cdn.mint.gg/owned-artifacts/de95ca6ffb13f0047be667403706c61b16f1b801920ca86c1ec1bff9e400506c",
+      "source_url": "https://mint.gg/free-3d-models/royal-palm-tree",
+      "preview_url": "https://mint.gg/free-3d-models/royal-palm-tree.webp",
+      "dimensions_m": [
+        1.0458,
+        1.8861,
+        1.0443
+      ]
+    },
+    {
+      "slug": "tall-green-pine-tree",
+      "name": "Tall Green Pine Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 2494876,
+      "triangles": 19762,
+      "url": "https://cdn.mint.gg/owned-artifacts/fa73288cdccdfad37c7c68219f98b08beaeb90e514d3943b1e83625f297c0c7a",
+      "source_url": "https://mint.gg/free-3d-models/tall-green-pine-tree",
+      "preview_url": "https://mint.gg/free-3d-models/tall-green-pine-tree.webp",
+      "dimensions_m": [
+        0.8752,
+        1.8937,
+        0.8711
+      ]
+    },
+    {
+      "slug": "sycamore-tree",
+      "name": "Sycamore Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3287940,
+      "triangles": 18846,
+      "url": "https://cdn.mint.gg/owned-artifacts/b491035ac4429299b6ccb71ee261ff65965b173005e669442216b5b9585062c9",
+      "source_url": "https://mint.gg/free-3d-models/sycamore-tree",
+      "preview_url": "https://mint.gg/free-3d-models/sycamore-tree.webp",
+      "dimensions_m": [
+        1.8008,
+        1.6051,
+        1.7337
+      ]
+    },
+    {
+      "slug": "linden-tree",
+      "name": "Linden Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3802988,
+      "triangles": 19552,
+      "url": "https://cdn.mint.gg/owned-artifacts/7f85dccc99f7192e2d98f5a77402094e0141f8df6c4fe1b579b3ef2c591bd2b3",
+      "source_url": "https://mint.gg/free-3d-models/linden-tree",
+      "preview_url": "https://mint.gg/free-3d-models/linden-tree.webp",
+      "dimensions_m": [
+        1.1427,
+        1.8962,
+        1.138
+      ]
+    },
+    {
+      "slug": "hazelnut-tree",
+      "name": "Hazelnut Tree",
+      "category": "trees",
+      "source_category": "trees",
+      "bytes": 3765400,
+      "triangles": 19790,
+      "url": "https://cdn.mint.gg/owned-artifacts/9e365e799e6ac9d19fe53b105474a1ddd70ddf1a0f2bdbf7fd4a37929cf1c3eb",
+      "source_url": "https://mint.gg/free-3d-models/hazelnut-tree",
+      "preview_url": "https://mint.gg/free-3d-models/hazelnut-tree.webp",
+      "dimensions_m": [
+        1.699,
+        1.8827,
+        1.6868
+      ]
+    },
+    {
+      "slug": "boxwood-hedge-section",
+      "name": "Boxwood Hedge Section",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 2832168,
+      "triangles": 19430,
+      "url": "https://cdn.mint.gg/owned-artifacts/f92b2d5f4bee98fb60e931f6eee40c4620174baebafabfec0942d9f30ee35cbd",
+      "source_url": "https://mint.gg/free-3d-models/boxwood-hedge-section",
+      "preview_url": "https://mint.gg/free-3d-models/boxwood-hedge-section.webp",
+      "dimensions_m": [
+        1.8997,
+        0.8604,
+        0.6359
+      ]
+    },
+    {
+      "slug": "flowering-hydrangea-shrub",
+      "name": "Flowering Hydrangea Shrub",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 2760300,
+      "triangles": 18868,
+      "url": "https://cdn.mint.gg/owned-artifacts/95080a2aaa8047e9a22f169a11ab4eba80d29fab8d727f3a2b616428904bc0f5",
+      "source_url": "https://mint.gg/free-3d-models/flowering-hydrangea-shrub",
+      "preview_url": "https://mint.gg/free-3d-models/flowering-hydrangea-shrub.webp",
+      "dimensions_m": [
+        1.882,
+        1.7919,
+        1.8904
+      ]
+    },
+    {
+      "slug": "flowering-rose-bush",
+      "name": "Flowering Rose Bush",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 2684712,
+      "triangles": 19922,
+      "url": "https://cdn.mint.gg/owned-artifacts/3cfc9043a81698ef1b3109f73a6ae5e78690712cf1d6d59660cba3895b2bf072",
+      "source_url": "https://mint.gg/free-3d-models/flowering-rose-bush",
+      "preview_url": "https://mint.gg/free-3d-models/flowering-rose-bush.webp",
+      "dimensions_m": [
+        1.862,
+        1.5844,
+        1.7492
+      ]
+    },
+    {
+      "slug": "green-grass-clump",
+      "name": "Green Grass Clump",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 2624540,
+      "triangles": 18910,
+      "url": "https://cdn.mint.gg/owned-artifacts/077be4bf3bd1b3c936def37ec4a62ba76c17f3af2a357c3fef8102ff7fa8a75f",
+      "source_url": "https://mint.gg/free-3d-models/green-grass-clump",
+      "preview_url": "https://mint.gg/free-3d-models/green-grass-clump.webp",
+      "dimensions_m": [
+        1.8913,
+        0.9758,
+        1.896
+      ]
+    },
+    {
+      "slug": "outdoor-areca-palm-tree",
+      "name": "Outdoor Areca Palm Tree",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 3034936,
+      "triangles": 19200,
+      "url": "https://cdn.mint.gg/owned-artifacts/46b9d0b232f5e3ffcca7efa22f1dc6e5b95d205e4d0fbffbaa6eedb5cc2b7290",
+      "source_url": "https://mint.gg/free-3d-models/outdoor-areca-palm-tree",
+      "preview_url": "https://mint.gg/free-3d-models/outdoor-areca-palm-tree.webp",
+      "dimensions_m": [
+        1.2188,
+        1.8773,
+        1.0855
+      ]
+    },
+    {
+      "slug": "palm-tree",
+      "name": "Palm Tree",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 3438356,
+      "triangles": 19100,
+      "url": "https://cdn.mint.gg/owned-artifacts/0a2d550bda23727dbfe230ea8859ae7fe8587d850e653f1fe4bcbc9f9b60f25f",
+      "source_url": "https://mint.gg/free-3d-models/palm-tree",
+      "preview_url": "https://mint.gg/free-3d-models/palm-tree.webp",
+      "dimensions_m": [
+        1.2588,
+        1.9045,
+        1.1413
+      ]
+    },
+    {
+      "slug": "pampas-grass-plant",
+      "name": "Pampas Grass Plant",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 2613844,
+      "triangles": 18688,
+      "url": "https://cdn.mint.gg/owned-artifacts/5df592a262405b50f8e07c7b07a287d75374436bafbb8ef2870c45618abd6951",
+      "source_url": "https://mint.gg/free-3d-models/pampas-grass-plant",
+      "preview_url": "https://mint.gg/free-3d-models/pampas-grass-plant.webp",
+      "dimensions_m": [
+        1.126,
+        1.8868,
+        1.2593
+      ]
+    },
+    {
+      "slug": "pink-azalea-bush",
+      "name": "Pink Azalea Bush",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 3568748,
+      "triangles": 19446,
+      "url": "https://cdn.mint.gg/owned-artifacts/134e888479e00e7a4109449a8be3511603a05154a1e0a96222e766387f55baea",
+      "source_url": "https://mint.gg/free-3d-models/pink-azalea-bush",
+      "preview_url": "https://mint.gg/free-3d-models/pink-azalea-bush.webp",
+      "dimensions_m": [
+        1.8819,
+        1.5746,
+        1.8946
+      ]
+    },
+    {
+      "slug": "green-fern-frond",
+      "name": "Green Fern Frond",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 2696704,
+      "triangles": 19630,
+      "url": "https://cdn.mint.gg/owned-artifacts/893cf5117b8ea18f59b5e2c70495f3d4471eafc6caaa0bd0a1cc40d577c94052",
+      "source_url": "https://mint.gg/free-3d-models/green-fern-frond",
+      "preview_url": "https://mint.gg/free-3d-models/green-fern-frond.webp",
+      "dimensions_m": [
+        0.6675,
+        1.8896,
+        1.0888
+      ]
+    },
+    {
+      "slug": "round-green-bush",
+      "name": "Round Green Bush",
+      "category": "plants",
+      "source_category": "plants",
+      "bytes": 3273828,
+      "triangles": 19150,
+      "url": "https://cdn.mint.gg/owned-artifacts/7f24d750e6eec3422bff592423e9a18f5cb90dbd678d99b40e7deed604fd55e2",
+      "source_url": "https://mint.gg/free-3d-models/round-green-bush",
+      "preview_url": "https://mint.gg/free-3d-models/round-green-bush.webp",
+      "dimensions_m": [
+        1.8726,
+        1.8786,
+        1.8695
+      ]
+    },
+    {
+      "slug": "bus-stop-shelter",
+      "name": "Bus Stop Shelter",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1947916,
+      "triangles": 18890,
+      "url": "https://cdn.mint.gg/owned-artifacts/135ca8f584c8edbf710d5bb8fcd0940e06cf64cc5926019d4fe48b31e63e1e63",
+      "source_url": "https://mint.gg/free-3d-models/bus-stop-shelter",
+      "preview_url": "https://mint.gg/free-3d-models/bus-stop-shelter.webp",
+      "dimensions_m": [
+        1.922,
+        1.771,
+        1.1643
+      ]
+    },
+    {
+      "slug": "concrete-block-bench",
+      "name": "Concrete Block Bench",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1169432,
+      "triangles": 19856,
+      "url": "https://cdn.mint.gg/owned-artifacts/6a6365c98caa68f686dc83fda34e4425d503a3a3c0c8c6f95aad5fa018c41121",
+      "source_url": "https://mint.gg/free-3d-models/concrete-block-bench",
+      "preview_url": "https://mint.gg/free-3d-models/concrete-block-bench.webp",
+      "dimensions_m": [
+        1.9069,
+        0.4223,
+        0.5788
+      ]
+    },
+    {
+      "slug": "curbside-collection-mailbox",
+      "name": "Curbside Collection Mailbox",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1291444,
+      "triangles": 19408,
+      "url": "https://cdn.mint.gg/owned-artifacts/d5c3f7f1efe37c6926f1f21215432b41f6019a18792b1cf94e1a984542c07341",
+      "source_url": "https://mint.gg/free-3d-models/curbside-collection-mailbox",
+      "preview_url": "https://mint.gg/free-3d-models/curbside-collection-mailbox.webp",
+      "dimensions_m": [
+        0.9974,
+        1.8978,
+        1.2848
+      ]
+    },
+    {
+      "slug": "double-arm-street-lamp",
+      "name": "Double Arm Street Lamp",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1402272,
+      "triangles": 19954,
+      "url": "https://cdn.mint.gg/owned-artifacts/b6020ec5bb6423fbd2a24bb745bedcfca675434206800f81020baad36ed54184",
+      "source_url": "https://mint.gg/free-3d-models/double-arm-street-lamp",
+      "preview_url": "https://mint.gg/free-3d-models/double-arm-street-lamp.webp",
+      "dimensions_m": [
+        1.0551,
+        1.8954,
+        0.2099
+      ]
+    },
+    {
+      "slug": "metal-street-trash-can",
+      "name": "Metal Street Trash Can",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1342132,
+      "triangles": 19156,
+      "url": "https://cdn.mint.gg/owned-artifacts/d3f4024acd23ef9538e500780459cd20e433b172299193696ea3c24177520726",
+      "source_url": "https://mint.gg/free-3d-models/metal-street-trash-can",
+      "preview_url": "https://mint.gg/free-3d-models/metal-street-trash-can.webp",
+      "dimensions_m": [
+        1.072,
+        1.8948,
+        1.0729
+      ]
+    },
+    {
+      "slug": "modern-led-street-light",
+      "name": "Modern LED Street Light",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1262756,
+      "triangles": 19498,
+      "url": "https://cdn.mint.gg/owned-artifacts/703e16a74558afc89526d022c382d0874b5f8f32187a87169b01bb7d7943376d",
+      "source_url": "https://mint.gg/free-3d-models/modern-led-street-light",
+      "preview_url": "https://mint.gg/free-3d-models/modern-led-street-light.webp",
+      "dimensions_m": [
+        0.3152,
+        1.8954,
+        0.9842
+      ]
+    },
+    {
+      "slug": "red-fire-hydrant",
+      "name": "Red Fire Hydrant",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 2507116,
+      "triangles": 19368,
+      "url": "https://cdn.mint.gg/owned-artifacts/7c7b0f2647f055e59b4324bd599a8e9888d602ce231110942cea69c320cd277a",
+      "source_url": "https://mint.gg/free-3d-models/red-fire-hydrant",
+      "preview_url": "https://mint.gg/free-3d-models/red-fire-hydrant.webp",
+      "dimensions_m": [
+        1.2077,
+        1.8938,
+        0.9809
+      ]
+    },
+    {
+      "slug": "three-lamp-traffic-light",
+      "name": "Three Lamp Traffic Light",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1582472,
+      "triangles": 19624,
+      "url": "https://cdn.mint.gg/owned-artifacts/2dcada134240a1f62ace0fb69f7ab27b3aed9dde77cdc9d6d7a33939144a94f8",
+      "source_url": "https://mint.gg/free-3d-models/three-lamp-traffic-light",
+      "preview_url": "https://mint.gg/free-3d-models/three-lamp-traffic-light.webp",
+      "dimensions_m": [
+        0.5489,
+        1.9125,
+        0.5578
+      ]
+    },
+    {
+      "slug": "victorian-street-lamp",
+      "name": "Victorian Street Lamp",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1909556,
+      "triangles": 18974,
+      "url": "https://cdn.mint.gg/owned-artifacts/1d7c0de872b9b69e52234a75eec61be2d5886f5cef280c3f2dc44b922e470b21",
+      "source_url": "https://mint.gg/free-3d-models/victorian-street-lamp",
+      "preview_url": "https://mint.gg/free-3d-models/victorian-street-lamp.webp",
+      "dimensions_m": [
+        0.5059,
+        1.9019,
+        0.4387
+      ]
+    },
+    {
+      "slug": "wheeled-trash-bin",
+      "name": "Wheeled Trash Bin",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1179448,
+      "triangles": 19186,
+      "url": "https://cdn.mint.gg/owned-artifacts/58b6c3b4ff924d9a81b4281f121d35411f8fa67ef6aac4f4d21b07f13bdaa461",
+      "source_url": "https://mint.gg/free-3d-models/wheeled-trash-bin",
+      "preview_url": "https://mint.gg/free-3d-models/wheeled-trash-bin.webp",
+      "dimensions_m": [
+        1.1465,
+        1.9047,
+        1.3091
+      ]
+    },
+    {
+      "slug": "wooden-park-bench",
+      "name": "Wooden Park Bench",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1909732,
+      "triangles": 19764,
+      "url": "https://cdn.mint.gg/owned-artifacts/66e577eec77b4728d9ff2c4541b14851ace4871dcd577c421290a394c1372821",
+      "source_url": "https://mint.gg/free-3d-models/wooden-park-bench",
+      "preview_url": "https://mint.gg/free-3d-models/wooden-park-bench.webp",
+      "dimensions_m": [
+        1.9021,
+        1.2444,
+        1.0145
+      ]
+    },
+    {
+      "slug": "blank-shop-signboard",
+      "name": "Blank Shop Signboard",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1256244,
+      "triangles": 19792,
+      "url": "https://cdn.mint.gg/owned-artifacts/cc888155c107ca7a47cee46460e72895c57b533ccd1dc63d23918d30935ed63a",
+      "source_url": "https://mint.gg/free-3d-models/blank-shop-signboard",
+      "preview_url": "https://mint.gg/free-3d-models/blank-shop-signboard.webp",
+      "dimensions_m": [
+        1.8932,
+        1.3328,
+        0.3634
+      ]
+    },
+    {
+      "slug": "metal-street-tree-guard",
+      "name": "Metal Street Tree Guard",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1827848,
+      "triangles": 19734,
+      "url": "https://cdn.mint.gg/owned-artifacts/2d301aba203f9f96e7c707ace7220d7ae97a12f6de0a1330106c2e696f1c6e7c",
+      "source_url": "https://mint.gg/free-3d-models/metal-street-tree-guard",
+      "preview_url": "https://mint.gg/free-3d-models/metal-street-tree-guard.webp",
+      "dimensions_m": [
+        1.3723,
+        1.9193,
+        1.3761
+      ]
+    },
+    {
+      "slug": "parking-boom-barrier-gate",
+      "name": "Parking Boom Barrier Gate",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1587308,
+      "triangles": 18928,
+      "url": "https://cdn.mint.gg/owned-artifacts/33080c630872503251e9f7d71416eef0c099f1568943928cfd1bda78443f37e6",
+      "source_url": "https://mint.gg/free-3d-models/parking-boom-barrier-gate",
+      "preview_url": "https://mint.gg/free-3d-models/parking-boom-barrier-gate.webp",
+      "dimensions_m": [
+        1.9057,
+        0.7575,
+        0.3939
+      ]
+    },
+    {
+      "slug": "pedestrian-crossing-signal",
+      "name": "Pedestrian Crossing Signal",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1337064,
+      "triangles": 19060,
+      "url": "https://cdn.mint.gg/owned-artifacts/6ed690078be3019108e83fffc0afabc18de811adec4d25a2d948f5968e28bf66",
+      "source_url": "https://mint.gg/free-3d-models/pedestrian-crossing-signal",
+      "preview_url": "https://mint.gg/free-3d-models/pedestrian-crossing-signal.webp",
+      "dimensions_m": [
+        0.6782,
+        1.8839,
+        0.5911
+      ]
+    },
+    {
+      "slug": "post-street-clock",
+      "name": "Post Street Clock",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1688912,
+      "triangles": 19722,
+      "url": "https://cdn.mint.gg/owned-artifacts/4ea06d9300a31fb00bf2c3bbdfd543aee7598a67ba4db7bf82139c5b8ffe1766",
+      "source_url": "https://mint.gg/free-3d-models/post-street-clock",
+      "preview_url": "https://mint.gg/free-3d-models/post-street-clock.webp",
+      "dimensions_m": [
+        0.5513,
+        1.9037,
+        0.3209
+      ]
+    },
+    {
+      "slug": "railroad-crossing-signal",
+      "name": "Railroad Crossing Signal",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1917112,
+      "triangles": 19914,
+      "url": "https://cdn.mint.gg/owned-artifacts/fe9680902406775b4e57016bbd82344c027f1da1d09ca74bcb19aa79fe6ffd42",
+      "source_url": "https://mint.gg/free-3d-models/railroad-crossing-signal",
+      "preview_url": "https://mint.gg/free-3d-models/railroad-crossing-signal.webp",
+      "dimensions_m": [
+        0.7185,
+        1.9153,
+        0.4776
+      ]
+    },
+    {
+      "slug": "red-octagonal-stop-sign",
+      "name": "Red Octagonal Stop Sign",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 2171104,
+      "triangles": 19424,
+      "url": "https://cdn.mint.gg/owned-artifacts/dc0bf6ffc50cd4e33ce04309888dda735bb1b607d6608be64c490a17f439eb88",
+      "source_url": "https://mint.gg/free-3d-models/red-octagonal-stop-sign",
+      "preview_url": "https://mint.gg/free-3d-models/red-octagonal-stop-sign.webp",
+      "dimensions_m": [
+        0.7669,
+        1.8994,
+        0.7678
+      ]
+    },
+    {
+      "slug": "steel-street-bollard",
+      "name": "Steel Street Bollard",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1235336,
+      "triangles": 19088,
+      "url": "https://cdn.mint.gg/owned-artifacts/84ed768d2679337bdba3aeb4316f3f377301fd1356bfb8cde736bf724693583c",
+      "source_url": "https://mint.gg/free-3d-models/steel-street-bollard",
+      "preview_url": "https://mint.gg/free-3d-models/steel-street-bollard.webp",
+      "dimensions_m": [
+        0.6565,
+        1.9064,
+        0.6539
+      ]
+    },
+    {
+      "slug": "street-electrical-box",
+      "name": "Street Electrical Box",
+      "category": "street-props",
+      "source_category": "street-props",
+      "bytes": 1386000,
+      "triangles": 19362,
+      "url": "https://cdn.mint.gg/owned-artifacts/97f21d57f23550170f55252fe50c7d6e1dccd37f490c18a39060f853a93b9a3f",
+      "source_url": "https://mint.gg/free-3d-models/street-electrical-box",
+      "preview_url": "https://mint.gg/free-3d-models/street-electrical-box.webp",
+      "dimensions_m": [
+        1.4258,
+        1.8799,
+        1.2869
+      ]
+    },
+    {
+      "slug": "40-foot-shipping-container",
+      "name": "40 Foot Shipping Container",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2152144,
+      "triangles": 18664,
+      "url": "https://cdn.mint.gg/owned-artifacts/b362cf99304976351f00de824d43ad6bfe2c3c6331e8df83184f4ee3b5f915b3",
+      "source_url": "https://mint.gg/free-3d-models/40-foot-shipping-container",
+      "preview_url": "https://mint.gg/free-3d-models/40-foot-shipping-container.webp",
+      "dimensions_m": [
+        1.9001,
+        0.7757,
+        0.7961
+      ]
+    },
+    {
+      "slug": "bulldozer",
+      "name": "Bulldozer",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2891256,
+      "triangles": 19536,
+      "url": "https://cdn.mint.gg/owned-artifacts/2f08bce29d7aafcdca7997b6a3cecbef4cd48400a62e93c0d430a3e78d7436f3",
+      "source_url": "https://mint.gg/free-3d-models/bulldozer",
+      "preview_url": "https://mint.gg/free-3d-models/bulldozer.webp",
+      "dimensions_m": [
+        1.5687,
+        1.2178,
+        1.9073
+      ]
+    },
+    {
+      "slug": "construction-site-office-container",
+      "name": "Construction Site Office Container",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2044000,
+      "triangles": 18892,
+      "url": "https://cdn.mint.gg/owned-artifacts/a99b2ab44e73faec82184ff204ae2df3a9fb453ab70c8270d51fa35b4d558e6a",
+      "source_url": "https://mint.gg/free-3d-models/construction-site-office-container",
+      "preview_url": "https://mint.gg/free-3d-models/construction-site-office-container.webp",
+      "dimensions_m": [
+        1.8988,
+        1.0252,
+        0.9575
+      ]
+    },
+    {
+      "slug": "crawler-crane",
+      "name": "Crawler Crane",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2769420,
+      "triangles": 18912,
+      "url": "https://cdn.mint.gg/owned-artifacts/ceb3a2cfd0fd7fe8ce0cd368e2851c58e9202ddd6d6bd604eeb0398faf640a30",
+      "source_url": "https://mint.gg/free-3d-models/crawler-crane",
+      "preview_url": "https://mint.gg/free-3d-models/crawler-crane.webp",
+      "dimensions_m": [
+        0.8631,
+        1.9066,
+        1.6014
+      ]
+    },
+    {
+      "slug": "dump-truck",
+      "name": "Dump Truck",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 1950244,
+      "triangles": 19692,
+      "url": "https://cdn.mint.gg/owned-artifacts/e9a6bb7bc35e88db0cbfb2a98c3cf9951a14573931d574797a3730a5151ed4da",
+      "source_url": "https://mint.gg/free-3d-models/dump-truck",
+      "preview_url": "https://mint.gg/free-3d-models/dump-truck.webp",
+      "dimensions_m": [
+        0.8161,
+        0.9748,
+        1.8931
+      ]
+    },
+    {
+      "slug": "forklift",
+      "name": "Forklift",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 1902920,
+      "triangles": 19964,
+      "url": "https://cdn.mint.gg/owned-artifacts/85434eb0ca1d7c4471295eb679b033c75c21770b6fe17f9432e403f8f9d23500",
+      "source_url": "https://mint.gg/free-3d-models/forklift",
+      "preview_url": "https://mint.gg/free-3d-models/forklift.webp",
+      "dimensions_m": [
+        0.7298,
+        1.4208,
+        1.8989
+      ]
+    },
+    {
+      "slug": "mini-excavator",
+      "name": "Mini Excavator",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2141732,
+      "triangles": 19656,
+      "url": "https://cdn.mint.gg/owned-artifacts/7353cf0cd643141d771ed51d6fb1047a4324f3f40599bbc2a81fabbe366ab62f",
+      "source_url": "https://mint.gg/free-3d-models/mini-excavator",
+      "preview_url": "https://mint.gg/free-3d-models/mini-excavator.webp",
+      "dimensions_m": [
+        1.1283,
+        1.393,
+        1.8914
+      ]
+    },
+    {
+      "slug": "mobile-crane",
+      "name": "Mobile Crane",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2151080,
+      "triangles": 18828,
+      "url": "https://cdn.mint.gg/owned-artifacts/683f04876952b0157b52d4d9026e6e0758a3512bebd735bbbb4d41c4448e1267",
+      "source_url": "https://mint.gg/free-3d-models/mobile-crane",
+      "preview_url": "https://mint.gg/free-3d-models/mobile-crane.webp",
+      "dimensions_m": [
+        1.2085,
+        0.6378,
+        1.8933
+      ]
+    },
+    {
+      "slug": "port-container-crane",
+      "name": "Port Container Crane",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2742944,
+      "triangles": 19456,
+      "url": "https://cdn.mint.gg/owned-artifacts/d58159747767bd65424ef54eba4e82973667906aa9788dc8902dd64f250d8bb1",
+      "source_url": "https://mint.gg/free-3d-models/port-container-crane",
+      "preview_url": "https://mint.gg/free-3d-models/port-container-crane.webp",
+      "dimensions_m": [
+        0.6118,
+        1.4979,
+        1.8999
+      ]
+    },
+    {
+      "slug": "yellow-excavator",
+      "name": "Yellow Excavator",
+      "category": "construction",
+      "source_category": "construction",
+      "bytes": 2159532,
+      "triangles": 18666,
+      "url": "https://cdn.mint.gg/owned-artifacts/f1d7add890ea31cb6094f042b25dcaac20a9b71f16c63326a46f4ad36cec472c",
+      "source_url": "https://mint.gg/free-3d-models/yellow-excavator",
+      "preview_url": "https://mint.gg/free-3d-models/yellow-excavator.webp",
+      "dimensions_m": [
+        0.6981,
+        1.2463,
+        1.8998
+      ]
+    }
+  ]
+}
