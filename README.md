@@ -31,14 +31,15 @@ The graybox prototype currently includes:
 - Follow camera, keyboard movement, jump, and Android touch HUD.
 - Starter sedan with arcade driving and enter/exit interaction.
 - Six AI traffic cars patrolling two opposing lanes.
-- Eight pedestrians walking along four sidewalk waypoint routes.
-- Basic central north-south traffic signal, same-lane headway braking, and a signal-gated pedestrian crossing prototype.
+- Eight generic pedestrians on four sidewalk routes, plus one signal-gated crosswalk pedestrian.
+- Pedestrian player-awareness, close-range yielding, turning to face the player, endpoint pauses, and lightweight separation steering.
+- Basic central north-south traffic signal and same-lane headway braking.
 - Data-driven mission board with courier delivery (250 credits), mechanic parts run (400 credits), and city photo tour (350 credits).
 - Three procedural NPC mission givers with distinct outfit colors, floating status labels and simple idle sway.
 - Three contact markers, one active destination marker, nearest-contact acceptance, single-active-mission progression and a mission-status HUD.
 - Version-2 JSON persistence for all mission states, active mission ID and credits, with migration from the previous version-1 courier save.
 
-Traffic and pedestrian agents remain lightweight prototypes, not a full simulation. Mission givers are stationary contact NPCs, not walking AI. Cross-traffic routing, general obstacle avoidance, pedestrian navigation/reactions, player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
+Traffic and pedestrian agents remain lightweight prototypes, not a full simulation. Pedestrian steering does not yet provide full static-obstacle navigation, schedules or advanced crowd behavior. Mission givers are stationary contact NPCs, not walking AI. Player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
 
 ## Verification status
 Source changes are committed, but Godot editor/headless validation and Android export have not been run in the current environment. No APK or physical-device test is claimed. See [the roadmap](docs/ROADMAP.md), [implementation log](docs/IMPLEMENTATION_LOG.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
