@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/acquire-free-assets.yml"
       - "scripts/acquire_free_assets.py"
+      - "scripts/acquire_kinemiq_animations.py"
       - "assets/free-assets-selection.json"
   workflow_dispatch:
 
