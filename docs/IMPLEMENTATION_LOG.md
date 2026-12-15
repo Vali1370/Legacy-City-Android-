@@ -1,5 +1,13 @@
 # Implementation Log
 
+## 2026-12-15 — Wanted level and police pursuit prototype
+- Added a wanted manager with a five-star alert level, incident cooldown, status HUD and escape timer.
+- Added collision-based incident reporting from the player sedan: pedestrian impacts at sufficient speed raise a higher alert; traffic-vehicle impacts register reckless driving.
+- Added a procedural graybox police cruiser that steers toward the player's live position. A second cruiser is spawned at higher alert levels.
+- The player escapes when all spawned police units remain beyond the escape radius for the configured duration; units are then removed and the alert is cleared.
+- Scope note: no line-of-sight, navigation around buildings, arrest, siren audio, flashing light animation or advanced tactics yet.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, collision-layer interactions, pursuit stability, UI layout and Android performance are NOT verified.
+
 ## 2026-12-15 — Reactive pedestrian behavior prototype
 - Upgraded the generic pedestrian agents with player awareness: they pause at close range and turn toward the player, then resume their route when the player moves away.
 - Added lightweight separation steering between pedestrians to reduce crowd overlap, plus short pauses and direction changes at route endpoints.
