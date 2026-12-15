@@ -12,9 +12,10 @@
 - [x] Third-person character controller and camera (source committed; runtime verification pending)
 - [ ] Touch UI with multi-touch movement, camera, and action controls (basic buttons committed; multi-touch verification pending)
 - [x] One drivable vehicle with enter/exit interaction (source committed; runtime verification pending)
-- [x] Basic traffic and pedestrian agents (source committed; runtime verification pending; no obstacle avoidance yet)
+- [x] Basic traffic and pedestrian agents (source committed; runtime verification pending; no general obstacle avoidance yet)
 - [x] First courier mission with accept interaction, destination marker, completion and credits reward (source committed; runtime verification pending)
-- [ ] Save/load for player and mission state
+- [x] Versioned JSON save/load for courier mission state and credits (source committed; persistence behavior not yet runtime-verified)
+- [ ] Save/load for player position, vehicle state and broader world progress
 
 ## Phase 2 — Core open-world systems
 - [ ] District streaming and spawn/despawn rules
@@ -24,6 +25,7 @@
 - [ ] Pedestrian navigation, crossing and reactions
 - [ ] Police alert / pursuit loop
 - [ ] Combat and interaction systems
+- [ ] Multiple mission types, mission giver framework and progression
 - [ ] Map, pause, settings, and accessibility UI
 
 ## Phase 3 — Content and optimization
