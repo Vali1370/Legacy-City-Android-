@@ -1,0 +1,59 @@
+# LEGACY CITY — production art asset research
+
+Research snapshot: 2026-12-16. This is a shortlist and audit, not a claim that the assets have already been downloaded or integrated. Individual model files must still be inspected and approved before being copied into production_assets/.
+
+## Best-fit sources to acquire and inspect
+
+### 1. Poly Haven — primary source for realistic environment art
+- Catalog: https://polyhaven.com/models
+- API inventory: https://api.polyhaven.com/assets?type=models
+- License: Poly Haven states that its assets are 100% free under CC0; its models are described as hyperreal, hand-crafted assets.
+- Best use: realistic nature models, selected street/industrial props, vehicles where available, and high-resolution PBR surface materials/HDRIs.
+- Limitations: its catalog is not a complete city-building kit; it has many more props/nature assets than architecture or vehicles. Do not assume it supplies a complete open-world city.
+- Acquisition rule: select actual model IDs and the best available glTF/GLB quality tier, retain model page/author metadata, then generate LODs and mobile texture variants.
+
+### 2. 3D Valley — candidate index for rigged and animated CC0 models
+- Catalog: https://3dvalley.com/3d-models/rigged
+- The catalog describes 869 rigged CC0 models, 774 with animation clips, and filters for realistic/stylized/low-poly, humanoid and facial movement.
+- Best use: find a realistic human character with a real face, usable humanoid skeleton and locomotion clips; potentially suitable animated NPCs.
+- Limitations: this is an index, not blanket approval of every upstream model. Verify the source page and license of each individual model. Reject low-poly/cartoon candidates for the hero character.
+
+### 3. KinemIQ Free Game Animations — supplemental motion library
+- Repository: https://github.com/Kinemiq/free-game-animations
+- Release: https://github.com/Kinemiq/free-game-animations/releases/tag/v1.0
+- License: CC0-1.0, according to its repository and release notes.
+- Contents: 35 humanoid clips on one 66-bone skeleton, including idle, walk, run, sprint, crouch, jump, roll, punches, hit reactions, death, get-up, sit/stand, climb and pickup.
+- Best use: retarget compatible clips onto the final approved player/NPC skeleton.
+- Limitations: animation clips are not a replacement for a high-quality human mesh. The included mannequin must not become the final player character without visual approval.
+
+### 4. Mint CC0 catalog — selective static background candidates only
+- Realistic humans: https://mint.gg/free-3d-models/collection/realistic-humans
+- Realistic trees: https://mint.gg/free-3d-models/style/realistic/trees
+- License claimed by catalog: CC0-1.0. The catalog reports realistic human/tree meshes with embedded PBR textures, generally around 18k–20k triangles.
+- Best use: possible static distant crowd/prop candidates after visual inspection.
+- Limitations: catalog documentation describes these character entries as static posed meshes without skeletons; it also discloses AI-generated Mint models. Do not use these as the animated hero or assume their visual quality is adequate from metadata alone.
+
+## Rejected as the main visual foundation
+
+- https://github.com/Touhid-HZ/shooter-asset-library — useful CC0 archive, but its README explicitly describes its contents as optimized low-poly Kenney/Quaternius assets. This is not a suitable primary art direction for the requested grounded city look. It may be used only for invisible prototypes or selected background utility props after inspection.
+- https://github.com/kayquer/kit-cidade-lowpoly — CC0 city kit, but it explicitly uses flat colors, no textures and a 1,500-triangle maximum per model. Rejected for hero buildings/vehicles/trees.
+- https://sketchfab.com/3d-models/rigged-t-pose-human-male-w-50-face-blendshapes-cc7e4596bcd145208a6992c757854c07 — a rigged 54.7k-triangle human under CC BY, but its listing says it has only a diffuse color texture and would benefit from roughness/normal maps. Candidate for technical testing only, not approved as the final hero asset.
+
+## Art direction and asset acceptance
+
+The target is a coherent, grounded semi-realistic open-world city—not a mixture of cartoon kits. GTA: San Andreas is a visual quality reference only; no proprietary GTA model, map, texture, animation, logo, sound or other ripped content may be used.
+
+Before approval, inspect each candidate in a neutral studio light and in the actual game camera:
+- player face must have readable eyes, nose, mouth, ears, hair and proportionate body;
+- trees must have real branch/leaf structure and a visible trunk, not a sphere canopy;
+- vehicles must read as complete production models, not primitive boxes;
+- buildings must have architectural detail and varied silhouettes, not plain cubes;
+- texture maps, material response, normals, rig, animation, collision and LODs must be checked.
+
+## Release gate
+
+- At least 1 approved hero character, 5 distinct NPCs, 8 vehicles, 12 building assets, 10 vegetation assets, 20 environment props, 12 PBR materials and 25 animation clips.
+- At least 300,000,000 bytes of real production source assets in the project; no duplicated formats, filler files or artificial padding.
+- Final APK must be at least 250,000,000 bytes and pass Godot import/export and APK signature verification.
+- Every asset needs an exact source URL, author, license proof, checksum and recorded visual approval.
+- The GitHub Actions workflow stops before Android export while this gate is incomplete. A passing source build is not permission to publish a test APK until the final package-size check also passes.

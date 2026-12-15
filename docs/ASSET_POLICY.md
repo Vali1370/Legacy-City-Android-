@@ -1,28 +1,30 @@
 # Asset Sourcing and Licensing Policy
 
 ## Visual target
-Aim for a grounded, detailed urban look while keeping the Android build within a measured memory and frame-time budget. High visual quality does not mean using maximum polygon counts or 4K textures everywhere.
+The visual target is a coherent, grounded semi-realistic open-world city comparable in readability and environmental richness to classic console-era open-world games, while using original and properly licensed assets. Primitive cubes, capsule people, sphere-canopy trees and visibly mismatched cartoon packs are not acceptable as final art.
 
-## Current original procedural detail pass
-The city blockout now adds procedural tinted facade windows, rooftop HVAC blocks, dashed road center markings, streetlight poles/heads, and sidewalk tree trunks/canopies. These are original primitive meshes batched with MultiMesh where practical. They improve silhouette and street readability but are still graybox art, not final photorealistic assets.
+## Current placeholder status
+The current city blockout, player, cars, pedestrians and trees are procedural primitive placeholders. They are useful only for gameplay-system development and are not visual quality assets. The previous 26.8 MB debug APK was a graybox technical build, not a visual acceptance build.
 
-## Candidate sources to evaluate
-- Poly Haven: photorealistic PBR materials, HDRIs, and selected models. Verify the license and source page for each downloaded asset.
-- Quaternius: modular environment and character packs. Use suitable packs for blockout, background populations, or final content only where the art direction matches.
-- Kenney: useful CC0 prototypes and secondary assets; do not mix visibly stylized assets into realistic hero scenes without a deliberate art-direction pass.
-- Individually licensed vehicle and hero-character models: evaluate separately before acquisition or integration.
+## Research and candidate sources
+See [ART_ASSET_RESEARCH.md](ART_ASSET_RESEARCH.md) for the dated research shortlist and rejected low-poly sources.
+- Poly Haven: primary candidate for hand-crafted, hyperreal CC0 models, nature, props, PBR materials and HDRIs.
+- 3D Valley: candidate catalog for individual realistic, rigged and animated CC0 models; verify each original model page.
+- KinemIQ Free Game Animations: CC0 motion clips for retargeting after a final skeleton is selected.
+- Mint: selective static background candidates only; static posed characters are not suitable as the animated player.
+- Sketchfab: evaluate individual downloadable models only; confirm exact license and attribution requirements per model.
 
 ## Required asset-register fields
 Every imported asset must record:
 - Asset name and category
-- Source URL
-- Author / creator
-- Exact license and proof URL
+- Source URL and original author
+- Exact license and license-proof URL
 - Original filename and project path
+- SHA-256 checksum
 - Modifications made
 - Polygon / texture / material notes
 - Rig, animation, collision, and LOD status
-- Android import settings and validation status
+- Visual-review and Godot-import validation status
 
 ## Rules
 - Do not use extracted GTA or other proprietary game assets, maps, characters, logos, music, or dialogue.
@@ -31,3 +33,7 @@ Every imported asset must record:
 - Prefer glTF/GLB for interoperable 3D asset exchange where practical.
 - Create mobile texture variants and LODs; reserve the highest detail for nearby hero assets.
 - Keep placeholders clearly labeled until replaced and verified.
+- Never add files merely to inflate package size. The size target must come from genuine models, textures, animations and authored game content.
+
+## Release gate
+The Android export workflow is blocked until the production asset manifest is complete and every required asset exists, its checksum and license are verified, and its visual-review flag is approved. The source asset payload must be at least 300,000,000 bytes, and the final APK must be at least 250,000,000 bytes. A smaller package is rejected rather than padded.
