@@ -123,7 +123,7 @@ func _create_mission_ui() -> void:
 	panel.anchor_left = 0.34
 	panel.anchor_top = 0.14
 	panel.anchor_right = 0.985
-	panel.anchor_bottom = 0.30
+	panel.anchor_bottom = 0.34
 	panel.offset_right = -8.0
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.025, 0.045, 0.07, 0.82)
@@ -250,7 +250,7 @@ func _refresh_mission_ui() -> void:
 		var mission_id := str(mission["id"])
 		var state_text := str(mission_states.get(mission_id, "available")).to_upper()
 		lines.append("%s: %s" % [str(mission["title"]), state_text])
-	progress_label.text = "   |   ".join(lines)
+	progress_label.text = "\n".join(lines)
 
 func _save_progress() -> void:
 	var payload := {
@@ -307,6 +307,11 @@ func _load_progress() -> void:
 			if mission_id == active_mission_id:
 				mission_states[mission_id] = "active"
 			elif str(mission_states.get(mission_id, "available")) == "active":
+				mission_states[mission_id] = "available"
+	else:
+		for mission in MISSIONS:
+			var mission_id := str(mission["id"])
+			if str(mission_states.get(mission_id, "available")) == "active":
 				mission_states[mission_id] = "available"
 
 func _migrate_v1_save(data: Dictionary) -> void:
