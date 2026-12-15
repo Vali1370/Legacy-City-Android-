@@ -3,6 +3,8 @@ extends Node3D
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
 const HUD_SCENE: PackedScene = preload("res://scenes/mobile_hud.tscn")
 const VEHICLE_SCENE: PackedScene = preload("res://scenes/vehicle.tscn")
+const TRAFFIC_SCENE: PackedScene = preload("res://scenes/traffic_vehicle.tscn")
+const PEDESTRIAN_SCENE: PackedScene = preload("res://scenes/pedestrian.tscn")
 
 var rng := RandomNumberGenerator.new()
 
@@ -12,10 +14,9 @@ func _ready() -> void:
 	_create_ground()
 	_create_roads()
 	_create_city_blocks()
-
-	var vehicle := VEHICLE_SCENE.instantiate() as Node3D
-	vehicle.position = Vector3(0.0, 0.2, 5.5)
-	add_child(vehicle)
+	_spawn_player_vehicle()
+	_spawn_traffic()
+	_spawn_pedestrians()
 
 	var player := PLAYER_SCENE.instantiate() as CharacterBody3D
 	player.position = Vector3(0.0, 0.1, 10.0)
@@ -23,6 +24,35 @@ func _ready() -> void:
 
 	var hud := HUD_SCENE.instantiate()
 	add_child(hud)
+
+func _spawn_player_vehicle() -> void:
+	var vehicle := VEHICLE_SCENE.instantiate() as Node3D
+	vehicle.position = Vector3(0.0, 0.2, 5.5)
+	add_child(vehicle)
+
+func _spawn_traffic() -> void:
+	for lane_x in [-2.15, 2.15]:
+		for start_z in [-88.0, -28.0, 52.0]:
+			var traffic_car := TRAFFIC_SCENE.instantiate() as CharacterBody3D
+			traffic_car.position = Vector3(lane_x, 0.1, start_z)
+			traffic_car.set("travel_sign", 1 if lane_x < 0.0 else -1)
+			add_child(traffic_car)
+
+func _spawn_pedestrians() -> void:
+	var routes: Array[Array] = [
+		[Vector3(-5.65, 0.08, -105.0), Vector3(-5.65, 0.08, 105.0)],
+		[Vector3(5.65, 0.08, 105.0), Vector3(5.65, 0.08, -105.0)],
+		[Vector3(-105.0, 0.08, -5.65), Vector3(105.0, 0.08, -5.65)],
+		[Vector3(105.0, 0.08, 5.65), Vector3(-105.0, 0.08, 5.65)]
+	]
+	for route_index in range(routes.size()):
+		var route: Array[Vector3] = routes[route_index]
+		for walker_index in range(2):
+			var pedestrian := PEDESTRIAN_SCENE.instantiate() as CharacterBody3D
+			var start_point: Vector3 = route[0].lerp(route[1], 0.18 + float(walker_index) * 0.58)
+			pedestrian.position = start_point
+			add_child(pedestrian)
+			pedestrian.call("set_route", route)
 
 func _setup_environment() -> void:
 	var world_environment := WorldEnvironment.new()
