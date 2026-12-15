@@ -17,6 +17,7 @@ var active_vehicle: Node3D
 var is_driving: bool = false
 
 func _ready() -> void:
+	add_to_group("player")
 	_register_action("move_forward", KEY_W)
 	_register_action("move_back", KEY_S)
 	_register_action("move_left", KEY_A)
