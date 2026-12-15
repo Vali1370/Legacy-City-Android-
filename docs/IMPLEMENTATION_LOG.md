@@ -1,10 +1,10 @@
 # Implementation Log
 
-## 2026-12-15 — Procedural player humanoid and gait pass
-- Replaced the visible player capsule with a reusable visual-only humanoid scene built from low-poly primitive meshes: torso, head, hair, arms, hands, legs and shoes.
-- Added lightweight velocity-driven walk/run limb swing, counter-swinging arms, subtle idle breathing and a small airborne pose.
-- Kept the CharacterBody3D root, capsule collider, camera, movement physics and vehicle enter/exit state separate from the visual model.
-- The player visual hides while driving and returns on exit; the root player controller still owns vehicle interaction.
-- Added the original procedural placeholder to the asset register and documented its limitations. It is not a rigged or final-quality character asset.
-- Verification: GitHub source commits completed. Godot is not installed in the current environment; GDScript parsing, scene instantiation, gait alignment, collision fit, visual appearance and Android performance are NOT verified.
+## 2026-12-15 — Player motion-state and facial-detail pass
+- Expanded the procedural humanoid animation logic into explicit idle, walk, run, jump, fall and landing-recovery states derived from player speed and floor state.
+- Added separate walk/run stride tuning, counter-swinging arms, a subtle running torso bob, a slight forward head lean while running and a short landing recovery pose.
+- Added simple eyes, shirt hem and belt details to improve character readability without adding external textures or dependencies.
+- Kept the character visual-only; the player root, collider, camera and vehicle interaction remain unchanged.
+- Registered Quaternius Universal Base Characters and Universal Animation Library as CC0 candidates with official source URLs. Neither pack has been downloaded or imported; candidate rows are explicitly marked as not included in the build.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; parser, state transitions, mesh placement, visual appearance and Android performance are NOT verified.
 
