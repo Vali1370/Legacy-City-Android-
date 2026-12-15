@@ -12,21 +12,25 @@
 - `scenes/mobile_hud.tscn`: touch controls for movement, jump and vehicle interaction.
 - `scenes/vehicle.tscn`: player-controlled starter sedan graybox.
 - `scenes/traffic_vehicle.tscn`: lightweight AI traffic car.
-- `scenes/traffic_signal_controller.tscn`: two-phase signal controller and visible signal lamps.
+- `scenes/traffic_signal_controller.tscn`: signal controller and visible signal lamps.
 - `scenes/pedestrian.tscn`: capsule pedestrian following a sidewalk route.
-- `scripts/world.gd`: lighting, road grid, blockout buildings, player vehicle, traffic, pedestrians, mission manager, player and HUD spawn.\n- `scripts/mission_manager.gd`: first courier mission state machine, proximity acceptance, destination marker, completion radius, credits reward and objective HUD.
+- `scripts/world.gd`: lighting, road grid, blockout buildings, player vehicle, traffic, pedestrians, mission manager, player and HUD spawn.
+- `scripts/mission_manager.gd`: courier mission state machine, proximity acceptance, destination marker, completion, credits, HUD and persistent save/load.
 - `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input.
 - `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse and braking.
 - `scripts/traffic_vehicle.gd`: lane patrol, signal-aware braking and same-lane headway control.
-- `scripts/traffic_signal_controller.gd`: timed north-south vehicle phases, all-red clearance and pedestrian walk phase with visible lamps.
+- `scripts/traffic_signal_controller.gd`: timed north-south vehicle phases, all-red clearance and pedestrian walk phase.
 - `scripts/pedestrian.gd`: sidewalk waypoint walking plus optional signal-gated crosswalk behavior.
 
+## Mission persistence
+The first courier mission stores a small versioned JSON document at `user://legacy_city_save.json`. The save includes the save schema version, mission identifier, mission state and player credits. The manager writes after accepting and completing the mission, and loads before creating the mission UI and markers. Missing, malformed, incompatible or invalid fields fall back to safe defaults. This is currently a single-slot local save; encryption, cloud sync, multiple profiles, migration between future schema versions and broader world/player state are not implemented.
+
 ## Current prototype scope
-The environment is still a procedural graybox. A first courier mission is now authored: approach the contact marker, press MISSION (or M on desktop), reach the drop-off marker and receive 250 prototype credits. Mission state and credits are currently session-only and are not saved. The player can walk and jump, enter/exit the starter sedan, and drive using the movement controls. Six lightweight traffic cars patrol two opposing lanes on the main north-south road. Eight capsule pedestrians walk back and forth along four sidewalk corridors. These are deterministic prototype agents, not a full traffic simulation or navigation system: traffic cars now obey a simple north-south signal at the central junction and brake when a same-lane vehicle is too close. This is not yet a full four-way intersection: east-west traffic, pedestrian crossing signals, general obstacle avoidance, player reactions and route rerouting remain absent.
+The environment remains a procedural graybox. The courier mission requires approaching the contact marker, pressing MISSION (or M on desktop), reaching the drop-off marker and receiving 250 prototype credits. The player can walk and jump, enter/exit the starter sedan, and drive using movement controls. Six lightweight traffic cars patrol two opposing lanes; eight capsule pedestrians walk along four sidewalk corridors. Traffic obeys a basic north-south signal and same-lane headway braking. One pedestrian uses a signal-gated crosswalk. These are deterministic prototypes, not a full traffic or navigation simulation.
 
 ## Controls
-- Desktop: WASD / arrow keys to move or drive, Space to jump on foot, E to enter/exit the player car, mouse to orbit camera, Escape to release the mouse.
-- Android: lower-left directional buttons to walk/steer, lower-right jump button, ENTER / EXIT button near the player car; drag in the upper screen area to orbit the camera.
+- Desktop: WASD / arrow keys to move or drive, Space to jump on foot, E to enter/exit the player car, mouse to orbit camera, Escape to release the mouse, M to accept the courier mission near its contact.
+- Android: lower-left directional buttons to walk/steer, lower-right jump button, ENTER / EXIT button near the player car, MISSION button near the contact; drag in the upper screen area to orbit the camera.
 
 ## Performance plan
 - Keep the first slice to six traffic agents and eight pedestrians; add distance-based activation before scaling population.
@@ -35,4 +39,4 @@ The environment is still a procedural graybox. A first courier mission is now au
 - Profile sustained frame time, memory and thermal behavior on the actual target phone before raising population or visual settings.
 
 ## Verification status
-The repository contains source files only. Godot editor/headless validation and Android export have not yet been run in this environment. Traffic and pedestrian behavior is implemented in source but remains unverified in-engine and on the target phone.
+The repository contains source files only. Godot editor/headless validation, save/load runtime tests and Android export have not yet been run in this environment. All new gameplay behavior remains unverified in-engine and on the target phone.
