@@ -21,8 +21,9 @@ The publishers identify these packs as CC0 1.0 and permit personal, educational,
 4. In `scenes/humanoid_visual.tscn`, assign the imported scene to the root script's `rigged_character_scene` property. The player collider and movement remain independent of the render mesh.
 5. Extract the Standard animation archive separately. Inspect its actual exported Godot/glTF files and animation names. Do not rename clips blindly and do not assume the character and animation skeletons match exactly.
 6. Retarget only after confirming bone names/rest pose. Prefer in-place locomotion clips for this controller; root-motion clips must not move the visual independently of the CharacterBody3D root.
-7. Add an AnimationPlayer/AnimationTree state machine for idle, walk, run, jump, fall, and landing only after the actual clip names and skeleton compatibility are verified.
-8. Test enter/exit vehicle visibility, camera framing, foot placement, transitions, Android GPU skinning cost, memory, and sustained frame time on the target phone. Keep the procedural fallback available until all checks pass.
+7. The visual host can discover an AnimationPlayer recursively under the imported scene, or use the optional `animation_player_path` override. Assign the actual clip names in the exported `idle_animation`, `walk_animation`, `run_animation`, `jump_animation`, `fall_animation`, and `landing_animation` fields. Empty names are intentionally ignored; missing state clips fall back to the configured idle clip. The host crossfades only when the requested animation changes.
+8. Add an AnimationTree state machine only if the imported pack requires it; the current bridge intentionally uses AnimationPlayer and does not assume clip names or create retargeted clips automatically.
+9. Test enter/exit vehicle visibility, camera framing, foot placement, transitions, Android GPU skinning cost, memory, and sustained frame time on the target phone. Keep the procedural fallback available until all checks pass.
 
 ## Acceptance checklist
 
@@ -39,3 +40,7 @@ The publishers identify these packs as CC0 1.0 and permit personal, educational,
 ## Verification boundary
 
 This repository change only adds the optional-scene integration hook and import instructions. No archive has been downloaded, no rigged model or animation has been added, and Godot is not installed in the current authoring environment. Import, animation playback, parser validation, APK export, and physical-device performance remain unverified.
+
+
+## Animation bridge added
+The visual host exposes editable clip-name fields for idle, walk, run, jump, fall, and landing. It locates an AnimationPlayer recursively beneath the imported scene by default; an explicit relative NodePath can override discovery. The bridge checks `has_animation()` before playback, uses the configured idle clip as a safe fallback for missing state clips, and blends only when the target clip changes. Empty clip names remain disabled. This is a generic bridge, not proof that any external animation pack has been retargeted or imported.
