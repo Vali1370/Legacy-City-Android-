@@ -51,6 +51,8 @@ def main() -> int:
     for index, asset in enumerate(assets):
         label = asset.get("name", f"asset #{index + 1}")
         rel = asset.get("path", "")
+        if isinstance(rel, str) and rel.startswith("res://"):
+            rel = rel[6:]
         if not rel:
             errors.append(f"{label}: missing project-relative path.")
             continue
