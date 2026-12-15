@@ -8,10 +8,8 @@ extends Node3D
 var _body: MeshInstance3D
 var _label: Label3D
 var _idle_time: float = 0.0
-var _base_y: float = 0.0
 
 func _ready() -> void:
-	_base_y = position.y
 	_build_character()
 	set_mission_state("available")
 
@@ -58,7 +56,7 @@ func _build_character() -> void:
 	_label = Label3D.new()
 	_label.name = "MissionLabel"
 	_label.position = Vector3(0.0, 2.45, 0.0)
-	_label.font_size =  thirty_two()
+	_label.font_size = 32
 	_label.pixel_size = 0.006
 	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_label.no_depth_test = true
@@ -84,5 +82,3 @@ func _make_material(color: Color) -> StandardMaterial3D:
 	material.roughness = 0.82
 	return material
 
-func thirty_two() -> int:
-	return 32
