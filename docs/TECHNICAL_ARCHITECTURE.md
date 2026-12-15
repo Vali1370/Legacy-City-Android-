@@ -9,7 +9,7 @@
 ## Scene layout
 - `scenes/main.tscn`: world root and procedural district creation.
 - `scenes/player.tscn`: CharacterBody3D, capsule collision, separate humanoid visual child, camera pivot, spring arm and camera.
-- `scenes/humanoid_visual.tscn` / `scripts/humanoid_visual.gd`: original low-poly procedural human silhouette and velocity-driven idle/walk/run/jump/fall/landing poses; visual-only and scaled to fit the player collider.
+- `scenes/humanoid_visual.tscn` / `scripts/humanoid_visual.gd`: visual-only character host with an optional imported rigged `PackedScene` slot; uses the original low-poly procedural humanoid fallback when no imported scene is assigned.
 - `scenes/mobile_hud.tscn`: touch controls for movement, jump and vehicle interaction.
 - `scenes/vehicle.tscn`: player-controlled starter sedan graybox with bodywork, cabin, four tire/hub assemblies, bumpers, grille, mirrors, headlamps and tail lamps.
 - `scenes/traffic_vehicle.tscn`: lightweight AI traffic car.
@@ -55,3 +55,7 @@ The environment remains a procedural graybox. The player can walk and jump, ente
 
 ## Verification status
 The repository contains source files only. Godot editor/headless validation, NPC display checks, save migration/runtime tests, pursuit behavior and Android export have not yet been run in this environment. All new gameplay behavior remains unverified in-engine and on the target phone.
+
+
+## Rigged character integration hook
+The humanoid visual host now supports an optional imported character scene through its `rigged_character_scene` export. A valid Node3D scene is instanced beneath the existing visual root, so player collision, camera, movement, and vehicle visibility remain unchanged. If the property is empty or the instance is not a Node3D, the procedural fallback is built. Imported animation playback is deliberately not guessed: the actual archive filenames, skeleton/rest pose, and clip names must be inspected before configuring AnimationPlayer/AnimationTree. See [Rigged Player Character Integration](CHARACTER_ASSET_INTEGRATION.md) for the controlled import procedure and acceptance checklist.
