@@ -1,33 +1,64 @@
 extends Node3D
-## Persistent courier mission prototype.
+## Data-driven mission board with one active job at a time and versioned local saves.
 
 const SAVE_PATH := "user://legacy_city_save.json"
-const SAVE_VERSION := 1
-const MISSION_ID := "courier_delivery_01"
+const SAVE_VERSION := 2
 const MAX_CREDITS := 2000000000
 
-@export var giver_position := Vector3(7.0, 0.0, 10.0)
-@export var destination_position := Vector3(12.0, 0.0, -32.0)
-@export var interaction_radius: float = 4.0
-@export var completion_radius: float = 4.0
-@export var reward_credits: int = 250
+const MISSIONS: Array[Dictionary] = [
+	{
+		"id": "courier_delivery_01",
+		"title": "Courier delivery",
+		"giver": Vector3(7.0, 0.0, 10.0),
+		"destination": Vector3(12.0, 0.0, -32.0),
+		"reward": 250,
+		"contact_color": Color(1.0, 0.68, 0.12),
+		"destination_color": Color(0.1, 0.82, 1.0),
+		"objective": "Deliver the parcel to the marked drop-off"
+	},
+	{
+		"id": "mechanic_parts_01",
+		"title": "Mechanic parts run",
+		"giver": Vector3(-40.0, 0.0, 12.0),
+		"destination": Vector3(-72.0, 0.0, 44.0),
+		"reward": 400,
+		"contact_color": Color(0.25, 0.9, 0.55),
+		"destination_color": Color(0.3, 1.0, 0.65),
+		"objective": "Take the spare parts to the workshop"
+	},
+	{
+		"id": "photography_route_01",
+		"title": "City photo tour",
+		"giver": Vector3(42.0, 0.0, -38.0),
+		"destination": Vector3(70.0, 0.0, -70.0),
+		"reward": 350,
+		"contact_color": Color(0.8, 0.45, 1.0),
+		"destination_color": Color(1.0, 0.55, 0.9),
+		"objective": "Reach the scenic viewpoint"
+	}
+]
 
-enum State { AVAILABLE, ACTIVE, COMPLETED }
-var state: State = State.AVAILABLE
+@export var interaction_radius: float = 4.5
+@export var completion_radius: float = 5.0
+
 var credits: int = 0
+var active_mission_id: String = ""
+var mission_states: Dictionary = {}
 var player: Node3D
 var status_label: Label
 var objective_label: Label
-var giver_marker: MeshInstance3D
+var progress_label: Label
+var contact_markers: Dictionary = {}
 var destination_marker: MeshInstance3D
 
 func _ready() -> void:
 	add_to_group("mission_manager")
 	_register_mission_action()
+	_initialize_mission_states()
 	_load_progress()
 	_create_markers()
 	_create_mission_ui()
-	_update_ui()
+	_refresh_mission_ui()
 	_sync_markers()
 
 func _process(_delta: float) -> void:
@@ -35,35 +66,19 @@ func _process(_delta: float) -> void:
 		var candidate := get_tree().get_first_node_in_group("player")
 		if candidate is Node3D:
 			player = candidate
-	if state == State.AVAILABLE and Input.is_action_just_pressed("mission"):
-		_try_accept_mission()
+	if Input.is_action_just_pressed("mission"):
+		_try_accept_nearest_mission()
 	if not is_instance_valid(player):
 		return
 
-	if state == State.AVAILABLE:
-		var near_giver := player.global_position.distance_to(giver_position) <= interaction_radius
-		if near_giver:
-			status_label.text = "COURIER JOB AVAILABLE"
-			objective_label.text = "Press MISSION to accept"
-		else:
-			objective_label.text = "Find the courier contact"
-	elif state == State.ACTIVE:
-		var distance := player.global_position.distance_to(destination_position)
-		objective_label.text = "Reach the drop-off  •  %d m" % int(round(distance))
-		if distance <= completion_radius:
-			_complete_mission()
+	if active_mission_id != "":
+		_update_active_mission()
 	else:
-		objective_label.text = "Courier delivery completed • Credits: %d" % credits
+		_update_nearest_contact_hint()
 
-func _try_accept_mission() -> void:
-	if state != State.AVAILABLE or not is_instance_valid(player):
-		return
-	if player.global_position.distance_to(giver_position) <= interaction_radius:
-		state = State.ACTIVE
-		_save_progress()
-		_sync_markers()
-		status_label.text = "MISSION STARTED"
-		objective_label.text = "Reach the marked drop-off"
+func _initialize_mission_states() -> void:
+	for mission in MISSIONS:
+		mission_states[str(mission["id"])] = "available"
 
 func _register_mission_action() -> void:
 	if not InputMap.has_action("mission"):
@@ -74,19 +89,16 @@ func _register_mission_action() -> void:
 		InputMap.action_add_event("mission", key_event)
 
 func _create_markers() -> void:
-	giver_marker = _make_marker(Color(1.0, 0.68, 0.12))
-	giver_marker.position = giver_position + Vector3.UP * 0.12
-	add_child(giver_marker)
+	for mission in MISSIONS:
+		var mission_id := str(mission["id"])
+		var marker := _make_marker(mission["contact_color"])
+		marker.position = mission["giver"] + Vector3.UP * 0.12
+		add_child(marker)
+		contact_markers[mission_id] = marker
 	destination_marker = _make_marker(Color(0.1, 0.82, 1.0))
-	destination_marker.position = destination_position + Vector3.UP * 0.12
 	add_child(destination_marker)
+	destination_marker.visible = false
 	_sync_markers()
-
-func _sync_markers() -> void:
-	if is_instance_valid(giver_marker):
-		giver_marker.visible = state == State.AVAILABLE
-	if is_instance_valid(destination_marker):
-		destination_marker.visible = state == State.ACTIVE
 
 func _make_marker(color: Color) -> MeshInstance3D:
 	var marker := MeshInstance3D.new()
@@ -108,13 +120,13 @@ func _create_mission_ui() -> void:
 	layer.layer = 5
 	add_child(layer)
 	var panel := PanelContainer.new()
-	panel.anchor_left = 0.36
-	panel.anchor_top = 0.025
-	panel.anchor_right = 0.98
-	panel.anchor_bottom = 0.15
-	panel.offset_right = -12.0
+	panel.anchor_left = 0.34
+	panel.anchor_top = 0.02
+	panel.anchor_right = 0.985
+	panel.anchor_bottom = 0.235
+	panel.offset_right = -8.0
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.025, 0.045, 0.07, 0.78)
+	style.bg_color = Color(0.025, 0.045, 0.07, 0.82)
 	style.corner_radius_top_left = 10
 	style.corner_radius_top_right = 10
 	style.corner_radius_bottom_left = 10
@@ -122,31 +134,130 @@ func _create_mission_ui() -> void:
 	panel.add_theme_stylebox_override("panel", style)
 	layer.add_child(panel)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 3)
+	column.add_theme_constant_override("separation", 2)
 	panel.add_child(column)
 	status_label = Label.new()
-	status_label.add_theme_font_size_override("font_size", 17)
+	status_label.add_theme_font_size_override("font_size", 16)
 	column.add_child(status_label)
 	objective_label = Label.new()
-	objective_label.add_theme_font_size_override("font_size", 14)
+	objective_label.add_theme_font_size_override("font_size", 13)
 	column.add_child(objective_label)
+	progress_label = Label.new()
+	progress_label.add_theme_font_size_override("font_size", 11)
+	progress_label.modulate = Color(0.78, 0.84, 0.9)
+	column.add_child(progress_label)
 
-func _complete_mission() -> void:
-	if state != State.ACTIVE:
+func _try_accept_nearest_mission() -> void:
+	if active_mission_id != "" or not is_instance_valid(player):
 		return
-	state = State.COMPLETED
-	credits = mini(credits + reward_credits, MAX_CREDITS)
-	_sync_markers()
+	var nearest_id := ""
+	var nearest_distance := interaction_radius
+	for mission in MISSIONS:
+		var mission_id := str(mission["id"])
+		if str(mission_states.get(mission_id, "available")) != "available":
+			continue
+		var distance: float = player.global_position.distance_to(mission["giver"])
+		if distance <= nearest_distance:
+			nearest_distance = distance
+			nearest_id = mission_id
+	if nearest_id == "":
+		return
+	active_mission_id = nearest_id
+	mission_states[nearest_id] = "active"
 	_save_progress()
-	status_label.text = "MISSION COMPLETE  •  +%d CREDITS" % reward_credits
-	objective_label.text = "Total credits: %d" % credits
+	_sync_markers()
+	_refresh_mission_ui()
+
+func _update_active_mission() -> void:
+	var mission := _get_mission(active_mission_id)
+	if mission.is_empty():
+		active_mission_id = ""
+		return
+	var destination: Vector3 = mission["destination"]
+	var distance := player.global_position.distance_to(destination)
+	objective_label.text = "%s  •  %d m" % [str(mission["objective"]), int(round(distance))]
+	if distance <= completion_radius:
+		_complete_active_mission()
+
+func _update_nearest_contact_hint() -> void:
+	var nearest_title := ""
+	var nearest_distance := interaction_radius
+	for mission in MISSIONS:
+		var mission_id := str(mission["id"])
+		if str(mission_states.get(mission_id, "available")) != "available":
+			continue
+		var distance: float = player.global_position.distance_to(mission["giver"])
+		if distance <= nearest_distance:
+			nearest_distance = distance
+			nearest_title = str(mission["title"])
+	if nearest_title != "":
+		status_label.text = "MISSION CONTACT: %s" % nearest_title.to_upper()
+		objective_label.text = "Press MISSION to accept"
+	else:
+		status_label.text = "LEGACY CITY  •  %d CREDITS" % credits
+		objective_label.text = "Explore the city and find a mission contact"
+
+func _complete_active_mission() -> void:
+	var mission := _get_mission(active_mission_id)
+	if mission.is_empty():
+		return
+	var completed_id := active_mission_id
+	var reward := int(mission["reward"])
+	mission_states[completed_id] = "completed"
+	credits = mini(credits + reward, MAX_CREDITS)
+	active_mission_id = ""
+	_save_progress()
+	_sync_markers()
+	_refresh_mission_ui()
+	status_label.text = "MISSION COMPLETE  •  +%d CREDITS" % reward
+	objective_label.text = "%s completed!" % str(mission["title"])
+
+func _get_mission(mission_id: String) -> Dictionary:
+	for mission in MISSIONS:
+		if str(mission["id"]) == mission_id:
+			return mission
+	return {}
+
+func _sync_markers() -> void:
+	for mission in MISSIONS:
+		var mission_id := str(mission["id"])
+		var marker: MeshInstance3D = contact_markers.get(mission_id)
+		if is_instance_valid(marker):
+			marker.visible = str(mission_states.get(mission_id, "available")) == "available" and active_mission_id == ""
+	if is_instance_valid(destination_marker):
+		destination_marker.visible = active_mission_id != ""
+		if active_mission_id != "":
+			var active := _get_mission(active_mission_id)
+			if not active.is_empty():
+				destination_marker.position = active["destination"] + Vector3.UP * 0.12
+				var mat := destination_marker.material_override as StandardMaterial3D
+				if mat != null:
+					mat.albedo_color = active["destination_color"]
+					mat.emission = active["destination_color"]
+
+func _refresh_mission_ui() -> void:
+	if not is_instance_valid(status_label):
+		return
+	if active_mission_id != "":
+		var active := _get_mission(active_mission_id)
+		status_label.text = "ACTIVE: %s" % str(active.get("title", active_mission_id)).to_upper()
+		objective_label.text = str(active.get("objective", "Reach the destination"))
+	else:
+		status_label.text = "LEGACY CITY  •  %d CREDITS" % credits
+		objective_label.text = "Find a contact and press MISSION"
+	var lines: PackedStringArray = []
+	for mission in MISSIONS:
+		var mission_id := str(mission["id"])
+		var state_text := str(mission_states.get(mission_id, "available")).to_upper()
+		lines.append("%s: %s" % [str(mission["title"]), state_text])
+	progress_label.text = "   |   ".join(lines)
 
 func _save_progress() -> void:
 	var payload := {
 		"save_version": SAVE_VERSION,
-		"mission_id": MISSION_ID,
-		"mission_state": _state_to_string(),
-		"credits": credits
+		"credits": credits,
+		"active_mission_id": active_mission_id,
+		"mission_states": mission_states
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
@@ -170,45 +281,45 @@ func _load_progress() -> void:
 		push_warning("Legacy City: save file is invalid JSON; using new-game defaults.")
 		return
 	var data: Dictionary = parsed
-	if int(data.get("save_version", -1)) != SAVE_VERSION or str(data.get("mission_id", "")) != MISSION_ID:
-		push_warning("Legacy City: save version or mission ID is unsupported; using new-game defaults.")
+	var version := int(data.get("save_version", -1))
+	if version == 1:
+		_migrate_v1_save(data)
 		return
-	var saved_state := str(data.get("mission_state", "available"))
-	match saved_state:
-		"available":
-			state = State.AVAILABLE
-		"active":
-			state = State.ACTIVE
-		"completed":
-			state = State.COMPLETED
-		_:
-			push_warning("Legacy City: unknown mission state in save; using new-game defaults.")
-			state = State.AVAILABLE
-	var saved_credits: Variant = data.get("credits", 0)
-	if typeof(saved_credits) == TYPE_INT or typeof(saved_credits) == TYPE_FLOAT:
-		credits = clampi(int(saved_credits), 0, MAX_CREDITS)
+	if version != SAVE_VERSION:
+		push_warning("Legacy City: unsupported save version; using new-game defaults.")
+		return
+	credits = _validated_credits(data.get("credits", 0))
+	var saved_states: Variant = data.get("mission_states", {})
+	if saved_states is Dictionary:
+		for mission in MISSIONS:
+			var mission_id := str(mission["id"])
+			var saved_state := str(saved_states.get(mission_id, "available"))
+			if saved_state in ["available", "active", "completed"]:
+				mission_states[mission_id] = saved_state
+	var saved_active_id := str(data.get("active_mission_id", ""))
+	if saved_active_id != "" and _get_mission(saved_active_id).is_empty():
+		active_mission_id = ""
 	else:
-		credits = 0
+		active_mission_id = saved_active_id
+	if active_mission_id != "":
+		for mission in MISSIONS:
+			var mission_id := str(mission["id"])
+			if mission_id == active_mission_id:
+				mission_states[mission_id] = "active"
+			elif str(mission_states.get(mission_id, "available")) == "active":
+				mission_states[mission_id] = "available"
 
-func _state_to_string() -> String:
-	match state:
-		State.ACTIVE:
-			return "active"
-		State.COMPLETED:
-			return "completed"
-		_:
-			return "available"
+func _migrate_v1_save(data: Dictionary) -> void:
+	credits = _validated_credits(data.get("credits", 0))
+	var old_id := str(data.get("mission_id", ""))
+	var old_state := str(data.get("mission_state", "available"))
+	if old_id == "courier_delivery_01" and old_state in ["available", "active", "completed"]:
+		mission_states[old_id] = old_state
+		if old_state == "active":
+			active_mission_id = old_id
+	_save_progress()
 
-func _update_ui() -> void:
-	if not is_instance_valid(status_label):
-		return
-	match state:
-		State.AVAILABLE:
-			status_label.text = "LEGACY CITY • COURIER JOB"
-			objective_label.text = "Find the contact marker"
-		State.ACTIVE:
-			status_label.text = "MISSION ACTIVE"
-			objective_label.text = "Reach the marked drop-off"
-		State.COMPLETED:
-			status_label.text = "MISSION COMPLETE"
-			objective_label.text = "Credits: %d" % credits
+func _validated_credits(value: Variant) -> int:
+	if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
+		return 0
+	return clampi(int(value), 0, MAX_CREDITS)
