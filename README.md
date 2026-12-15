@@ -28,7 +28,7 @@ A vertical slice containing one compact city district, third-person player movem
 ## Current source status
 The graybox prototype currently includes:
 - Procedural city blockout and third-person capsule controller.
-- Procedural facade windows, rooftop HVAC details, dashed road center markings, repeated streetlights and sidewalk trees using batched MultiMesh geometry.
+- Procedural facade windows, rooftop HVAC details, ground-floor storefront glass/doors/sign panels/awnings, dashed road center markings, repeated streetlights and sidewalk trees using batched MultiMesh geometry.
 - Follow camera, keyboard movement, jump, and Android touch HUD.
 - Starter sedan with arcade driving and enter/exit interaction.
 - Six AI traffic cars patrolling two opposing lanes.
