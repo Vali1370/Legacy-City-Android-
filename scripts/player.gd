@@ -5,12 +5,16 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.003
 @export var touch_sensitivity: float = 0.004
+@export var vehicle_interaction_range: float = 5.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
-
 @onready var body_mesh: MeshInstance3D = $BodyMesh
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
 
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
+var nearby_vehicle: Node3D
+var active_vehicle: Node3D
+var is_driving: bool = false
 
 func _ready() -> void:
 	_register_action("move_forward", KEY_W)
@@ -18,6 +22,7 @@ func _ready() -> void:
 	_register_action("move_left", KEY_A)
 	_register_action("move_right", KEY_D)
 	_register_action("jump", KEY_SPACE)
+	_register_action("interact", KEY_E)
 	_register_action("move_forward", KEY_UP)
 	_register_action("move_back", KEY_DOWN)
 	_register_action("move_left", KEY_LEFT)
@@ -35,11 +40,11 @@ func _register_action(action_name: StringName, key: Key) -> void:
 		InputMap.action_add_event(action_name, event)
 
 func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity.y -= gravity * delta
-
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
+	if Input.is_action_just_pressed("interact"):
+		if is_driving:
+			_exit_vehicle()
+		else:
+			_try_enter_vehicle()
 
 	var input_vector := Input.get_vector(
 		"move_left",
@@ -47,6 +52,20 @@ func _physics_process(delta: float) -> void:
 		"move_forward",
 		"move_back"
 	)
+
+	if is_driving:
+		if is_instance_valid(active_vehicle):
+			active_vehicle.call("drive", input_vector, delta)
+			global_position = active_vehicle.global_position + Vector3.UP * 0.9
+		else:
+			_exit_vehicle()
+		return
+
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = jump_velocity
 
 	var move_direction := camera_pivot.global_basis.x * input_vector.x
 	move_direction += camera_pivot.global_basis.z * input_vector.y
@@ -64,12 +83,32 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+func _try_enter_vehicle() -> void:
+	var candidate := get_tree().get_first_node_in_group("drivable_vehicles") as Node3D
+	if candidate == null or not candidate.has_method("drive"):
+		return
+	if global_position.distance_to(candidate.global_position) > vehicle_interaction_range:
+		return
+	active_vehicle = candidate
+	is_driving = true
+	velocity = Vector3.ZERO
+	body_mesh.visible = false
+	collision_shape.set_deferred("disabled", true)
+
+func _exit_vehicle() -> void:
+	if is_instance_valid(active_vehicle):
+		global_position = active_vehicle.global_position + active_vehicle.global_basis.x * 1.7 + Vector3.UP * 0.1
+	active_vehicle = null
+	is_driving = false
+	body_mesh.visible = true
+	collision_shape.set_deferred("disabled", false)
+	velocity = Vector3.ZERO
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_rotate_camera(event.relative, mouse_sensitivity)
 	elif event is InputEventScreenDrag:
 		var screen_height := get_viewport().get_visible_rect().size.y
-		# Keep the lower portion of the screen free for the on-screen movement buttons.
 		if event.position.y < screen_height * 0.70:
 			_rotate_camera(event.relative, touch_sensitivity)
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
