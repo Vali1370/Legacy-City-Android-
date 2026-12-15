@@ -31,16 +31,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android export dependencies
-        shell: bash
-        run: |
-          yes | sdkmanager --sdk_root="${ANDROID_HOME}" --licenses >/dev/null
-          sdkmanager --sdk_root="${ANDROID_HOME}" \
-            "platform-tools" \
-            "platforms;android-34" \
-            "build-tools;34.0.0" \
-            "ndk;23.2.8568313" \
-            "cmake;3.10.2.4988404"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: "12266719"
+          packages: |
+            platform-tools
+            platforms;android-34
+            build-tools;34.0.0
+            ndk;23.2.8568313
+            cmake;3.10.2.4988404
 
       - name: Download Godot editor and Android export templates
         shell: bash
@@ -55,8 +55,9 @@ jobs:
           curl --fail --location --retry 3 \
             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
             --output "${RUNNER_TEMP}/godot/export_templates.tpz"
-          unzip -q "${RUNNER_TEMP}/godot/export_templates.tpz" \
-            -d "${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "${RUNNER_TEMP}/godot/templates"
+          unzip -q "${RUNNER_TEMP}/godot/export_templates.tpz" -d "${RUNNER_TEMP}/godot/templates"
+          cp -a "${RUNNER_TEMP}/godot/templates/templates/." "${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
           test -f "${HOME}/.local/share/godot/export_templates/${GODOT_VERSION}.stable/android_debug.apk"
           godot --version
 
