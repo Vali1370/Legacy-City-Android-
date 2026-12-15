@@ -3,6 +3,9 @@
 ## Visual target
 Aim for a grounded, detailed urban look while keeping the Android build within a measured memory and frame-time budget. High visual quality does not mean using maximum polygon counts or 4K textures everywhere.
 
+## Current original procedural detail pass
+The city blockout now adds procedural tinted facade windows, rooftop HVAC blocks, dashed road center markings, streetlight poles/heads, and sidewalk tree trunks/canopies. These are original primitive meshes batched with MultiMesh where practical. They improve silhouette and street readability but are still graybox art, not final photorealistic assets.
+
 ## Candidate sources to evaluate
 - Poly Haven: photorealistic PBR materials, HDRIs, and selected models. Verify the license and source page for each downloaded asset.
 - Quaternius: modular environment and character packs. Use suitable packs for blockout, background populations, or final content only where the art direction matches.
