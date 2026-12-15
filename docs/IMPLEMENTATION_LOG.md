@@ -1,5 +1,13 @@
 # Implementation Log
 
+## 2026-12-15 — Procedural storefront facade pass
+- Added ground-floor storefront detail to the generated building blocks: paired glass display panels, centered entrance doors, signboard panels and projecting awnings on all four building elevations.
+- Batched repeated storefront geometry into separate MultiMesh groups for glass, doors, sign panels and awnings.
+- Kept storefronts as non-colliding visual detail; the building shell remains responsible for collision.
+- Updated the asset register and roadmap. Storefront geometry is an original graybox placeholder; no readable shop names, logos, or third-party marks are used.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; parser, placement, visual overlap, rendering and Android performance are NOT verified.
+
+
 ## 2026-12-15 — Procedural city visual-detail pass
 - Added instanced facade windows to all generated building shells, with separate transforms for front/back and side elevations.
 - Added simple rooftop HVAC blocks to taller buildings.
