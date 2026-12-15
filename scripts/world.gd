@@ -376,6 +376,15 @@ func _add_box(parent: Node3D, position_3d: Vector3, size_3d: Vector3, color: Col
 		fallback.roughness = 0.88
 		material = fallback
 
+	if material_override != null and material is StandardMaterial3D:
+		var tiled_material := (material as StandardMaterial3D).duplicate() as StandardMaterial3D
+		tiled_material.uv1_scale = Vector3(
+			maxf(size_3d.x / 3.0, 1.0),
+			maxf(size_3d.y / 3.0, 1.0),
+			maxf(size_3d.z / 3.0, 1.0)
+		)
+		material = tiled_material
+
 	var mesh_instance := MeshInstance3D.new()
 	var box_mesh := BoxMesh.new()
 	box_mesh.size = size_3d
