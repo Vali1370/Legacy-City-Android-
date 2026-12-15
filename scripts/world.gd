@@ -183,18 +183,18 @@ func _collect_building_windows(center: Vector3, dimensions: Vector3) -> void:
 	var columns_z_face := clampi(floori(dimensions.x / 3.0), 2, 6)
 	var columns_x_face := clampi(floori(dimensions.z / 3.0), 2, 6)
 	for row in range(rows):
-		var y := center.y - dimensions.y * 0.5 + 2.4 + float(row) * 3.25
+		var y: float = center.y - dimensions.y * 0.5 + 2.4 + float(row) * 3.25
 		if y > center.y + dimensions.y * 0.5 - 1.0:
 			continue
 		for column in range(columns_z_face):
-			var x := center.x - dimensions.x * 0.5 + (float(column) + 0.5) * dimensions.x / float(columns_z_face)
+			var x: float = center.x - dimensions.x * 0.5 + (float(column) + 0.5) * dimensions.x / float(columns_z_face)
 			for side in [-1.0, 1.0]:
-				var z := center.z + side * (dimensions.z * 0.5 + 0.065)
+				var z: float = center.z + side * (dimensions.z * 0.5 + 0.065)
 				building_window_transforms.append(Transform3D(Basis.from_scale(Vector3(1.05, 1.35, 0.10)), Vector3(x, y, z)))
 		for column in range(columns_x_face):
-			var z := center.z - dimensions.z * 0.5 + (float(column) + 0.5) * dimensions.z / float(columns_x_face)
+			var z: float = center.z - dimensions.z * 0.5 + (float(column) + 0.5) * dimensions.z / float(columns_x_face)
 			for side in [-1.0, 1.0]:
-				var x := center.x + side * (dimensions.x * 0.5 + 0.065)
+				var x: float = center.x + side * (dimensions.x * 0.5 + 0.065)
 				var rotation := Basis(Vector3.UP, PI * 0.5)
 				var scale := Basis.from_scale(Vector3(0.10, 1.35, 1.05))
 				building_window_transforms.append(Transform3D(rotation * scale, Vector3(x, y, z)))
@@ -262,19 +262,19 @@ func _collect_storefronts(center: Vector3, dimensions: Vector3) -> void:
 	var facade_y := 1.55
 	var sign_y := 3.05
 	for side in [-1.0, 1.0]:
-		var z := center.z + side * (dimensions.z * 0.5 + 0.09)
+		var z: float = center.z + side * (dimensions.z * 0.5 + 0.09)
 		for offset in [-1.0, 1.0]:
-			var x := center.x + offset * dimensions.x * 0.23
+			var x: float = center.x + offset * dimensions.x * 0.23
 			storefront_glass_transforms.append(Transform3D(Basis.from_scale(Vector3(panel_width_x, glass_height, 0.12)), Vector3(x, facade_y, z)))
 		storefront_door_transforms.append(Transform3D(Basis.from_scale(Vector3(door_width, door_height, 0.16)), Vector3(center.x, door_height * 0.5, z + side * 0.025)))
 		storefront_sign_transforms.append(Transform3D(Basis.from_scale(Vector3(dimensions.x * 0.78, 0.62, 0.22)), Vector3(center.x, sign_y, z)))
 		storefront_awning_transforms.append(Transform3D(Basis.from_scale(Vector3(dimensions.x * 0.82, 0.16, 0.85)), Vector3(center.x, 2.75, z + side * 0.42)))
 
 	for side in [-1.0, 1.0]:
-		var x := center.x + side * (dimensions.x * 0.5 + 0.09)
+		var x: float = center.x + side * (dimensions.x * 0.5 + 0.09)
 		var rotation := Basis(Vector3.UP, PI * 0.5)
 		for offset in [-1.0, 1.0]:
-			var z := center.z + offset * dimensions.z * 0.23
+			var z: float = center.z + offset * dimensions.z * 0.23
 			var glass_basis := rotation * Basis.from_scale(Vector3(0.12, glass_height, panel_width_z))
 			storefront_glass_transforms.append(Transform3D(glass_basis, Vector3(x, facade_y, z)))
 		var door_basis := rotation * Basis.from_scale(Vector3(0.16, door_height, door_width))
@@ -301,7 +301,7 @@ func _create_city_details() -> void:
 	var lamp_head_transforms: Array[Transform3D] = []
 	for side in [-1.0, 1.0]:
 		for index in range(-3, 4):
-			var z := float(index) * 32.0 + 14.0
+			var z: float = float(index) * 32.0 + 14.0
 			var position := Vector3(side * 5.0, 0.0, z)
 			lamp_pole_transforms.append(Transform3D(Basis.from_scale(Vector3(0.13, 5.6, 0.13)), position + Vector3(0.0, 2.8, 0.0)))
 			lamp_head_transforms.append(Transform3D(Basis.from_scale(Vector3(1.15, 0.16, 0.28)), position + Vector3(-side * 0.42, 5.55, 0.0)))
@@ -325,7 +325,7 @@ func _create_city_details() -> void:
 	var canopy_transforms: Array[Transform3D] = []
 	for side in [-1.0, 1.0]:
 		for index in range(-3, 4):
-			var x := float(index) * 32.0 + 14.0
+			var x: float = float(index) * 32.0 + 14.0
 			var base := Vector3(x, 0.0, side * 5.0)
 			trunk_transforms.append(Transform3D(Basis.from_scale(Vector3(0.32, 2.2, 0.32)), base + Vector3(0.0, 1.1, 0.0)))
 			canopy_transforms.append(Transform3D(Basis.from_scale(Vector3(2.2, 2.8, 2.2)), base + Vector3(0.0, 3.0, 0.0)))
