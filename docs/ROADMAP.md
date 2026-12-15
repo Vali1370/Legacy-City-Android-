@@ -19,7 +19,8 @@
 ## Phase 2 — Core open-world systems
 - [ ] District streaming and spawn/despawn rules
 - [x] Basic north-south traffic signal cycle and same-lane headway braking (source committed; runtime verification pending)
-- [ ] Full intersection phases, cross-traffic routing, pedestrian signals and robust obstacle avoidance
+- [ ] Full intersection phases, cross-traffic routing and robust obstacle avoidance
+- [x] Basic pedestrian walk phase and signal-gated crossing prototype (source committed; runtime verification pending)
 - [ ] Pedestrian navigation, crossing and reactions
 - [ ] Police alert / pursuit loop
 - [ ] Combat and interaction systems
