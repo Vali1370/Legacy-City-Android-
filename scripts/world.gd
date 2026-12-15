@@ -231,7 +231,7 @@ func _create_city_details() -> void:
 	for side in [-1.0, 1.0]:
 		for index in range(-3, 4):
 			var z := float(index) * 32.0 + 14.0
-			var position := Vector3(side * 6.7, 0.0, z)
+			var position := Vector3(side * 5.0, 0.0, z)
 			lamp_pole_transforms.append(Transform3D(Basis.from_scale(Vector3(0.13, 5.6, 0.13)), position + Vector3(0.0, 2.8, 0.0)))
 			lamp_head_transforms.append(Transform3D(Basis.from_scale(Vector3(1.15, 0.16, 0.28)), position + Vector3(-side * 0.42, 5.55, 0.0)))
 	var pole_mesh := CylinderMesh.new()
@@ -255,7 +255,7 @@ func _create_city_details() -> void:
 	for side in [-1.0, 1.0]:
 		for index in range(-3, 4):
 			var x := float(index) * 32.0 + 14.0
-			var base := Vector3(x, 0.0, side * 6.8)
+			var base := Vector3(x, 0.0, side * 5.0)
 			trunk_transforms.append(Transform3D(Basis.from_scale(Vector3(0.32, 2.2, 0.32)), base + Vector3(0.0, 1.1, 0.0)))
 			canopy_transforms.append(Transform3D(Basis.from_scale(Vector3(2.2, 2.8, 2.2)), base + Vector3(0.0, 3.0, 0.0)))
 	var trunk_mesh := CylinderMesh.new()
