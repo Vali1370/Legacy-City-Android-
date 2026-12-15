@@ -14,14 +14,19 @@
 - `scenes/traffic_vehicle.tscn`: lightweight AI traffic car.
 - `scenes/traffic_signal_controller.tscn`: signal controller and visible signal lamps.
 - `scenes/pedestrian.tscn`: capsule pedestrian following a sidewalk route.
-- `scripts/world.gd`: lighting, road grid, blockout buildings, player vehicle, traffic, pedestrians, mission manager, player and HUD spawn.
+- `scripts/world.gd`: lighting, road grid, blockout buildings, player vehicle, traffic, pedestrians, mission manager, wanted manager, player and HUD spawn.
 - `scripts/mission_manager.gd`: data-driven mission definitions, contact markers, NPC spawning, active objective, rewards, HUD and persistent mission progression.
+- `scripts/wanted_manager.gd`: wanted level, incident cooldown, pursuit spawning and escape timer.
+- `scripts/police_unit.gd`: procedural graybox police cruiser with a basic steering pursuit controller.
 - `scripts/mission_giver.gd`: procedural mission-contact character, floating mission label and lightweight idle animation.
 - `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input.
-- `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse and braking.
+- `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse, braking and collision-based crime reports.
 - `scripts/traffic_vehicle.gd`: lane patrol, signal-aware braking and same-lane headway control.
 - `scripts/traffic_signal_controller.gd`: timed north-south vehicle phases, all-red clearance and pedestrian walk phase.
-- `scripts/pedestrian.gd`: sidewalk waypoint walking plus optional signal-gated crosswalk behavior.
+- `scripts/pedestrian.gd`: sidewalk waypoint walking, player awareness, separation steering and optional signal-gated crossing.
+
+## Police and wanted prototype
+The wanted manager is spawned with the world. The player vehicle reports a pedestrian collision as a higher-severity incident and a traffic-vehicle collision as reckless driving when impact speed exceeds a threshold. Reports are rate-limited; wanted level is capped at five stars. One procedural police cruiser is spawned for lower alert levels and a second at three stars or above. Cruisers steer toward the player's current world position, including while the player is driving. The prototype considers the pursuit escaped after the player remains beyond the police escape radius for the configured duration. This is an early pursuit loop only: no line-of-sight checks, road navigation, arrest, dispatch audio, siren animation or advanced police tactics are implemented.
 
 ## Mission framework and persistence
 Mission definitions are data-driven and currently include courier delivery, a mechanic parts run and a city photo tour. Each definition supplies a stable ID, contact position, destination, reward, objective and marker colors. Three distinct procedural NPC mission givers are spawned at the contact positions. Their floating labels show AVAILABLE, JOB IN PROGRESS or THANK YOU based on mission state. Each character has a simple idle sway; these mission givers are static contacts, not walking AI. The player can accept the nearest available contact within interaction range; only one job may be active at once. Completing a job marks it completed and awards its reward once.
@@ -29,10 +34,10 @@ Mission definitions are data-driven and currently include courier delivery, a me
 The local save is stored at `user://legacy_city_save.json`. Schema version 2 stores credits, the active mission ID and a dictionary of mission states. A migration path imports the earlier version-1 courier save. Missing or invalid data falls back to safe defaults. This is a local single-slot save; cloud sync, multiple profiles, save encryption and broader player/vehicle/world state are not implemented.
 
 ## Current prototype scope
-The environment remains a procedural graybox. The player can walk and jump, enter/exit the starter sedan, and drive using movement controls. Six lightweight traffic cars patrol two opposing lanes; eight capsule pedestrians walk along four sidewalk corridors. Traffic obeys a basic north-south signal and same-lane headway braking. One pedestrian uses a signal-gated crosswalk. These are deterministic prototypes, not a full traffic or navigation simulation.
+The environment remains a procedural graybox. The player can walk and jump, enter/exit the starter sedan, and drive. Six lightweight traffic cars patrol two opposing lanes; eight capsule pedestrians walk along four sidewalk corridors. Traffic obeys a basic north-south signal and same-lane headway braking. One pedestrian uses a signal-gated crosswalk. Pedestrian reactions and police pursuit are lightweight prototypes, not a full navigation or law-enforcement simulation.
 
 ## Controls
-- Desktop: WASD / arrow keys to move or drive, Space to jump on foot, E to enter/exit the player car, mouse to orbit camera, Escape to release the mouse, M to accept the nearest available mission contact.
+- Desktop: WASD / arrow keys to move or drive, Space to jump on foot, E to enter/exit the player car, mouse to orbit camera, Escape to release the mouse, M to accept the nearest available mission.
 - Android: lower-left directional buttons to walk/steer, lower-right jump button, ENTER / EXIT button near the player car, MISSION button to accept a nearby job; drag in the upper screen area to orbit the camera.
 
 ## Performance plan
@@ -42,4 +47,4 @@ The environment remains a procedural graybox. The player can walk and jump, ente
 - Profile sustained frame time, memory and thermal behavior on the actual target phone before raising population or visual settings.
 
 ## Verification status
-The repository contains source files only. Godot editor/headless validation, NPC display checks, save migration/runtime tests and Android export have not yet been run in this environment. All new gameplay behavior remains unverified in-engine and on the target phone.
+The repository contains source files only. Godot editor/headless validation, NPC display checks, save migration/runtime tests, pursuit behavior and Android export have not yet been run in this environment. All new gameplay behavior remains unverified in-engine and on the target phone.
