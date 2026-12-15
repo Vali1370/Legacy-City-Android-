@@ -10,7 +10,7 @@ An original third-person open-world action game for Android, developed with Godo
 - World: medium-sized, streamed by districts
 
 ## First playable milestone
-A vertical slice containing one compact city district, third-person player movement, one drivable vehicle, basic traffic/NPCs, and one short mission.
+A vertical slice containing one compact city district, third-person player movement, one drivable vehicle, basic traffic/NPCs, and a short mission with persistent progress.
 
 ## Planned districts
 1. Downtown
@@ -25,14 +25,18 @@ A vertical slice containing one compact city district, third-person player movem
 - Keep an asset register with source, author, license, modifications, and in-project path.
 - Treat Android performance and touch controls as first-class requirements.
 
-## Current status
-Source-level graybox prototype committed:
+## Current source status
+The graybox prototype currently includes:
 - Procedural city blockout and third-person capsule controller.
 - Follow camera, keyboard movement, jump, and Android touch HUD.
 - Starter sedan with arcade driving and enter/exit interaction.
 - Six AI traffic cars patrolling two opposing lanes.
 - Eight pedestrians walking along four sidewalk waypoint routes.
+- Basic central north-south traffic signal, same-lane headway braking, and a signal-gated pedestrian crossing prototype.
+- One courier mission with contact marker, MISSION / M acceptance, destination marker, and 250-credit completion reward.
+- Versioned JSON persistence for courier mission state and credits, saved after mission acceptance and completion.
 
-Traffic and pedestrian agents are simple deterministic prototypes. They now include a basic central north-south signal cycle and same-lane headway braking. The signal system is still a one-axis prototype: cross-traffic phases, multiple coordinated crosswalks, general obstacle avoidance, navigation meshes and player reactions are not implemented. A single central crosswalk now has a signal-gated pedestrian prototype. All newly added gameplay code still requires Godot editor validation and testing on a physical Android device. A first courier mission prototype is now included with a contact marker, mission acceptance, destination marker and 250-credit completion reward. Mission persistence, additional mission types, final quality assets, district streaming, Android export and physical-device verification remain incomplete.
+Traffic and pedestrian agents remain lightweight prototypes, not a full simulation. Cross-traffic routing, general obstacle avoidance, navigation meshes, player reactions, multiple mission types, player/vehicle save state, district streaming, final quality assets and Android export remain incomplete.
 
-See [the roadmap](docs/ROADMAP.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
+## Verification status
+Source changes are committed, but Godot editor/headless validation and Android export have not been run in the current environment. No APK or physical-device test is claimed. See [the roadmap](docs/ROADMAP.md), [implementation log](docs/IMPLEMENTATION_LOG.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), and [asset policy](docs/ASSET_POLICY.md).
