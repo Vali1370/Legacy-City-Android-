@@ -4,8 +4,8 @@
 - [x] Connect the GitHub repository
 - [x] Record the Android target and rendering strategy
 - [x] Define the first vertical-slice acceptance criteria
-- [ ] Create and open the Godot 4 project
-- [ ] Verify the project opens and runs in the editor
+- [x] Add Godot 4 project configuration and main scene
+- [ ] Verify the project opens and runs in the Godot editor (engine not available in current environment)
 
 ## Phase 1 — Playable vertical slice
 - [ ] One small, optimized city district with streaming boundaries
