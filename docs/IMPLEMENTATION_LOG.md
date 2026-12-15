@@ -1,5 +1,13 @@
 # Implementation Log
 
+## 2026-12-15 — Starter sedan visual-detail pass
+- Expanded the player sedan graybox with a distinct hood and trunk, front/rear bumpers, grille, side mirrors, four low-poly tire meshes and metallic hub caps.
+- Added separate emissive headlamp and tail-lamp meshes for better vehicle readability.
+- Kept the existing CharacterBody3D collision shape and arcade driving script unchanged; new parts are visual children only.
+- Updated the technical architecture and asset register. This remains a procedural placeholder, not a production vehicle model.
+- Verification: GitHub source commits completed. Godot is not installed in the current environment; TSCN import, wheel orientation, visual alignment, collision clearance and Android rendering are NOT verified.
+
+
 ## 2026-12-15 — Procedural storefront facade pass
 - Added ground-floor storefront detail to the generated building blocks: paired glass display panels, centered entrance doors, signboard panels and projecting awnings on all four building elevations.
 - Batched repeated storefront geometry into separate MultiMesh groups for glass, doors, sign panels and awnings.
