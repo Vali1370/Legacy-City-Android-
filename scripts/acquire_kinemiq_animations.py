@@ -50,7 +50,7 @@ def parse_glb_animations(data: bytes) -> list[str]:
         chunk = data[offset:offset+chunk_len]
         offset += chunk_len
         if chunk_type == 0x4E4F534A:
-            doc = json.loads(chunk.decode("utf-8").rstrip(" \\t\\r\\n\\0"))
+            doc = json.loads(chunk.decode("utf-8").rstrip(" \\t\\r\n\\0"))
             return [str(a.get("name") or f"Animation_{i+1}") for i,a in enumerate(doc.get("animations",[]))]
     raise RuntimeError("GLB JSON chunk is missing.")
 
@@ -97,16 +97,16 @@ def main() -> int:
     if not extracted:
         raise RuntimeError("No animated GLB found in the pinned KinemIQ release.")
     (OUT/"LICENSE-CC0.txt").write_text(license_text,encoding="utf-8")
-    (OUT/"SOURCE-ARCHIVE-SHA256.txt").write_text(f"{EXPECTED_SHA256}  {GLB_NAME}\\n",encoding="utf-8")
+    (OUT/"SOURCE-ARCHIVE-SHA256.txt").write_text(f"{EXPECTED_SHA256}  {GLB_NAME}\n",encoding="utf-8")
     index={"source":SOURCE_URL,"archive_source_urls":ARCHIVE_URLS,"license":"CC0-1.0","license_url":LICENSE_URL,"archive_sha256":EXPECTED_SHA256,"assets":extracted}
-    INDEX.write_text(json.dumps(index,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    INDEX.write_text(json.dumps(index,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     manifest_path=ROOT/"production_assets/asset-manifest.json"
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
     old=[a for a in manifest.get("assets",[]) if not str(a.get("id","")).startswith("kinemiq-")]
     manifest["assets"]=old+extracted
     manifest["animation_source"]="KinemIQ v1.0 CC0 GLB release"
     manifest["release_blocked_until_visual_review"]=True
-    manifest_path.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Downloaded {len(extracted)} animated GLB file(s), {sum(a['clip_count'] for a in extracted)} clips; archive SHA-256 verified.")
     return 0
 
