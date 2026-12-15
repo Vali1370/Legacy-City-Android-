@@ -99,7 +99,7 @@ def main() -> int:
         "and visual/mobile review are complete."
     )
     manifest["release_blocked_until_visual_review"] = True
-    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Downloaded and SHA-256 verified {len(records)} distinct static CC0 human GLBs ({sum(x['size_bytes'] for x in records):,} bytes).")
     print("All NPC candidates remain unapproved and unrigged.")
     return 0
