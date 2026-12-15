@@ -20,7 +20,17 @@ var _motion_state: String = "idle"
 
 ## Optional imported glTF/GLB character scene. Leave empty to use the original procedural fallback.
 @export var rigged_character_scene: PackedScene
+@export var animation_player_path: NodePath
+@export var animation_blend_time: float = 0.18
+@export var idle_animation: StringName = &""
+@export var walk_animation: StringName = &""
+@export var run_animation: StringName = &""
+@export var jump_animation: StringName = &""
+@export var fall_animation: StringName = &""
+@export var landing_animation: StringName = &""
 var _rigged_character: Node3D
+var _rigged_animation_player: AnimationPlayer
+var _last_rigged_animation: StringName = &""
 
 func _ready() -> void:
 	_character = get_parent() as CharacterBody3D
@@ -30,13 +40,15 @@ func _ready() -> void:
 			_rigged_character = instance as Node3D
 			_rigged_character.name = "ImportedRiggedCharacter"
 			add_child(_rigged_character)
+			if not animation_player_path.is_empty():
+				_rigged_animation_player = get_node_or_null(animation_player_path) as AnimationPlayer
+			if _rigged_animation_player == null:
+				_rigged_animation_player = _find_animation_player(_rigged_character)
 			return
 		instance.queue_free()
 	_build_model()
 
 func _process(delta: float) -> void:
-	if is_instance_valid(_rigged_character):
-		return # Imported animation playback is configured after the exact pack files are inspected.
 	if not is_instance_valid(_character):
 		return
 
@@ -54,12 +66,18 @@ func _process(delta: float) -> void:
 
 	if airborne:
 		_motion_state = "jump" if vertical_speed > 0.1 else "fall"
+	elif _land_blend > 0.65:
+		_motion_state = "landing"
 	elif running:
 		_motion_state = "run"
 	elif moving:
 		_motion_state = "walk"
 	else:
 		_motion_state = "idle"
+
+	if is_instance_valid(_rigged_character):
+		_play_rigged_animation(_motion_state)
+		return
 
 	var gait_amount := clampf(horizontal_speed / 5.2, 0.0, 1.0) if grounded else 0.0
 	var gait_frequency := 8.0 if _motion_state == "walk" else 11.5
@@ -204,3 +222,43 @@ func _material(color: Color) -> StandardMaterial3D:
 	material.albedo_color = color
 	material.roughness = 0.86
 	return material
+
+
+func _find_animation_player(root: Node) -> AnimationPlayer:
+	if root is AnimationPlayer:
+		return root as AnimationPlayer
+	for child in root.get_children():
+		var found := _find_animation_player(child)
+		if found != null:
+			return found
+	return null
+
+func _play_rigged_animation(state_name: String) -> void:
+	if not is_instance_valid(_rigged_animation_player):
+		return
+	var requested := _animation_name_for_state(state_name)
+	if requested.is_empty():
+		return
+	if not _rigged_animation_player.has_animation(requested):
+		requested = idle_animation
+	if requested.is_empty() or not _rigged_animation_player.has_animation(requested):
+		return
+	if requested == _last_rigged_animation and _rigged_animation_player.is_playing():
+		return
+	_rigged_animation_player.play(requested, maxf(animation_blend_time, 0.0))
+	_last_rigged_animation = requested
+
+func _animation_name_for_state(state_name: String) -> StringName:
+	match state_name:
+		"walk":
+			return walk_animation
+		"run":
+			return run_animation
+		"jump":
+			return jump_animation
+		"fall":
+			return fall_animation
+		"landing":
+			return landing_animation
+		_:
+			return idle_animation
