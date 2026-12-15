@@ -30,11 +30,11 @@ def git_blob_sha1(data):
 def main():
  OUT.mkdir(parents=True,exist_ok=True)
  notes=get(LICENSE_NOTES).decode("utf-8")
- licences=json.loads(get(ASSET_LICENSES).decode("utf-8"))
+ licence_register=get(ASSET_LICENSES).decode("utf-8")
  if "CC0-1.0" not in notes and "CC0" not in notes:
   raise RuntimeError("Upstream generated-file CC0 declaration missing.")
- if not licences:
-  raise RuntimeError("Upstream per-asset license register is empty.")
+ if '"license": "CC0"' not in licence_register and '"license":"CC0"' not in licence_register:
+  raise RuntimeError("Upstream per-asset CC0 license register missing CC0 entries.")
  records=[]
  for name,(expected_sha,expected_size,category) in FILES.items():
   data=get(BASE+name)
@@ -58,7 +58,7 @@ def main():
    "rigged":name=="base_body_anim.glb"
   })
  (OUT/"LICENSE-NOTES.md").write_text(notes,encoding="utf-8")
- (OUT/"asset_licenses.json").write_text(json.dumps(licences,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+ (OUT/"asset_licenses.json").write_text(licence_register,encoding="utf-8")
  index={"source":SOURCE,"license":"CC0-1.0 for generated output assets only","license_notes_url":SOURCE+"/blob/master/LICENSE-NOTES.md","asset_license_register_url":SOURCE+"/blob/master/output/asset_licenses.json","assets":records,"approval_status":"candidate_not_visually_reviewed"}
  (OUT/"asset-index.json").write_text(json.dumps(index,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  manifest_path=ROOT/"production_assets/asset-manifest.json"
