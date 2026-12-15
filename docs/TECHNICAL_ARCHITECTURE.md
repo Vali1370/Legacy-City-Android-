@@ -18,8 +18,8 @@
 - `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input.
 - `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse and braking.
 - `scripts/traffic_vehicle.gd`: lane patrol, signal-aware braking and same-lane headway control.
-- `scripts/traffic_signal_controller.gd`: timed north-south green/yellow/all-red cycle with visible lamps.
-- `scripts/pedestrian.gd`: simple back-and-forth waypoint walking.
+- `scripts/traffic_signal_controller.gd`: timed north-south vehicle phases, all-red clearance and pedestrian walk phase with visible lamps.
+- `scripts/pedestrian.gd`: sidewalk waypoint walking plus optional signal-gated crosswalk behavior.
 
 ## Current prototype scope
 The environment is still a procedural graybox. The player can walk and jump, enter/exit the starter sedan, and drive using the movement controls. Six lightweight traffic cars patrol two opposing lanes on the main north-south road. Eight capsule pedestrians walk back and forth along four sidewalk corridors. These are deterministic prototype agents, not a full traffic simulation or navigation system: traffic cars now obey a simple north-south signal at the central junction and brake when a same-lane vehicle is too close. This is not yet a full four-way intersection: east-west traffic, pedestrian crossing signals, general obstacle avoidance, player reactions and route rerouting remain absent.
