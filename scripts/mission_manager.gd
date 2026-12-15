@@ -4,6 +4,7 @@ extends Node3D
 const SAVE_PATH := "user://legacy_city_save.json"
 const SAVE_VERSION := 2
 const MAX_CREDITS := 2000000000
+const MISSION_GIVER_SCRIPT = preload("res://scripts/mission_giver.gd")
 
 const MISSIONS: Array[Dictionary] = [
 	{
@@ -49,6 +50,7 @@ var status_label: Label
 var objective_label: Label
 var progress_label: Label
 var contact_markers: Dictionary = {}
+var mission_givers: Dictionary = {}
 var destination_marker: MeshInstance3D
 
 func _ready() -> void:
@@ -95,6 +97,15 @@ func _create_markers() -> void:
 		marker.position = mission["giver"] + Vector3.UP * 0.12
 		add_child(marker)
 		contact_markers[mission_id] = marker
+		var giver := Node3D.new()
+		giver.set_script(MISSION_GIVER_SCRIPT)
+		giver.set("mission_id", mission_id)
+		giver.set("display_name", str(mission["title"]))
+		giver.set("outfit_color", mission["contact_color"])
+		giver.position = mission["giver"]
+		giver.name = "MissionGiver_%s" % mission_id
+		add_child(giver)
+		mission_givers[mission_id] = giver
 	destination_marker = _make_marker(Color(0.1, 0.82, 1.0))
 	add_child(destination_marker)
 	destination_marker.visible = false
@@ -224,6 +235,9 @@ func _sync_markers() -> void:
 		var marker: MeshInstance3D = contact_markers.get(mission_id)
 		if is_instance_valid(marker):
 			marker.visible = str(mission_states.get(mission_id, "available")) == "available" and active_mission_id == ""
+		var giver: Node3D = mission_givers.get(mission_id)
+		if is_instance_valid(giver):
+			giver.call("set_mission_state", str(mission_states.get(mission_id, "available")))
 	if is_instance_valid(destination_marker):
 		destination_marker.visible = active_mission_id != ""
 		if active_mission_id != "":
