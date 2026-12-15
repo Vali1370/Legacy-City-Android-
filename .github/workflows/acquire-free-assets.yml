@@ -7,7 +7,8 @@ on:
       - ".github/workflows/acquire-free-assets.yml"
       - "scripts/acquire_free_assets.py"
       - "scripts/acquire_kinemiq_animations.py"
-      - "scripts/acquire_charactercreator.py"\n      - "scripts/acquire_mint_npcs.py"
+      - "scripts/acquire_charactercreator.py"
+      - "scripts/acquire_mint_npcs.py"
       - "assets/free-assets-selection.json"
   workflow_dispatch:
 
@@ -39,7 +40,10 @@ jobs:
       - name: Download and verify CC0 rigged character candidate
         run: python3 scripts/acquire_charactercreator.py
 
-      - name: Download and verify five realistic CC0 NPC candidates\n        run: python3 scripts/acquire_mint_npcs.py\n\n      - name: Commit downloaded model files into the project
+      - name: Download and verify five realistic CC0 NPC candidates
+        run: python3 scripts/acquire_mint_npcs.py
+
+      - name: Commit downloaded model files into the project
         shell: bash
         run: |
           set -euo pipefail
