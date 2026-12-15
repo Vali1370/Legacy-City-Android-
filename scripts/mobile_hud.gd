@@ -14,6 +14,7 @@ func _ready() -> void:
 	_add_action_button(root, "▶", "move_right", Vector4(0.23, 0.85, 0.34, 0.97))
 	_add_action_button(root, "JUMP", "jump", Vector4(0.86, 0.82, 0.99, 0.97))
 	_add_action_button(root, "ENTER / EXIT", "interact", Vector4(0.72, 0.66, 0.98, 0.78))
+	_add_action_button(root, "MISSION", "mission", Vector4(0.84, 0.025, 0.99, 0.12))
 
 func _add_action_button(parent: Control, label_text: String, action_name: StringName, anchors: Vector4) -> void:
 	var button := Button.new()
