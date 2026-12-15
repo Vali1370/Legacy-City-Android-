@@ -59,7 +59,7 @@ func _has_vehicle_ahead() -> bool:
 			continue
 		if int(other.get("travel_sign")) != travel_sign:
 			continue
-		var gap := (other.global_position.z - global_position.z) * float(travel_sign)
+		var gap: float = (other.global_position.z - global_position.z) * float(travel_sign)
 		if gap > 0.0 and gap < safe_headway:
 			return true
 	return false
