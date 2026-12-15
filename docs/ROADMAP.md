@@ -13,7 +13,7 @@
 - [ ] Touch UI with multi-touch movement, camera, and action controls (basic buttons committed; multi-touch verification pending)
 - [x] One drivable vehicle with enter/exit interaction (source committed; runtime verification pending)
 - [x] Basic traffic and pedestrian agents (source committed; runtime verification pending; no obstacle avoidance yet)
-- [ ] One mission with start, objective, completion, and reward
+- [x] First courier mission with accept interaction, destination marker, completion and credits reward (source committed; runtime verification pending)
 - [ ] Save/load for player and mission state
 
 ## Phase 2 — Core open-world systems
