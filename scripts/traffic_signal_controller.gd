@@ -50,7 +50,7 @@ func _build_signal_visual() -> void:
 	pole.position = Vector3(-6.3, 2.1, -6.3)
 	var pole_material := StandardMaterial3D.new()
 	pole_material.albedo_color = Color(0.12, 0.13, 0.14)
-	pole.mesh.surface_material = pole_material
+	pole.material_override = pole_material
 	add_child(pole)
 
 	var housing := MeshInstance3D.new()
@@ -60,7 +60,7 @@ func _build_signal_visual() -> void:
 	housing.position = Vector3(-6.3, 4.45, -6.3)
 	var housing_material := StandardMaterial3D.new()
 	housing_material.albedo_color = Color(0.035, 0.04, 0.045)
-	housing.mesh.surface_material = housing_material
+	housing.material_override = housing_material
 	add_child(housing)
 
 	red_lamp = _make_lamp(Vector3(-6.3, 4.95, -6.06), Color(0.9, 0.04, 0.025))
@@ -80,7 +80,7 @@ func _make_lamp(lamp_position: Vector3, lamp_color: Color) -> MeshInstance3D:
 	material.emission_enabled = true
 	material.emission = lamp_color
 	material.emission_energy_multiplier = 0.0
-	lamp.mesh.surface_material = material
+	lamp.material_override = material
 	add_child(lamp)
 	return lamp
 
@@ -92,6 +92,6 @@ func _update_lamps() -> void:
 	_set_lamp(green_lamp, phase == Phase.NORTH_SOUTH_GREEN)
 
 func _set_lamp(lamp: MeshInstance3D, enabled: bool) -> void:
-	var material := lamp.mesh.surface_get_material(0) as StandardMaterial3D
+	var material := lamp.material_override as StandardMaterial3D
 	if material:
 		material.emission_energy_multiplier = 1.8 if enabled else 0.0
