@@ -21,8 +21,6 @@ jobs:
     timeout-minutes: 45
     env:
       GODOT_VERSION: "4.4.1"
-      ANDROID_HOME: ${{ runner.temp }}/android-sdk
-      ANDROID_SDK_ROOT: ${{ runner.temp }}/android-sdk
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -76,6 +74,23 @@ jobs:
           export/android/android_sdk_path = "${ANDROID_HOME}"
           export/android/java_sdk_path = "${JAVA_HOME}"
           EOF
+
+      - name: Prepare temporary Android debug signing key
+        shell: bash
+        run: |
+          mkdir -p "${HOME}/.android"
+          keytool -genkeypair -v \
+            -keystore "${HOME}/.android/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+          {
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=${HOME}/.android/debug.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
+          } >> "${GITHUB_ENV}"
 
       - name: Import and validate project
         run: godot --headless --path . --editor --quit
