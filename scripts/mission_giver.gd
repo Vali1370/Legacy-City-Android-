@@ -32,6 +32,9 @@ func set_mission_state(state: String) -> void:
 		"completed":
 			_label.text = "%s\n[ THANK YOU ]" % display_name
 			_label.modulate = Color(0.65, 0.85, 0.68)
+		"locked":
+			_label.text = "%s\n[ FINISH CURRENT JOB ]" % display_name
+			_label.modulate = Color(0.7, 0.72, 0.76)
 		_:
 			_label.text = display_name
 
