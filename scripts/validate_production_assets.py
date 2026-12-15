@@ -50,6 +50,65 @@ def main() -> int:
     seen_paths: set[str] = set()
     for index, asset in enumerate(assets):
         label = asset.get("name", f"asset #{index + 1}")
+        category = asset.get("category", "")
+        approved = asset.get("visual_reviewed") is True and asset.get("game_ready") is True
+
+        if category == "pbr_materials":
+            files = asset.get("files", [])
+            found_maps: set[str] = set()
+            if not isinstance(files, list) or not files:
+                errors.append(f"{label}: missing PBR map file records.")
+                files = []
+            for file_record in files:
+                rel = file_record.get("file", "")
+                if not rel:
+                    errors.append(f"{label}: PBR map has no file path.")
+                    continue
+                if rel in seen_paths:
+                    errors.append(f"{label}: duplicate path {rel}.")
+                    continue
+                seen_paths.add(rel)
+                path = (ROOT / rel).resolve()
+                if ROOT not in path.parents:
+                    errors.append(f"{label}: PBR path escapes the repository ({rel}).")
+                    continue
+                if not path.is_file():
+                    errors.append(f"{label}: PBR map is missing ({rel}).")
+                    continue
+                if path.suffix.lower() not in ALLOWED_EXTENSIONS:
+                    errors.append(f"{label}: unsupported PBR map format {path.suffix}.")
+                    continue
+                total_bytes += path.stat().st_size
+                expected_hash = str(file_record.get("sha256", "")).lower()
+                if not expected_hash:
+                    errors.append(f"{label}: PBR map is missing SHA-256 ({rel}).")
+                elif hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
+                    errors.append(f"{label}: PBR map SHA-256 mismatch ({rel}).")
+                lower_name = path.name.lower()
+                if lower_name.endswith("_color.jpg"):
+                    found_maps.add("color")
+                elif lower_name.endswith("_normalgl.jpg") or lower_name.endswith("_normaldx.jpg"):
+                    found_maps.add("normal")
+                elif lower_name.endswith("_roughness.jpg"):
+                    found_maps.add("roughness")
+            for required_map in ("color", "normal", "roughness"):
+                if required_map not in found_maps:
+                    errors.append(f"{label}: required PBR map '{required_map}' is missing.")
+            if approved:
+                counts[category] += 1
+            for key in ("author", "source_url", "license", "license_url"):
+                if not asset.get(key):
+                    errors.append(f"{label}: missing provenance field '{key}'.")
+            if asset.get("license") not in ALLOWED_LICENSES:
+                errors.append(f"{label}: license must be CC0-1.0, CC-BY-3.0 or CC-BY-4.0.")
+            if asset.get("license_verified") is not True:
+                errors.append(f"{label}: exact asset license has not been verified.")
+            if asset.get("visual_reviewed") is not True:
+                errors.append(f"{label}: visual inspection has not been approved.")
+            if asset.get("game_ready") is not True:
+                errors.append(f"{label}: game-ready status is not approved.")
+            continue
+
         rel = asset.get("path", "")
         if isinstance(rel, str) and rel.startswith("res://"):
             rel = rel[6:]
@@ -71,9 +130,9 @@ def main() -> int:
             errors.append(f"{label}: unsupported asset format {path.suffix}.")
             continue
         total_bytes += path.stat().st_size
-        category = asset.get("category", "")
         units = int(asset.get("clip_count", 1)) if category == "animations" else 1
-        counts[category] += max(0, units)
+        if approved:
+            counts[category] += max(0, units)
         for key in ("author", "source_url", "license", "license_url", "sha256"):
             if not asset.get(key):
                 errors.append(f"{label}: missing provenance field '{key}'.")
