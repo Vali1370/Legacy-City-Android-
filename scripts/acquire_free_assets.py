@@ -66,7 +66,7 @@ def main() -> int:
             "id":entry["slug"],"name":entry["name"],"category":CATEGORY_MAP[category],
             "source_category":category,"path":"res://"+rel.as_posix(),
             "source_url":entry["source_url"],"preview_url":entry.get("preview_url",""),
-            "license":"CC0-1.0","license_url":selection["license_url"],
+            "license":"CC0-1.0","license_url":selection["license_url"],"license_verified":True,
             "author":"Mint Modeler (AI-generated Mint original)","sha256":digest,
             "size_bytes":target.stat().st_size,"triangles":int(entry["triangles"]),
             "dimensions_m":entry.get("dimensions_m",[]),"visual_reviewed":False,

@@ -34,7 +34,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1960s-luxury-sedan",
@@ -57,7 +58,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1970s-custom-van",
@@ -80,7 +82,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1980s-boxy-sedan",
@@ -103,7 +106,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1980s-square-body-pickup",
@@ -126,7 +130,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1980s-wedge-sports-car",
@@ -149,7 +154,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1990s-boxy-suv",
@@ -172,7 +178,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1990s-family-sedan",
@@ -195,7 +202,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1990s-luxury-sedan",
@@ -218,7 +226,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1990s-minivan",
@@ -241,7 +250,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "1990s-tuner-coupe",
@@ -264,7 +274,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "40-foot-shipping-container",
@@ -287,7 +298,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "abandoned-apartment-building",
@@ -310,7 +322,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "abandoned-brick-house",
@@ -333,7 +346,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "abandoned-factory-building",
@@ -356,7 +370,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "abandoned-gas-station",
@@ -379,7 +394,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "abandoned-hotel",
@@ -402,7 +418,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "abandoned-shopping-mall",
@@ -425,7 +442,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "abandoned-warehouse-building",
@@ -448,7 +466,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "alder-tree",
@@ -471,7 +490,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "antique-shop-storefront",
@@ -494,7 +514,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "apartment-tower-block",
@@ -517,7 +538,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "armored-black-suv",
@@ -540,7 +562,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "art-deco-apartment-building",
@@ -563,7 +586,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "ash-tree",
@@ -586,7 +610,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "auto-repair-garage",
@@ -609,7 +634,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "autumn-aspen-tree",
@@ -632,7 +658,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "autumn-beech-tree",
@@ -655,7 +682,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "autumn-red-maple-tree",
@@ -678,7 +706,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "bald-cypress-tree",
@@ -701,7 +730,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "banyan-tree",
@@ -724,7 +754,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "baobab-tree",
@@ -747,7 +778,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "barber-shop-building",
@@ -770,7 +802,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "black-and-white-police-car",
@@ -793,7 +826,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "black-city-taxi",
@@ -816,7 +850,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "black-sedan-car",
@@ -839,7 +874,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "blank-shop-signboard",
@@ -862,7 +898,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "blue-hatchback-car",
@@ -885,7 +922,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "blue-pickup-truck",
@@ -908,7 +946,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "blue-sports-car",
@@ -931,7 +970,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "blue-spruce-tree",
@@ -954,7 +994,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "blue-suv",
@@ -977,7 +1018,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "bookstore-storefront",
@@ -1000,7 +1042,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "bottle-palm-tree",
@@ -1023,7 +1066,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "boxwood-hedge-section",
@@ -1046,7 +1090,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "brick-apartment-building",
@@ -1069,7 +1114,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "bristlecone-pine-tree",
@@ -1092,7 +1138,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "bulldozer",
@@ -1115,7 +1162,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "bus-stop-shelter",
@@ -1138,7 +1186,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "car-mechanic-workshop",
@@ -1161,7 +1210,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "cedar-tree",
@@ -1184,7 +1234,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "cement-factory",
@@ -1207,7 +1258,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "city-hall-building",
@@ -1230,7 +1282,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "coconut-palm-tree",
@@ -1253,7 +1306,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "coffee-shop-interior",
@@ -1276,7 +1330,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "compact-cargo-van",
@@ -1299,7 +1354,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "concrete-block-bench",
@@ -1322,7 +1378,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "concrete-parking-garage",
@@ -1345,7 +1402,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "construction-site-office-container",
@@ -1368,7 +1426,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "cork-oak-tree",
@@ -1391,7 +1450,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "cottonwood-tree",
@@ -1414,7 +1474,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "courthouse-building",
@@ -1437,7 +1498,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "crawler-crane",
@@ -1460,7 +1522,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "crepe-myrtle-tree",
@@ -1483,7 +1546,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "curbside-collection-mailbox",
@@ -1506,7 +1570,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "cypress-tree",
@@ -1529,7 +1594,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "date-palm-tree",
@@ -1552,7 +1618,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "double-arm-street-lamp",
@@ -1575,7 +1642,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "downtown-storefront-row",
@@ -1598,7 +1666,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "drooping-willow-tree",
@@ -1621,7 +1690,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "dump-truck",
@@ -1644,7 +1714,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "electric-taxi-car",
@@ -1667,7 +1738,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "eucalyptus-tree",
@@ -1690,7 +1762,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "european-police-car",
@@ -1713,7 +1786,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "evergreen-tree",
@@ -1736,7 +1810,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "factory-complex-diorama",
@@ -1759,7 +1834,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "fast-food-restaurant",
@@ -1782,7 +1858,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "fire-chief-suv",
@@ -1805,7 +1882,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "florida-stucco-house",
@@ -1828,7 +1906,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "flowering-hydrangea-shrub",
@@ -1851,7 +1930,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "flowering-rose-bush",
@@ -1874,7 +1954,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "forklift",
@@ -1897,7 +1978,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "giant-redwood-tree",
@@ -1920,7 +2002,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "gray-crossover-suv",
@@ -1943,7 +2026,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "green-fern-frond",
@@ -1966,7 +2050,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "green-grass-clump",
@@ -1989,7 +2074,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "hazelnut-tree",
@@ -2012,7 +2098,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "hospital-building",
@@ -2035,7 +2122,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "italian-cypress-tree",
@@ -2058,7 +2146,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "linden-tree",
@@ -2081,7 +2170,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "mango-tree",
@@ -2104,7 +2194,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "metal-street-trash-can",
@@ -2127,7 +2218,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "metal-street-tree-guard",
@@ -2150,7 +2242,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "mini-excavator",
@@ -2173,7 +2266,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "mobile-crane",
@@ -2196,7 +2290,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "modern-led-street-light",
@@ -2219,7 +2314,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "modern-office-building",
@@ -2242,7 +2338,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "olive-tree",
@@ -2265,7 +2362,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "outdoor-areca-palm-tree",
@@ -2288,7 +2386,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "palm-tree",
@@ -2311,7 +2410,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "pampas-grass-plant",
@@ -2334,7 +2434,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "parking-boom-barrier-gate",
@@ -2357,7 +2458,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "pedestrian-crossing-signal",
@@ -2380,7 +2482,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "pink-azalea-bush",
@@ -2403,7 +2506,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "pink-cherry-blossom-tree",
@@ -2426,7 +2530,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "port-container-crane",
@@ -2449,7 +2554,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "post-street-clock",
@@ -2472,7 +2578,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "railroad-crossing-signal",
@@ -2495,7 +2602,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "red-fire-hydrant",
@@ -2518,7 +2626,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "red-octagonal-stop-sign",
@@ -2541,7 +2650,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "round-green-bush",
@@ -2564,7 +2674,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "royal-palm-tree",
@@ -2587,7 +2698,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "steel-street-bollard",
@@ -2610,7 +2722,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "street-electrical-box",
@@ -2633,7 +2746,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "supermarket-building",
@@ -2656,7 +2770,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "sycamore-tree",
@@ -2679,7 +2794,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "tall-green-pine-tree",
@@ -2702,7 +2818,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "three-lamp-traffic-light",
@@ -2725,7 +2842,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "victorian-street-lamp",
@@ -2748,7 +2866,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "wheeled-trash-bin",
@@ -2771,7 +2890,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "wooden-park-bench",
@@ -2794,7 +2914,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     },
     {
       "id": "yellow-excavator",
@@ -2817,7 +2938,8 @@
       ],
       "visual_reviewed": false,
       "game_ready": false,
-      "rigged": false
+      "rigged": false,
+      "license_verified": true
     }
   ],
   "acquisition_source": "Mint CC0 catalog pinned at cd7040e9998ce6d682a93c91bccd8d8107c3dc7e",

@@ -1,0 +1,37 @@
+name: Validate acquired Godot 3D assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/validate-production-assets.yml"
+      - "scripts/validate_production_asset_imports.gd"
+      - "assets/production/**"
+      - "production_assets/asset-manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import-check:
+    name: Import and load every acquired GLB (no APK export)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: "4.4.1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot headless editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/godot"
+          curl --fail --location --retry 3             "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"             --output "${RUNNER_TEMP}/godot/godot.zip"
+          unzip -q "${RUNNER_TEMP}/godot/godot.zip" -d "${RUNNER_TEMP}/godot"
+          sudo install -m 0755 "${RUNNER_TEMP}/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          godot --version
+      - name: Import all project resources
+        run: godot --headless --path . --editor --quit
+      - name: Load and instantiate every GLB
+        run: godot --headless --path . --script res://scripts/validate_production_asset_imports.gd

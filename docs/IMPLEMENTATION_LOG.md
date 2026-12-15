@@ -1,5 +1,12 @@
 # Implementation Log
 
+## 2026-12-16 — Acquired 122 CC0 GLB models
+- Downloaded 122 actual Mint GLB files through GitHub Actions and committed them into `assets/production/mint/`; catalog-reported and verified downloaded payload: 307,697,748 bytes.
+- Acquired categories: 24 vehicles, 27 buildings, 31 trees, 10 plants, 20 street props and 10 construction/industrial models. Each file has a SHA-256 entry and source URL in `assets/production/asset-index.json` and `production_assets/ASSET_REGISTER.md`.
+- Added `scenes/production_asset_gallery.tscn` for local visual inspection and a dedicated headless Godot import/instantiate validation workflow. No APK is built by that workflow.
+- Mint originals are AI-generated CC0 candidates; visual review, scale/orientation, material quality, LODs, collisions and mobile profiling remain pending. The animated hero character, NPCs, animations and material library are not yet complete.
+- Acquisition workflow run 49645924009 succeeded and committed binaries as `6f709c7a29b223d88bf883f1f0ca0d6d4bff3c22`.
+
 ## 2026-12-16 — Production art quality gate and APK hold
 - Audited the current project README, asset register, world generator and player visual setup. Confirmed that the shipped visual layer is still primitive graybox art: capsule/sphere humanoids, cube-based architecture, simple vehicle primitives and sphere-canopy trees. The previous successful 26.8 MB APK is a technical graybox export, not a visual acceptance build.
 - Researched candidate sources: Poly Haven (hand-crafted CC0 hyperreal models/PBR materials), 3D Valley (per-item CC0 rigged/animated model index), KinemIQ (35 CC0 humanoid motion clips), and selective Mint static candidates. Recorded why low-poly packs and unrigged posed characters are not acceptable hero assets.

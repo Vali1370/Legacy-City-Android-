@@ -39,6 +39,7 @@ A production asset acquisition plan and automated release gate are now committed
 - GitHub Actions previously completed a successful Godot 4.4.1 Android debug export and uploaded a 26.8 MB ZIP artifact.
 - That old APK is a graybox build and should not be used as the game's visual acceptance build.
 - The current workflow blocks APK export until the production asset gate is satisfied.
-- No production-quality models have yet been imported into the project and no real-device visual test is claimed.
+- 122 real GLB model files have been downloaded and committed into `assets/production/mint/` (307,697,748 source bytes). They cover 24 vehicles, 27 buildings, 31 trees, 10 plants, 20 street props and 10 construction/industrial assets. Their import/load validation runs separately from Android export. Mint originals are AI-generated candidates and still need visual review, optimization and gameplay placement.
+- The hero character, animated NPCs, animation library and PBR material set are still outstanding. No real-device visual test is claimed.
 
 See [the roadmap](docs/ROADMAP.md), [implementation log](docs/IMPLEMENTATION_LOG.md), [technical architecture](docs/TECHNICAL_ARCHITECTURE.md), [character integration guide](docs/CHARACTER_ASSET_INTEGRATION.md), [asset policy](docs/ASSET_POLICY.md), and [asset research](docs/ART_ASSET_RESEARCH.md).
