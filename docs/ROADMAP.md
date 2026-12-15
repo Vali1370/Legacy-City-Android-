@@ -35,9 +35,10 @@
 ## Phase 3 — Environment art and optimization
 - [x] Add procedural facade windows, rooftop equipment, road markings, streetlights and sidewalk trees using batched geometry (source committed; runtime verification pending)
 - [x] Add ground-floor storefront glass, doors, sign panels and awnings with MultiMesh batching (source committed; runtime verification pending)
+- [x] Add an original procedural humanoid player placeholder with scripted gait (source committed; runtime verification pending)
 - [ ] Replace primitive architecture with modular licensed building kits
 - [ ] Add PBR material variation, storefronts, signage and street furniture
-- [ ] Replace hero vehicle and player with quality licensed/original assets
+- [ ] Replace player placeholder and hero vehicle with quality licensed/original assets
 - [ ] LOD/HLOD and occlusion-culling passes
 - [ ] Texture, mesh, shader, audio, and memory budgets
 - [ ] Thermal and sustained-performance profiling on target hardware
