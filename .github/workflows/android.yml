@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 45
     env:
       GODOT_VERSION: "4.4.1"
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -31,16 +33,18 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: "12266719"
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
-            ndk;23.2.8568313
-            cmake;3.10.2.4988404
+      - name: Install Android export dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
+          test -x "$SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="${ANDROID_HOME}" --licenses >/dev/null
+          "$SDKMANAGER" --sdk_root="${ANDROID_HOME}" "platform-tools"
+          "$SDKMANAGER" --sdk_root="${ANDROID_HOME}" "platforms;android-34"
+          "$SDKMANAGER" --sdk_root="${ANDROID_HOME}" "build-tools;34.0.0"
+          "$SDKMANAGER" --sdk_root="${ANDROID_HOME}" "ndk;23.2.8568313"
+          "$SDKMANAGER" --sdk_root="${ANDROID_HOME}" "cmake;3.10.2.4988404"
 
       - name: Download Godot editor and Android export templates
         shell: bash
@@ -84,11 +88,6 @@ jobs:
             -keypass android \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
-          {
-            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=${HOME}/.android/debug.keystore"
-            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
-            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
-          } >> "${GITHUB_ENV}"
 
       - name: Import and validate project
         run: godot --headless --path . --editor --quit
