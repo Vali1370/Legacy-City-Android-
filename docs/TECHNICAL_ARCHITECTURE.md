@@ -16,8 +16,8 @@
 - `scenes/pedestrian.tscn`: capsule pedestrian following a sidewalk route.
 - `scripts/world.gd`: lighting, road grid, blockout buildings, player vehicle, traffic, pedestrians, mission manager, wanted manager, player and HUD spawn.
 - `scripts/mission_manager.gd`: data-driven mission definitions, contact markers, NPC spawning, active objective, rewards, HUD and persistent mission progression.
-- `scripts/wanted_manager.gd`: wanted level, incident cooldown, pursuit spawning and escape timer.
-- `scripts/police_unit.gd`: procedural graybox police cruiser with a basic steering pursuit controller.
+- `scripts/wanted_manager.gd`: wanted level, incident cooldown, pursuit spawning, line-of-sight checks, escape timer and arrest handling.
+- `scripts/police_unit.gd`: procedural graybox police cruiser with last-known-position pursuit, visibility checks and alternating emergency light meshes.
 - `scripts/mission_giver.gd`: procedural mission-contact character, floating mission label and lightweight idle animation.
 - `scripts/player.gd`: movement, jump, camera orbit, vehicle enter/exit, keyboard and touch input.
 - `scripts/vehicle.gd`: arcade driving, steering, acceleration, reverse, braking and collision-based crime reports.
@@ -25,8 +25,8 @@
 - `scripts/traffic_signal_controller.gd`: timed north-south vehicle phases, all-red clearance and pedestrian walk phase.
 - `scripts/pedestrian.gd`: sidewalk waypoint walking, player awareness, separation steering and optional signal-gated crossing.
 
-## Police and wanted prototype
-The wanted manager is spawned with the world. The player vehicle reports a pedestrian collision as a higher-severity incident and a traffic-vehicle collision as reckless driving when impact speed exceeds a threshold. Reports are rate-limited; wanted level is capped at five stars. One procedural police cruiser is spawned for lower alert levels and a second at three stars or above. Cruisers steer toward the player's current world position, including while the player is driving. The prototype considers the pursuit escaped after the player remains beyond the police escape radius for the configured duration. This is an early pursuit loop only: no line-of-sight checks, road navigation, arrest, dispatch audio, siren animation or advanced police tactics are implemented.
+## Police and wanted system
+The wanted manager is spawned with the world. The player sedan reports a pedestrian impact as a higher-severity incident and a traffic-vehicle impact as reckless driving when impact speed exceeds a threshold. Reports are rate-limited; wanted level is capped at five stars. One procedural police cruiser is spawned for lower alert levels and a second at three stars or above. Police use a physics ray query to check line of sight against world collision layer 1. When blocked or outside sight range, a cruiser pursues the player's last known position for a limited search interval instead of tracking the live position through walls. Red/blue emergency light meshes alternate while the cruiser is active. If a cruiser reaches arrest distance with direct sight, the player is returned to the starting station position and the alert is cleared. The prototype still lacks road graph navigation, actual siren audio, arrest animation, police dispatch, and advanced tactics.
 
 ## Mission framework and persistence
 Mission definitions are data-driven and currently include courier delivery, a mechanic parts run and a city photo tour. Each definition supplies a stable ID, contact position, destination, reward, objective and marker colors. Three distinct procedural NPC mission givers are spawned at the contact positions. Their floating labels show AVAILABLE, JOB IN PROGRESS or THANK YOU based on mission state. Each character has a simple idle sway; these mission givers are static contacts, not walking AI. The player can accept the nearest available contact within interaction range; only one job may be active at once. Completing a job marks it completed and awards its reward once.
