@@ -1,3 +1,9 @@
+## 2026-12-15 — Signalized pedestrian crossing prototype
+- Added a pedestrian-walk phase after vehicle yellow and all-red clearance, followed by an all-red clearance before traffic resumes.
+- Added a pedestrian signal lamp, seven crosswalk markings and one pedestrian agent that waits for the walk phase before crossing.
+- Kept the existing sidewalk walkers unchanged and documented the limited single-crosswalk scope.
+- Verification: source committed to GitHub. Godot is not installed in the current execution environment, so parsing, scene import, timing, pedestrian movement and vehicle/pedestrian safety are NOT verified.
+
 ## 2026-12-15 — Traffic signal and headway prototype
 - Added a reusable signal controller scene with a timed green/yellow/all-red cycle and visible signal lamps at the central junction.
 - Updated traffic cars to brake for the red/all-red phase before the stop line and resume on green.
