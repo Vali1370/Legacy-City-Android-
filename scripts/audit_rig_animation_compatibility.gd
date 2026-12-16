@@ -1,7 +1,8 @@
 extends SceneTree
-## Structural audit only: reports rigs and animation clips without approving assets.
+## Rig safety audit. Unrigged NPC candidates are quarantined and never approved.
 const MANIFEST_PATH := "res://production_assets/asset-manifest.json"
 const AUDIT_CATEGORIES := ["player_character", "npc_characters", "animations"]
+const MIN_HUMANOID_BONES := 20
 
 func _initialize() -> void:
 	call_deferred("_audit")
@@ -16,28 +17,41 @@ func _audit() -> void:
 		push_error("Rig audit: production asset manifest is invalid.")
 		quit(1)
 		return
+
 	var checked := 0
 	var load_failures := 0
+	var rejected_player_rigs := 0
+	var quarantined_npcs := 0
 	for entry in manifest.get("assets", []):
 		var category := str(entry.get("category", ""))
 		if not AUDIT_CATEGORIES.has(category):
 			continue
-		checked += 1
+
 		var path := str(entry.get("path", ""))
+		var asset_name := str(entry.get("name", path))
+		if category == "npc_characters" and not bool(entry.get("rigged", false)):
+			quarantined_npcs += 1
+			print("RIG_QUARANTINED | ", asset_name, " | unrigged NPC candidate excluded from runtime: ", path)
+			continue
+
+		checked += 1
 		var packed := ResourceLoader.load(path) as PackedScene
 		if packed == null:
-			push_error("RIG_AUDIT_LOAD_FAILURE | " + str(entry.get("name", path)) + " | " + path)
+			push_error("RIG_AUDIT_LOAD_FAILURE | " + asset_name + " | " + path)
 			load_failures += 1
+			if category == "player_character":
+				rejected_player_rigs += 1
 			continue
+
 		var instance := packed.instantiate()
 		var skeletons: Array = []
 		var players: Array = []
 		_collect_rig_nodes(instance, skeletons, players)
-		var clip_count := 0
-		var track_count := 0
 		var bone_count := 0
 		for skeleton in skeletons:
-			bone_count += skeleton.get_bone_count()
+			bone_count = maxi(bone_count, skeleton.get_bone_count())
+		var clip_count := 0
+		var track_count := 0
 		for player in players:
 			for animation_name in player.get_animation_list():
 				var animation: Animation = player.get_animation(animation_name)
@@ -45,20 +59,32 @@ func _audit() -> void:
 					continue
 				clip_count += 1
 				track_count += animation.get_track_count()
-		print("RIG_AUDIT | ", category, " | ", entry.get("name", path),
+
+		print("RIG_AUDIT | ", category, " | ", asset_name,
 			" | skeletons=", skeletons.size(),
-			" | bones=", bone_count,
+			" | max_bones=", bone_count,
 			" | animation_players=", players.size(),
 			" | clips=", clip_count,
 			" | tracks=", track_count)
-		if category == "animations" and (clip_count == 0 or track_count == 0):
-			print("RIG_AUDIT_REVIEW_REQUIRED | Animation asset has no usable clip tracks: ", path)
-		if category in ["player_character", "npc_characters"] and skeletons.is_empty():
-			print("RIG_AUDIT_REVIEW_REQUIRED | Character has no Skeleton3D node: ", path)
+
+		if category in ["player_character", "npc_characters"]:
+			if skeletons.is_empty() or bone_count < MIN_HUMANOID_BONES or players.is_empty() or clip_count == 0 or track_count == 0:
+				push_error("RIG_REJECTED | " + asset_name + " | incomplete humanoid rig or missing animation tracks")
+				load_failures += 1
+				if category == "player_character":
+					rejected_player_rigs += 1
+		elif category == "animations" and (clip_count == 0 or track_count == 0):
+			push_error("RIG_ANIMATION_REJECTED | " + asset_name + " | no usable animation clip tracks")
+			load_failures += 1
+
 		instance.free()
-	print("RIG STRUCTURE AUDIT COMPLETE | checked=", checked, " | load_failures=", load_failures)
-	print("This audit reports structure only; it does not retarget, visually approve, or mark assets game-ready.")
-	quit(1 if load_failures > 0 else 0)
+
+	print("RIG SAFETY AUDIT COMPLETE | checked=", checked,
+		" | load_failures=", load_failures,
+		" | rejected_player_rigs=", rejected_player_rigs,
+		" | quarantined_unrigged_npcs=", quarantined_npcs)
+	print("No asset approval flags are changed. Unrigged NPC candidates remain excluded.")
+	quit(1 if load_failures > 0 or rejected_player_rigs > 0 else 0)
 
 func _collect_rig_nodes(node: Node, skeletons: Array, players: Array) -> void:
 	if node is Skeleton3D:
