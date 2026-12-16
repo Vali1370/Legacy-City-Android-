@@ -275,6 +275,10 @@ func _find_animation_player(root: Node) -> AnimationPlayer:
 func _play_rigged_animation(state_name: String) -> void:
 	if not is_instance_valid(_rigged_animation_player):
 		return
+	# Do not interrupt the landing recovery clip with idle as soon as the short ground-contact blend fades.
+	# Let the non-looping landing animation finish naturally before accepting another locomotion state.
+	if _last_rigged_animation == landing_animation and _rigged_animation_player.is_playing():
+		return
 	var requested := _animation_name_for_state(state_name)
 	if requested.is_empty():
 		return
