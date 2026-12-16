@@ -12,6 +12,7 @@ on:
       - "scripts/validate_pbr_materials.gd"
       - "scripts/audit_rig_animation_compatibility.gd"
       - "scripts/humanoid_visual.gd"
+      - "scenes/humanoid_visual.tscn"
       - "scenes/production_asset_gallery.tscn"
       - "assets/production/**"
       - "production_assets/asset-manifest.json"
