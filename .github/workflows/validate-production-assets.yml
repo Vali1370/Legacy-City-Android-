@@ -38,6 +38,16 @@ jobs:
           unzip -q "${RUNNER_TEMP}/godot/godot.zip" -d "${RUNNER_TEMP}/godot"
           sudo install -m 0755 "${RUNNER_TEMP}/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
           godot --version
+      - name: Dequantize CharacterCreator GLBs for Godot compatibility
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global @gltf-transform/cli@4.2.1
+          for source in assets/production/characters/charactercreator/*.glb; do
+            output="${source%.glb}.godot.glb"
+            gltf-transform dequantize "$source" "$output"
+            mv "$output" "$source"
+          done
       - name: Import all project resources
         run: godot --headless --path . --editor --quit
       - name: Load and instantiate every GLB
