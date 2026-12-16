@@ -6,7 +6,7 @@ integrity, extracts only texture maps, records per-file SHA-256 and keeps every
 material unapproved until visual/mobile review.
 """
 from __future__ import annotations
-import hashlib, json, re, sys, urllib.parse, urllib.request, zipfile
+import hashlib, json, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 from io import BytesIO
 from pathlib import Path
 
@@ -35,8 +35,19 @@ TARGETS = [
 
 def get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=180) as response:
-        return response.read()
+    last_error = None
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=240) as response:
+                return response.read()
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt == 4:
+                break
+            delay = min(5 * (2 ** attempt), 60)
+            print(f"Network retry {attempt + 1}/4 in {delay}s for {url}: {exc}", flush=True)
+            time.sleep(delay)
+    raise RuntimeError(f"Download failed after five attempts: {url}: {last_error}")
 
 def fetch_candidates(query: str):
     params = urllib.parse.urlencode({
@@ -52,7 +63,34 @@ def main() -> int:
     old = [x for x in manifest.get("assets", []) if not str(x.get("id", "")).startswith("ambientcg-pbr-")]
     records, used = [], set()
     previous_pbr = [x for x in manifest.get("assets", []) if x.get("category") == "pbr_materials"]
+    previous_by_role = {x.get("material_role"): x for x in previous_pbr}
     for slot, query in TARGETS:
+        # Keep already committed, hash-verified sets for unchanged material roles.
+        # This avoids re-querying and re-downloading hundreds of megabytes on every CI run.
+        previous = previous_by_role.get(slot)
+        if slot != "asphalt" and previous:
+            valid_files = previous.get("files", [])
+            valid = bool(valid_files)
+            found = set()
+            for item in valid_files:
+                rel = item.get("file", "")
+                path = ROOT / rel
+                if not rel or not path.is_file():
+                    valid = False
+                    break
+                if hashlib.sha256(path.read_bytes()).hexdigest() != str(item.get("sha256", "")).lower():
+                    valid = False
+                    break
+                low = path.name.lower()
+                if low.endswith("_color.jpg"): found.add("color")
+                if low.endswith("_normalgl.jpg") or low.endswith("_normaldx.jpg"): found.add("normal")
+                if low.endswith("_roughness.jpg"): found.add("roughness")
+            if valid and {"color", "normal", "roughness"}.issubset(found):
+                records.append(previous)
+                used.add(str(previous.get("source_url", "")).rstrip("/").split("/")[-1])
+                print(f"Reused verified {slot} material: {previous.get('name')}", flush=True)
+                continue
+
         chosen = None
         if slot == "asphalt":
             chosen = (
