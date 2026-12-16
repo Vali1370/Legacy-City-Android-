@@ -30,6 +30,20 @@ jobs:
       - name: Validate production art before any Android export
         run: python3 scripts/validate_production_assets.py
 
+      - name: Dequantize CharacterCreator rigs before Godot import
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global @gltf-transform/cli@4.2.1
+          shopt -s nullglob
+          files=(assets/production/characters/charactercreator/*.glb)
+          test "${#files[@]}" -gt 0
+          for source in "${files[@]}"; do
+            output="${source%.glb}.godot.glb"
+            gltf-transform dequantize "$source" "$output"
+            mv "$output" "$source"
+          done
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
