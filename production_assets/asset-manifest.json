@@ -3920,9 +3920,63 @@
     },
     {
       "id": "ambientcg-pbr-asphalt",
-      "name": "Concrete 049",
+      "name": "Asphalt 033",
       "category": "pbr_materials",
       "material_role": "asphalt",
+      "source_url": "https://ambientcg.com/a/Asphalt033",
+      "download_url": "https://ambientcg.com/get?file=Asphalt033_2K-JPG.zip",
+      "author": "ambientCG contributors",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "resolution": "2K-JPG",
+      "maps": [
+        "color",
+        "normal",
+        "roughness"
+      ],
+      "files": [
+        {
+          "file": "assets/production/pbr/Asphalt033/Asphalt033_2K-JPG_AmbientOcclusion.jpg",
+          "sha256": "60b508636b528a1cdb0eb4e872d9f038d22aabb0b64493b9733427af2eb3df74",
+          "size_bytes": 3863012
+        },
+        {
+          "file": "assets/production/pbr/Asphalt033/Asphalt033_2K-JPG_Color.jpg",
+          "sha256": "d427bc140fd984e7b5fb933ac72cffad6ffdb52e84e7240dabdce4090ef8d653",
+          "size_bytes": 5431586
+        },
+        {
+          "file": "assets/production/pbr/Asphalt033/Asphalt033_2K-JPG_Displacement.jpg",
+          "sha256": "8c7a8bbbdfd66c7d0bda2246d39efc4f2bec03d97363398761083a529b5e68bb",
+          "size_bytes": 2634705
+        },
+        {
+          "file": "assets/production/pbr/Asphalt033/Asphalt033_2K-JPG_NormalDX.jpg",
+          "sha256": "5d18ec40e3bdf20ff4de71b0ff40b520d8d8bf3be649628f9cdf679a57e1e380",
+          "size_bytes": 9673962
+        },
+        {
+          "file": "assets/production/pbr/Asphalt033/Asphalt033_2K-JPG_NormalGL.jpg",
+          "sha256": "76c39fecbd6fcdb0f412bcfe24327bb6aaabac740423888b7cea87af4f6ab863",
+          "size_bytes": 9673280
+        },
+        {
+          "file": "assets/production/pbr/Asphalt033/Asphalt033_2K-JPG_Roughness.jpg",
+          "sha256": "e21108d1f8f5af3a1b48e3f71da23239dfc6921768b13b9f92900604f82c535f",
+          "size_bytes": 2878188
+        }
+      ],
+      "archive_sha256": "ad7193b7635b1c7e20c1b70e3d55d0cf68166dd98c7b4c43850d13ffa1ac1b42",
+      "archive_size_bytes": 35886238,
+      "visual_reviewed": false,
+      "game_ready": false
+    },
+    {
+      "id": "ambientcg-pbr-concrete",
+      "name": "Concrete 049",
+      "category": "pbr_materials",
+      "material_role": "concrete",
       "source_url": "https://ambientcg.com/a/Concrete049",
       "download_url": "https://ambientcg.com/get?file=Concrete049_2K-JPG.zip",
       "author": "ambientCG contributors",
@@ -3969,60 +4023,6 @@
       ],
       "archive_sha256": "ecffb635133e48f16edf5c5eb173fb8cd18524bef9390e8491e0d11142363422",
       "archive_size_bytes": 36432631,
-      "visual_reviewed": false,
-      "game_ready": false
-    },
-    {
-      "id": "ambientcg-pbr-concrete",
-      "name": "Concrete 048",
-      "category": "pbr_materials",
-      "material_role": "concrete",
-      "source_url": "https://ambientcg.com/a/Concrete048",
-      "download_url": "https://ambientcg.com/get?file=Concrete048_2K-JPG.zip",
-      "author": "ambientCG contributors",
-      "license": "CC0-1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "license_verified": true,
-      "resolution": "2K-JPG",
-      "maps": [
-        "color",
-        "normal",
-        "roughness"
-      ],
-      "files": [
-        {
-          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_AmbientOcclusion.jpg",
-          "sha256": "0bec053c0c83577a305144065bc675f72a95df99dc0920dde94c8e7551e1a60a",
-          "size_bytes": 2962142
-        },
-        {
-          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_Color.jpg",
-          "sha256": "46e5f6a7670eb797ecbd6f6a45497d3cb4d9f44fac25792d9253a948bde28c9a",
-          "size_bytes": 4839090
-        },
-        {
-          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_Displacement.jpg",
-          "sha256": "0d68d47f3e324235e47cbe2d3a4085e1cb1ca79f12ce321f0e546dec1a56bc14",
-          "size_bytes": 1887023
-        },
-        {
-          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_NormalDX.jpg",
-          "sha256": "633ff847f3b9930a27ab5b5b92b4797cae283232bf52f598d616320232661751",
-          "size_bytes": 7389082
-        },
-        {
-          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_NormalGL.jpg",
-          "sha256": "b36f38f3ae9e706918616f777e5772cd00acf19cfb02de5e5431d8c42a7fbd3e",
-          "size_bytes": 7369067
-        },
-        {
-          "file": "assets/production/pbr/Concrete048/Concrete048_2K-JPG_Roughness.jpg",
-          "sha256": "875f1872565c8f80fed3a220e0183737b28cf9e2e79d18e26a37309f19689577",
-          "size_bytes": 3076529
-        }
-      ],
-      "archive_sha256": "c61a3e7f03c625889c7fd71351a928217a15e81ea26e6f7dda16865b2882e483",
-      "archive_size_bytes": 28990525,
       "visual_reviewed": false,
       "game_ready": false
     },
