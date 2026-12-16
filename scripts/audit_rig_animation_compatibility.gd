@@ -99,6 +99,8 @@ func _audit() -> void:
 						" | clip=", str(animation_name),
 						" | player_bone_matches=", matching_bones,
 						" | tracks=", animation.get_track_count())
+					if asset_name == "Action_dance":
+						_dump_animation_mapping_diagnostics(animation, player_bone_names)
 
 		print("RIG_AUDIT | ", category, " | ", asset_name,
 			" | skeletons=", skeletons.size(),
@@ -136,6 +138,22 @@ func _audit() -> void:
 		" | quarantined_unrigged_npcs=", quarantined_npcs)
 	print("No asset approval flags are changed. Unrigged NPC candidates remain excluded.")
 	quit(1 if load_failures > 0 or rejected_player_rigs > 0 else 0)
+
+func _dump_animation_mapping_diagnostics(animation: Animation, player_bone_names: Dictionary) -> void:
+	var player_names: Array = player_bone_names.keys()
+	player_names.sort()
+	print("ANIMATION_MAPPING_PLAYER_BONES | ", ", ".join(player_names))
+	var shown := 0
+	for track_index in range(animation.get_track_count()):
+		var track_type := animation.track_get_type(track_index)
+		if track_type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		print("ANIMATION_MAPPING_TRACK | ", track_index,
+			" | type=", track_type,
+			" | path=", str(animation.track_get_path(track_index)))
+		shown += 1
+		if shown >= 18:
+			break
 
 func _count_matching_bone_tracks(animation: Animation, bone_names: Dictionary) -> int:
 	var driven_bones: Dictionary = {}
