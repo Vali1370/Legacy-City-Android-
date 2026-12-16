@@ -11,6 +11,7 @@ on:
       - "scripts/pbr_material_library.gd"
       - "scripts/validate_pbr_materials.gd"
       - "scripts/audit_rig_animation_compatibility.gd"
+      - "scripts/rig_runtime_smoke_test.gd"
       - "scripts/humanoid_visual.gd"
       - "scenes/humanoid_visual.tscn"
       - "scenes/production_asset_gallery.tscn"
@@ -58,3 +59,4 @@ jobs:
         run: godot --headless --path . --script res://scripts/validate_pbr_materials.gd
       - name: Audit player, NPC and animation rig structure (no approval changes)
         run: godot --headless --path . --script res://scripts/audit_rig_animation_compatibility.gd
+      - name: Smoke-test imported player rig and six core animations at runtime\n        run: godot --headless --path . --script res://scripts/rig_runtime_smoke_test.gd\n
