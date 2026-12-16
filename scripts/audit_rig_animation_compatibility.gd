@@ -66,6 +66,21 @@ func _audit() -> void:
 			" | animation_players=", players.size(),
 			" | clips=", clip_count,
 			" | tracks=", track_count)
+		if category == "player_character":
+			for skeleton in skeletons:
+				var bone_names: Array[String] = []
+				for bone_index in range(skeleton.get_bone_count()):
+					bone_names.append(str(skeleton.get_bone_name(bone_index)))
+				print("RIG_PLAYER_BONES | ", "|".join(bone_names))
+			for player in players:
+				for animation_name in player.get_animation_list():
+					var animation: Animation = player.get_animation(animation_name)
+					if animation == null:
+						continue
+					var sample_paths: Array[String] = []
+					for track_index in range(mini(animation.get_track_count(), 8)):
+						sample_paths.append(str(animation.track_get_path(track_index)))
+					print("RIG_PLAYER_CLIP | ", str(animation_name), " | tracks=", animation.get_track_count(), " | sample_paths=", "|".join(sample_paths))
 
 		if category in ["player_character", "npc_characters"]:
 			if skeletons.is_empty() or bone_count < MIN_HUMANOID_BONES or players.is_empty() or clip_count == 0 or track_count == 0:
