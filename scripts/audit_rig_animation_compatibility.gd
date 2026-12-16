@@ -3,6 +3,8 @@ extends SceneTree
 const MANIFEST_PATH := "res://production_assets/asset-manifest.json"
 const AUDIT_CATEGORIES := ["player_character", "npc_characters", "animations"]
 const MIN_HUMANOID_BONES := 20
+const MIN_COMPATIBLE_ANIMATION_BONES := 12
+const REQUIRED_PLAYER_CLIPS := ["idle", "walk", "run", "jump", "fall", "land"]
 
 func _initialize() -> void:
 	call_deferred("_audit")
@@ -52,6 +54,8 @@ func _audit() -> void:
 			bone_count = maxi(bone_count, skeleton.get_bone_count())
 		var clip_count := 0
 		var track_count := 0
+		var best_compatible_bones := 0
+		var found_required_clips: Dictionary = {}
 		for player in players:
 			for animation_name in player.get_animation_list():
 				var animation: Animation = player.get_animation(animation_name)
@@ -59,34 +63,36 @@ func _audit() -> void:
 					continue
 				clip_count += 1
 				track_count += animation.get_track_count()
+				if category == "player_character" and not skeletons.is_empty():
+					var compatible := _count_compatible_bone_tracks(animation, skeletons[0])
+					best_compatible_bones = maxi(best_compatible_bones, compatible)
+					print("RIG_COMPATIBILITY | ", str(animation_name), " | matching_bones=", compatible, " | tracks=", animation.get_track_count())
+					if REQUIRED_PLAYER_CLIPS.has(str(animation_name)):
+						found_required_clips[str(animation_name)] = true
 
 		print("RIG_AUDIT | ", category, " | ", asset_name,
 			" | skeletons=", skeletons.size(),
 			" | max_bones=", bone_count,
 			" | animation_players=", players.size(),
 			" | clips=", clip_count,
-			" | tracks=", track_count)
-		if category == "player_character":
-			for skeleton in skeletons:
-				var bone_names: Array[String] = []
-				for bone_index in range(skeleton.get_bone_count()):
-					bone_names.append(str(skeleton.get_bone_name(bone_index)))
-				print("RIG_PLAYER_BONES | ", "|".join(bone_names))
-			for player in players:
-				for animation_name in player.get_animation_list():
-					var animation: Animation = player.get_animation(animation_name)
-					if animation == null:
-						continue
-					var sample_paths: Array[String] = []
-					for track_index in range(mini(animation.get_track_count(), 8)):
-						sample_paths.append(str(animation.track_get_path(track_index)))
-					print("RIG_PLAYER_CLIP | ", str(animation_name), " | tracks=", animation.get_track_count(), " | sample_paths=", "|".join(sample_paths))
+			" | tracks=", track_count,
+			" | max_compatible_bones=", best_compatible_bones)
 
 		if category in ["player_character", "npc_characters"]:
-			if skeletons.is_empty() or bone_count < MIN_HUMANOID_BONES or players.is_empty() or clip_count == 0 or track_count == 0:
+			var structurally_valid := not skeletons.is_empty() and bone_count >= MIN_HUMANOID_BONES and not players.is_empty() and clip_count > 0 and track_count > 0
+			if not structurally_valid:
 				push_error("RIG_REJECTED | " + asset_name + " | incomplete humanoid rig or missing animation tracks")
 				load_failures += 1
 				if category == "player_character":
+					rejected_player_rigs += 1
+			elif category == "player_character":
+				var missing_clips: Array[String] = []
+				for required_clip in REQUIRED_PLAYER_CLIPS:
+					if not found_required_clips.has(required_clip):
+						missing_clips.append(required_clip)
+				if best_compatible_bones < MIN_COMPATIBLE_ANIMATION_BONES or not missing_clips.is_empty():
+					push_error("RIG_REJECTED | " + asset_name + " | compatible_bones=" + str(best_compatible_bones) + " | missing_core_clips=" + ",".join(missing_clips))
+					load_failures += 1
 					rejected_player_rigs += 1
 		elif category == "animations" and (clip_count == 0 or track_count == 0):
 			push_error("RIG_ANIMATION_REJECTED | " + asset_name + " | no usable animation clip tracks")
@@ -100,6 +106,21 @@ func _audit() -> void:
 		" | quarantined_unrigged_npcs=", quarantined_npcs)
 	print("No asset approval flags are changed. Unrigged NPC candidates remain excluded.")
 	quit(1 if load_failures > 0 or rejected_player_rigs > 0 else 0)
+
+func _count_compatible_bone_tracks(animation: Animation, skeleton: Skeleton3D) -> int:
+	var driven_bones: Dictionary = {}
+	for track_index in range(animation.get_track_count()):
+		var track_type := animation.track_get_type(track_index)
+		if track_type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		var track_path: NodePath = animation.track_get_path(track_index)
+		if track_path.get_subname_count() == 0:
+			continue
+		var bone_name := StringName(track_path.get_subname(track_path.get_subname_count() - 1))
+		var bone_index := skeleton.find_bone(bone_name)
+		if bone_index >= 0:
+			driven_bones[bone_index] = true
+	return driven_bones.size()
 
 func _collect_rig_nodes(node: Node, skeletons: Array, players: Array) -> void:
 	if node is Skeleton3D:
