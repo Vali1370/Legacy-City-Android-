@@ -35,18 +35,41 @@ var _last_rigged_animation: StringName = &""
 func _ready() -> void:
 	_character = get_parent() as CharacterBody3D
 	if rigged_character_scene != null:
-		var instance := rigged_character_scene.instantiate()
-		if instance is Node3D:
-			_rigged_character = instance as Node3D
-			_rigged_character.name = "ImportedRiggedCharacter"
-			add_child(_rigged_character)
-			if not animation_player_path.is_empty():
-				_rigged_animation_player = get_node_or_null(animation_player_path) as AnimationPlayer
-			if _rigged_animation_player == null:
-				_rigged_animation_player = _find_animation_player(_rigged_character)
-			return
-		instance.queue_free()
+		var candidate := rigged_character_scene.instantiate()
+		if candidate is Node3D:
+			var candidate_root := candidate as Node3D
+			var candidate_player := _find_animation_player(candidate_root)
+			if _is_imported_rig_usable(candidate_root, candidate_player):
+				_rigged_character = candidate_root
+				_rigged_character.name = "ImportedRiggedCharacter"
+				_rigged_animation_player = candidate_player
+				add_child(_rigged_character)
+				return
+			push_warning("Imported character rig rejected: missing a humanoid Skeleton3D or usable animation tracks. Using safe procedural fallback.")
+		candidate.free()
 	_build_model()
+
+func _is_imported_rig_usable(root: Node, player: AnimationPlayer) -> bool:
+	var skeleton := _find_skeleton(root)
+	if skeleton == null or skeleton.get_bone_count() < 20:
+		return false
+	if player == null:
+		return false
+	var usable_clips := 0
+	for animation_name in player.get_animation_list():
+		var animation: Animation = player.get_animation(animation_name)
+		if animation != null and animation.get_track_count() > 0:
+			usable_clips += 1
+	return usable_clips > 0
+
+func _find_skeleton(root: Node) -> Skeleton3D:
+	if root is Skeleton3D:
+		return root as Skeleton3D
+	for child in root.get_children():
+		var found := _find_skeleton(child)
+		if found != null:
+			return found
+	return null
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(_character):
