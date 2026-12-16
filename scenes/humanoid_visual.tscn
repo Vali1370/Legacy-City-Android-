@@ -1,7 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/humanoid_visual.gd" id="1_visual"]
+[ext_resource type="PackedScene" path="res://assets/production/characters/charactercreator/base_body_anim.glb" id="2_player_rig"]
 
 [node name="HumanoidVisual" type="Node3D"]
 scale = Vector3(0.88, 0.88, 0.88)
 script = ExtResource("1_visual")
+rigged_character_scene = ExtResource("2_player_rig")
+idle_animation = &"idle"
+walk_animation = &"walk"
+run_animation = &"run"
+jump_animation = &"jump"
+fall_animation = &"fall"
+landing_animation = &"land"
