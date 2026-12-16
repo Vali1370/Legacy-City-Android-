@@ -43,3 +43,5 @@ jobs:
         run: godot --headless --path . --script res://scripts/validate_production_asset_imports.gd
       - name: Validate city PBR material loading and world script parsing
         run: godot --headless --path . --script res://scripts/validate_pbr_materials.gd
+      - name: Audit player, NPC and animation rig structure (no approval changes)
+        run: godot --headless --path . --script res://scripts/audit_rig_animation_compatibility.gd
