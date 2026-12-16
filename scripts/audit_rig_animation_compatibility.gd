@@ -24,6 +24,7 @@ func _audit() -> void:
 	var load_failures := 0
 	var rejected_player_rigs := 0
 	var quarantined_npcs := 0
+	var player_bone_names: Dictionary = {}
 	for entry in manifest.get("assets", []):
 		var category := str(entry.get("category", ""))
 		if not AUDIT_CATEGORIES.has(category):
@@ -52,6 +53,10 @@ func _audit() -> void:
 		var bone_count := 0
 		for skeleton in skeletons:
 			bone_count = maxi(bone_count, skeleton.get_bone_count())
+		if category == "player_character" and not skeletons.is_empty():
+			for bone_index in range(skeletons[0].get_bone_count()):
+				player_bone_names[String(skeletons[0].get_bone_name(bone_index))] = true
+
 		var clip_count := 0
 		var track_count := 0
 		var best_compatible_bones := 0
@@ -69,6 +74,12 @@ func _audit() -> void:
 					print("RIG_COMPATIBILITY | ", str(animation_name), " | matching_bones=", compatible, " | tracks=", animation.get_track_count())
 					if REQUIRED_PLAYER_CLIPS.has(str(animation_name)):
 						found_required_clips[str(animation_name)] = true
+				elif category == "animations" and not player_bone_names.is_empty():
+					var matching_bones := _count_matching_bone_tracks(animation, player_bone_names)
+					print("ANIMATION_COMPATIBILITY | ", asset_name,
+						" | clip=", str(animation_name),
+						" | player_bone_matches=", matching_bones,
+						" | tracks=", animation.get_track_count())
 
 		print("RIG_AUDIT | ", category, " | ", asset_name,
 			" | skeletons=", skeletons.size(),
@@ -106,6 +117,20 @@ func _audit() -> void:
 		" | quarantined_unrigged_npcs=", quarantined_npcs)
 	print("No asset approval flags are changed. Unrigged NPC candidates remain excluded.")
 	quit(1 if load_failures > 0 or rejected_player_rigs > 0 else 0)
+
+func _count_matching_bone_tracks(animation: Animation, bone_names: Dictionary) -> int:
+	var driven_bones: Dictionary = {}
+	for track_index in range(animation.get_track_count()):
+		var track_type := animation.track_get_type(track_index)
+		if track_type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		var track_path: NodePath = animation.track_get_path(track_index)
+		if track_path.get_subname_count() == 0:
+			continue
+		var bone_name := String(track_path.get_subname(track_path.get_subname_count() - 1))
+		if bone_names.has(bone_name):
+			driven_bones[bone_name] = true
+	return driven_bones.size()
 
 func _count_compatible_bone_tracks(animation: Animation, skeleton: Skeleton3D) -> int:
 	var driven_bones: Dictionary = {}
