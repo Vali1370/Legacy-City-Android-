@@ -51,8 +51,8 @@ func _audit() -> void:
 			" | animation_players=", players.size(),
 			" | clips=", clip_count,
 			" | tracks=", track_count)
-		if category == "animations" and (skeletons.is_empty() or clip_count == 0):
-			print("RIG_AUDIT_REVIEW_REQUIRED | Animation asset needs skeleton/clip inspection: ", path)
+		if category == "animations" and (clip_count == 0 or track_count == 0):
+			print("RIG_AUDIT_REVIEW_REQUIRED | Animation asset has no usable clip tracks: ", path)
 		if category in ["player_character", "npc_characters"] and skeletons.is_empty():
 			print("RIG_AUDIT_REVIEW_REQUIRED | Character has no Skeleton3D node: ", path)
 		instance.free()
