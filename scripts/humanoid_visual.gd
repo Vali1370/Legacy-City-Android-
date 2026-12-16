@@ -55,12 +55,28 @@ func _is_imported_rig_usable(root: Node, player: AnimationPlayer) -> bool:
 		return false
 	if player == null:
 		return false
-	var usable_clips := 0
+	var best_compatible_bones := 0
 	for animation_name in player.get_animation_list():
 		var animation: Animation = player.get_animation(animation_name)
-		if animation != null and animation.get_track_count() > 0:
-			usable_clips += 1
-	return usable_clips > 0
+		if animation == null:
+			continue
+		best_compatible_bones = maxi(best_compatible_bones, _count_compatible_bone_tracks(animation, skeleton))
+	return best_compatible_bones >= 12
+
+func _count_compatible_bone_tracks(animation: Animation, skeleton: Skeleton3D) -> int:
+	var driven_bones: Dictionary = {}
+	for track_index in range(animation.get_track_count()):
+		var track_type := animation.track_get_type(track_index)
+		if track_type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		var track_path: NodePath = animation.track_get_path(track_index)
+		if track_path.get_subname_count() == 0:
+			continue
+		var bone_name := StringName(track_path.get_subname(track_path.get_subname_count() - 1))
+		var bone_index := skeleton.find_bone(bone_name)
+		if bone_index >= 0:
+			driven_bones[bone_index] = true
+	return driven_bones.size()
 
 func _find_skeleton(root: Node) -> Skeleton3D:
 	if root is Skeleton3D:
