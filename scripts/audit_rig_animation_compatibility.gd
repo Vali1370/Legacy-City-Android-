@@ -25,6 +25,25 @@ func _audit() -> void:
 	var rejected_player_rigs := 0
 	var quarantined_npcs := 0
 	var player_bone_names: Dictionary = {}
+	# The manifest may list animation clips before the player model. Preload the
+	# player skeleton first so every standalone clip is checked independent of order.
+	for player_entry in manifest.get("assets", []):
+		if str(player_entry.get("category", "")) != "player_character":
+			continue
+		var player_path := str(player_entry.get("path", ""))
+		var player_packed := ResourceLoader.load(player_path) as PackedScene
+		if player_packed == null:
+			continue
+		var player_instance := player_packed.instantiate()
+		var player_skeletons: Array = []
+		var player_players: Array = []
+		_collect_rig_nodes(player_instance, player_skeletons, player_players)
+		if not player_skeletons.is_empty():
+			for bone_index in range(player_skeletons[0].get_bone_count()):
+				player_bone_names[String(player_skeletons[0].get_bone_name(bone_index))] = true
+		player_instance.free()
+		break
+
 	for entry in manifest.get("assets", []):
 		var category := str(entry.get("category", ""))
 		if not AUDIT_CATEGORIES.has(category):
