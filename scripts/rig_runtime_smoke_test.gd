@@ -69,6 +69,21 @@ func _run() -> void:
 			return
 		print("RIG_RUNTIME_CLIP_OK | ", clip_name, " | tracks=", animation.get_track_count(), " | bones=", skeleton.get_bone_count())
 
+	# Exercise the real visual controller: an immediate idle request must not cut off landing recovery.
+	visual._play_rigged_animation("landing")
+	if animation_player.current_animation != "land":
+		push_error("RIG_RUNTIME_FAIL | visual controller did not start landing recovery")
+		player_root.queue_free()
+		quit(1)
+		return
+	visual._play_rigged_animation("idle")
+	if animation_player.current_animation != "land":
+		push_error("RIG_RUNTIME_FAIL | idle request interrupted landing recovery")
+		player_root.queue_free()
+		quit(1)
+		return
+	print("RIG_RUNTIME_LANDING_LOCK_OK | idle request did not interrupt non-looping land clip")
+
 	print("RIG_RUNTIME_SMOKE_TEST_PASSED | imported player rig accepted; six core clips played")
 	player_root.queue_free()
 	quit(0)
