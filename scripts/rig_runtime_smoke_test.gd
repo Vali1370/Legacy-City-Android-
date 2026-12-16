@@ -39,6 +39,13 @@ func _run() -> void:
 		quit(1)
 		return
 
+	var landing_clip: Animation = animation_player.get_animation("land")
+	if landing_clip == null or landing_clip.loop_mode != Animation.LOOP_NONE:
+		push_error("RIG_RUNTIME_FAIL | landing recovery clip must be non-looping")
+		player_root.queue_free()
+		quit(1)
+		return
+
 	for clip_name in REQUIRED_CLIPS:
 		if not animation_player.has_animation(clip_name):
 			push_error("RIG_RUNTIME_FAIL | required clip missing: " + clip_name)
