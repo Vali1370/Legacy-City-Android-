@@ -95,10 +95,14 @@ func _audit() -> void:
 						found_required_clips[str(animation_name)] = true
 				elif category == "animations" and not player_bone_names.is_empty():
 					var matching_bones := _count_matching_bone_tracks(animation, player_bone_names)
-					print("ANIMATION_COMPATIBILITY | ", asset_name,
+					var node_hierarchy_tracks := _count_node_hierarchy_transform_tracks(animation)
+					print("ANIMATION_BONE_NAME_OVERLAP | ", asset_name,
 						" | clip=", str(animation_name),
-						" | player_bone_matches=", matching_bones,
-						" | tracks=", animation.get_track_count())
+						" | player_bone_name_overlap=", matching_bones,
+						" | source_skeletons=", skeletons.size(),
+						" | node_hierarchy_transform_tracks=", node_hierarchy_tracks,
+						" | tracks=", animation.get_track_count(),
+						" | retarget_ready=false | reason=source_tracks_not_imported_as_shared_skeleton_tracks")
 					if asset_name == "Action_dance":
 						_dump_animation_mapping_diagnostics(animation, player_bone_names)
 
@@ -138,6 +142,17 @@ func _audit() -> void:
 		" | quarantined_unrigged_npcs=", quarantined_npcs)
 	print("No asset approval flags are changed. Unrigged NPC candidates remain excluded.")
 	quit(1 if load_failures > 0 or rejected_player_rigs > 0 else 0)
+
+func _count_node_hierarchy_transform_tracks(animation: Animation) -> int:
+	var count := 0
+	for track_index in range(animation.get_track_count()):
+		var track_type := animation.track_get_type(track_index)
+		if track_type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		var track_path: NodePath = animation.track_get_path(track_index)
+		if track_path.get_name_count() > 0 and track_path.get_subname_count() == 0:
+			count += 1
+	return count
 
 func _dump_animation_mapping_diagnostics(animation: Animation, player_bone_names: Dictionary) -> void:
 	var player_names: Array = player_bone_names.keys()
