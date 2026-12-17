@@ -2961,7 +2961,9 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": true,
+      "retarget_reference_only": true
     },
     {
       "id": "kinemiq-action-dance",
@@ -2983,7 +2985,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-action-interact",
@@ -3005,7 +3011,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-action-pick-up-from-a-table",
@@ -3027,7 +3037,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-action-sit-down",
@@ -3049,7 +3063,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-action-stand-up-from-sitting",
@@ -3071,7 +3089,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-block-with-the-sword",
@@ -3093,7 +3115,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-death-fall-backwards",
@@ -3115,7 +3141,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-dodge-roll",
@@ -3137,7 +3167,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-hit-knockback",
@@ -3159,7 +3193,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-hit-to-the-chest",
@@ -3181,7 +3219,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-hit-to-the-head",
@@ -3203,7 +3245,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-idle-arms-folded-waiting",
@@ -3225,7 +3271,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-idle-crouching",
@@ -3247,7 +3297,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-idle-relaxed",
@@ -3269,7 +3323,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-idle-sitting",
@@ -3291,7 +3349,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-idle-talking",
@@ -3313,7 +3375,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-idle-with-a-sword",
@@ -3335,7 +3401,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-idle-zombie",
@@ -3357,7 +3427,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-jump-in-the-air",
@@ -3379,7 +3453,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-jump-landing",
@@ -3401,7 +3479,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-jump-take-off",
@@ -3423,7 +3505,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-move-climb-up-1-m",
@@ -3445,7 +3531,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-move-get-up-from-the-ground",
@@ -3467,7 +3557,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-punch-cross-right-2",
@@ -3489,7 +3583,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-punch-hook-right-2",
@@ -3511,7 +3609,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-punch-jab-left-2",
@@ -3533,7 +3635,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-run-jog-forwards",
@@ -3555,7 +3661,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-run-sprint",
@@ -3577,7 +3687,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-strike-zombie-scratch",
@@ -3599,7 +3713,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-sword-slash",
@@ -3621,7 +3739,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-walk-carrying",
@@ -3643,7 +3765,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-walk-crouched-forwards",
@@ -3665,7 +3791,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-walk-formal",
@@ -3687,7 +3817,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-walk-forwards",
@@ -3709,7 +3843,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "kinemiq-walk-zombie-forwards",
@@ -3731,7 +3869,11 @@
       "visual_reviewed": false,
       "game_ready": false,
       "rigged": true,
-      "skeleton_bones": 66
+      "skeleton_bones": 66,
+      "source_skeleton_present": false,
+      "target_rig_asset_id": "kinemiq-kinemiq-mannequin",
+      "retarget_ready": false,
+      "retarget_status": "pending_track_remap_bone_rest_and_runtime_pose_validation"
     },
     {
       "id": "charactercreator-base-body-anim",
