@@ -157,16 +157,25 @@ func _dump_animation_mapping_diagnostics(animation: Animation, player_bone_names
 
 func _count_matching_bone_tracks(animation: Animation, bone_names: Dictionary) -> int:
 	var driven_bones: Dictionary = {}
+	var normalized_bones: Dictionary = {}
+	for bone_name in bone_names.keys():
+		normalized_bones[String(bone_name).to_lower()] = String(bone_name)
 	for track_index in range(animation.get_track_count()):
 		var track_type := animation.track_get_type(track_index)
 		if track_type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
 			continue
 		var track_path: NodePath = animation.track_get_path(track_index)
-		if track_path.get_subname_count() == 0:
-			continue
-		var bone_name := String(track_path.get_subname(track_path.get_subname_count() - 1))
-		if bone_names.has(bone_name):
-			driven_bones[bone_name] = true
+		var bone_name := ""
+		# Imported GLTF clips commonly store bones as NodePath name components
+		# (for example Action_dance/.../pelvis), not subnames after a colon.
+		if track_path.get_name_count() > 0:
+			bone_name = String(track_path.get_name(track_path.get_name_count() - 1))
+		elif track_path.get_subname_count() > 0:
+			bone_name = String(track_path.get_subname(track_path.get_subname_count() - 1))
+		var normalized_name := bone_name.to_lower()
+		if normalized_bones.has(normalized_name):
+			var canonical_name: String = normalized_bones[normalized_name]
+			driven_bones[canonical_name] = true
 	return driven_bones.size()
 
 func _count_compatible_bone_tracks(animation: Animation, skeleton: Skeleton3D) -> int:
