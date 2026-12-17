@@ -52,6 +52,7 @@ jobs:
             mv "$output" "$source"
           done
       - name: Import all project resources
+        timeout-minutes: 15
         run: godot --headless --path . --editor --quit
       - name: Load and instantiate every GLB
         run: godot --headless --path . --script res://scripts/validate_production_asset_imports.gd
