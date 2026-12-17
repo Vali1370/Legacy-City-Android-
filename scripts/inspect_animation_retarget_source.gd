@@ -1,0 +1,140 @@
+extends SceneTree
+## Read-only diagnostic for one KinemIQ clip versus the player and reference mannequin.
+## Does not rewrite animation tracks or modify asset approval metadata.
+
+const PLAYER_SCENE := "res://assets/production/characters/charactercreator/base_body_anim.glb"
+const REFERENCE_SCENE := "res://assets/production/animations/kinemiq/KinemIQ_Mannequin.glb"
+const CLIP_SCENE := "res://assets/production/animations/kinemiq/Walk_forwards.glb"
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	var player_root := _load_scene(PLAYER_SCENE, "PLAYER")
+	var reference_root := _load_scene(REFERENCE_SCENE, "REFERENCE")
+	var clip_root := _load_scene(CLIP_SCENE, "CLIP")
+	if player_root == null or reference_root == null or clip_root == null:
+		quit(1)
+		return
+
+	var player_skeleton := _find_skeleton(player_root)
+	var reference_skeleton := _find_skeleton(reference_root)
+	var clip_player := _find_animation_player(clip_root)
+	if player_skeleton == null or reference_skeleton == null or clip_player == null:
+		push_error("RETARGET_DIAGNOSTIC_FAIL | missing target/reference skeleton or clip AnimationPlayer")
+		quit(1)
+		return
+
+	print("RETARGET_DIAGNOSTIC_BEGIN | read_only=true | clip=Walk_forwards")
+	_dump_skeleton("PLAYER", player_skeleton)
+	_dump_skeleton("REFERENCE", reference_skeleton)
+	_compare_skeletons(player_skeleton, reference_skeleton)
+	_dump_clip(clip_player, player_skeleton)
+	print("RETARGET_DIAGNOSTIC_END | no remapping performed | retarget_ready=false")
+	player_root.free()
+	reference_root.free()
+	clip_root.free()
+	quit(0)
+
+func _load_scene(path: String, label: String) -> Node:
+	var packed := ResourceLoader.load(path) as PackedScene
+	if packed == null:
+		push_error("RETARGET_DIAGNOSTIC_LOAD_FAIL | " + label + " | " + path)
+		return null
+	return packed.instantiate()
+
+func _find_skeleton(node: Node) -> Skeleton3D:
+	if node is Skeleton3D:
+		return node as Skeleton3D
+	for child in node.get_children():
+		var found := _find_skeleton(child)
+		if found != null:
+			return found
+	return null
+
+func _find_animation_player(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child in node.get_children():
+		var found := _find_animation_player(child)
+		if found != null:
+			return found
+	return null
+
+func _dump_skeleton(label: String, skeleton: Skeleton3D) -> void:
+	print("RETARGET_SKELETON | ", label, " | bones=", skeleton.get_bone_count())
+	for i in range(skeleton.get_bone_count()):
+		var rest := skeleton.get_bone_rest(i)
+		var parent_index := skeleton.get_bone_parent(i)
+		var parent_name := "<root>" if parent_index < 0 else String(skeleton.get_bone_name(parent_index))
+		print("RETARGET_BONE | ", label, " | ", String(skeleton.get_bone_name(i)),
+			" | parent=", parent_name,
+			" | pos=", _v3(rest.origin),
+			" | rot_deg=", _v3(rest.basis.get_euler() * (180.0 / PI)),
+			" | scale=", _v3(rest.basis.get_scale()))
+
+func _compare_skeletons(target: Skeleton3D, source: Skeleton3D) -> void:
+	var source_indices: Dictionary = {}
+	for i in range(source.get_bone_count()):
+		source_indices[String(source.get_bone_name(i)).to_lower()] = i
+	var shared := 0
+	var same_parent := 0
+	var rest_rotation_max := 0.0
+	var rest_position_max := 0.0
+	for i in range(target.get_bone_count()):
+		var name := String(target.get_bone_name(i))
+		var key := name.to_lower()
+		if not source_indices.has(key):
+			continue
+		shared += 1
+		var source_index: int = source_indices[key]
+		var target_parent := target.get_bone_parent(i)
+		var source_parent := source.get_bone_parent(source_index)
+		var target_parent_name := "" if target_parent < 0 else String(target.get_bone_name(target_parent)).to_lower()
+		var source_parent_name := "" if source_parent < 0 else String(source.get_bone_name(source_parent)).to_lower()
+		if target_parent_name == source_parent_name:
+			same_parent += 1
+		var target_rest := target.get_bone_rest(i)
+		var source_rest := source.get_bone_rest(source_index)
+		var angle := target_rest.basis.get_rotation_quaternion().angle_to(source_rest.basis.get_rotation_quaternion())
+		rest_rotation_max = maxf(rest_rotation_max, angle * 180.0 / PI)
+		rest_position_max = maxf(rest_position_max, target_rest.origin.distance_to(source_rest.origin))
+		print("RETARGET_SHARED_BONE | ", name,
+			" | same_parent=", target_parent_name == source_parent_name,
+			" | rest_rotation_delta_deg=", snappedf(angle * 180.0 / PI, 0.01),
+			" | rest_position_delta=", snappedf(target_rest.origin.distance_to(source_rest.origin), 0.0001))
+	print("RETARGET_SKELETON_COMPARE | shared_bones=", shared,
+		" | same_parent=", same_parent,
+		" | max_rest_rotation_delta_deg=", snappedf(rest_rotation_max, 0.01),
+		" | max_rest_position_delta=", snappedf(rest_position_max, 0.0001))
+
+func _dump_clip(player: AnimationPlayer, target: Skeleton3D) -> void:
+	var total := 0
+	for animation_name in player.get_animation_list():
+		var animation: Animation = player.get_animation(animation_name)
+		if animation == null:
+			continue
+		print("RETARGET_CLIP | name=", animation_name, " | duration=", animation.length,
+			" | loop_mode=", animation.loop_mode, " | tracks=", animation.get_track_count())
+		for track_index in range(animation.get_track_count()):
+			var track_type := animation.track_get_type(track_index)
+			if track_type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+				continue
+			total += 1
+			var path := animation.track_get_path(track_index)
+			var last_name := String(path.get_name(path.get_name_count() - 1)) if path.get_name_count() > 0 else ""
+			var bone_index := target.find_bone(StringName(last_name))
+			var key_count := animation.track_get_key_count(track_index)
+			var first_value = animation.track_get_key_value(track_index, 0) if key_count > 0 else null
+			var last_value = animation.track_get_key_value(track_index, key_count - 1) if key_count > 0 else null
+			if total <= 20:
+				print("RETARGET_TRACK | path=", str(path),
+					" | type=", track_type,
+					" | target_bone_index_by_leaf_name=", bone_index,
+					" | keys=", key_count,
+					" | first=", str(first_value),
+					" | last=", str(last_value))
+	print("RETARGET_CLIP_TRACK_SUMMARY | transform_tracks=", total)
+
+func _v3(value: Vector3) -> String:
+	return str(snappedf(value.x, 0.0001), ",", snappedf(value.y, 0.0001), ",", snappedf(value.z, 0.0001))
