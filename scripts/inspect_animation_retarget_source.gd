@@ -108,8 +108,17 @@ func _compare_skeletons(target: Skeleton3D, source: Skeleton3D) -> void:
 		" | max_rest_rotation_delta_deg=", snappedf(rest_rotation_max, 0.01),
 		" | max_rest_position_delta=", snappedf(rest_position_max, 0.0001))
 
+func _find_bone_case_insensitive(skeleton: Skeleton3D, requested_name: String) -> int:
+	var wanted := requested_name.to_lower()
+	for bone_index in range(skeleton.get_bone_count()):
+		if String(skeleton.get_bone_name(bone_index)).to_lower() == wanted:
+			return bone_index
+	return -1
+
 func _dump_clip(player: AnimationPlayer, target: Skeleton3D) -> void:
 	var total := 0
+	var resolved_tracks := 0
+	var unresolved_names: Dictionary = {}
 	for animation_name in player.get_animation_list():
 		var animation: Animation = player.get_animation(animation_name)
 		if animation == null:
@@ -123,7 +132,11 @@ func _dump_clip(player: AnimationPlayer, target: Skeleton3D) -> void:
 			total += 1
 			var path := animation.track_get_path(track_index)
 			var last_name := String(path.get_name(path.get_name_count() - 1)) if path.get_name_count() > 0 else ""
-			var bone_index := target.find_bone(StringName(last_name))
+			var bone_index := _find_bone_case_insensitive(target, last_name)
+			if bone_index >= 0:
+				resolved_tracks += 1
+			else:
+				unresolved_names[last_name] = true
 			var key_count := animation.track_get_key_count(track_index)
 			var first_value = animation.track_get_key_value(track_index, 0) if key_count > 0 else null
 			var last_value = animation.track_get_key_value(track_index, key_count - 1) if key_count > 0 else null
@@ -134,7 +147,13 @@ func _dump_clip(player: AnimationPlayer, target: Skeleton3D) -> void:
 					" | keys=", key_count,
 					" | first=", str(first_value),
 					" | last=", str(last_value))
-	print("RETARGET_CLIP_TRACK_SUMMARY | transform_tracks=", total)
+	var unresolved_list: PackedStringArray = []
+	for unresolved_name in unresolved_names.keys():
+		unresolved_list.append(String(unresolved_name))
+	unresolved_list.sort()
+	print("RETARGET_CLIP_TRACK_SUMMARY | transform_tracks=", total,
+		" | case_insensitive_resolved_tracks=", resolved_tracks,
+		" | unresolved_leaf_names=", ",".join(unresolved_list))
 
 func _v3(value: Vector3) -> String:
 	return str(snappedf(value.x, 0.0001), ",", snappedf(value.y, 0.0001), ",", snappedf(value.z, 0.0001))
