@@ -11,6 +11,7 @@ on:
       - "scripts/pbr_material_library.gd"
       - "scripts/validate_pbr_materials.gd"
       - "scripts/audit_rig_animation_compatibility.gd"
+      - "scripts/inspect_animation_retarget_source.gd"
       - "scripts/rig_runtime_smoke_test.gd"
       - "scripts/humanoid_visual.gd"
       - "scenes/humanoid_visual.tscn"
