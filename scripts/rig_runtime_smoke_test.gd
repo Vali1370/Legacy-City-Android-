@@ -58,12 +58,17 @@ func _run() -> void:
 			player_root.queue_free()
 			quit(1)
 			return
+		# Verify selection and a small deterministic advance. Waiting for two rendered
+		# frames can falsely fail when a short non-looping clip naturally completes.
 		animation_player.play(clip_name, 0.0)
-		animation_player.seek(minf(0.12, animation.length), true)
-		await process_frame
-		await process_frame
-		if not animation_player.is_playing() or animation_player.current_animation != clip_name:
-			push_error("RIG_RUNTIME_FAIL | AnimationPlayer did not keep clip active: " + clip_name)
+		if animation_player.current_animation != clip_name:
+			push_error("RIG_RUNTIME_FAIL | AnimationPlayer did not select clip: " + clip_name)
+			player_root.queue_free()
+			quit(1)
+			return
+		animation_player.advance(minf(0.05, animation.length * 0.25))
+		if animation_player.current_animation != clip_name:
+			push_error("RIG_RUNTIME_FAIL | AnimationPlayer lost selected clip while advancing: " + clip_name)
 			player_root.queue_free()
 			quit(1)
 			return
