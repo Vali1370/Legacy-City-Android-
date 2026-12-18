@@ -29,6 +29,8 @@ func _run() -> void:
 	_dump_skeleton("PLAYER", player_skeleton)
 	_dump_skeleton("REFERENCE", reference_skeleton)
 	_compare_skeletons(player_skeleton, reference_skeleton)
+	_dump_humanoid_profile_candidates("PLAYER", player_skeleton)
+	_dump_humanoid_profile_candidates("REFERENCE", reference_skeleton)
 	_dump_clip(clip_player, player_skeleton)
 	print("RETARGET_DIAGNOSTIC_END | no remapping performed | retarget_ready=false")
 	player_root.free()
@@ -107,6 +109,58 @@ func _compare_skeletons(target: Skeleton3D, source: Skeleton3D) -> void:
 		" | same_parent=", same_parent,
 		" | max_rest_rotation_delta_deg=", snappedf(rest_rotation_max, 0.01),
 		" | max_rest_position_delta=", snappedf(rest_position_max, 0.0001))
+
+
+## Read-only candidate map against Godot's canonical humanoid profile.
+## This intentionally does not create import settings or modify either skeleton.
+func _dump_humanoid_profile_candidates(label: String, skeleton: Skeleton3D) -> void:
+	var profile := SkeletonProfileHumanoid.new()
+	var aliases := {
+		"hips": "pelvis",
+		"spine": "spine_01",
+		"chest": "spine_03",
+		"leftshoulder": "clavicle_l",
+		"rightshoulder": "clavicle_r",
+		"leftupperarm": "upperarm_l",
+		"rightupperarm": "upperarm_r",
+		"leftlowerarm": "lowerarm_l",
+		"rightlowerarm": "lowerarm_r",
+		"lefthand": "hand_l",
+		"righthand": "hand_r",
+		"leftupperleg": "thigh_l",
+		"rightupperleg": "thigh_r",
+		"leftlowerleg": "calf_l",
+		"rightlowerleg": "calf_r",
+		"leftfoot": "foot_l",
+		"rightfoot": "foot_r",
+		"lefttoes": "ball_l",
+		"righttoes": "ball_r"
+	}
+	var mapped := 0
+	var missing: PackedStringArray = []
+	var used_target_names: Dictionary = {}
+	for profile_index in range(profile.get_bone_size()):
+		var profile_name := String(profile.get_bone_name(profile_index))
+		var key := profile_name.to_lower().replace("_", "").replace(" ", "")
+		var candidate := profile_name
+		if aliases.has(key):
+			candidate = str(aliases[key])
+		var bone_index := _find_bone_case_insensitive(skeleton, candidate)
+		if bone_index < 0:
+			missing.append(profile_name)
+			continue
+		if used_target_names.has(String(skeleton.get_bone_name(bone_index))):
+			print("RETARGET_PROFILE_DUPLICATE | ", label, " | profile_bone=", profile_name, " | target=", candidate)
+			continue
+		used_target_names[String(skeleton.get_bone_name(bone_index))] = true
+		mapped += 1
+		print("RETARGET_PROFILE_CANDIDATE | ", label, " | profile_bone=", profile_name,
+			" | skeleton_bone=", String(skeleton.get_bone_name(bone_index)),
+			" | target_index=", bone_index)
+	missing.sort()
+	print("RETARGET_PROFILE_SUMMARY | ", label, " | profile_bones=", profile.get_bone_size(),
+		" | unique_candidates=", mapped, " | unmapped_profile_bones=", ",".join(missing),
+		" | applied=false | import_retarget_ready=false")
 
 func _find_bone_case_insensitive(skeleton: Skeleton3D, requested_name: String) -> int:
 	var wanted := requested_name.to_lower()
