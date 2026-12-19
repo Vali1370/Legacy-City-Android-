@@ -138,6 +138,7 @@ func _dump_humanoid_profile_candidates(label: String, skeleton: Skeleton3D) -> v
 	}
 	var mapped := 0
 	var missing: PackedStringArray = []
+	var missing_required: PackedStringArray = []
 	var used_target_names: Dictionary = {}
 	for profile_index in range(profile.get_bone_size()):
 		var profile_name := String(profile.get_bone_name(profile_index))
@@ -148,6 +149,8 @@ func _dump_humanoid_profile_candidates(label: String, skeleton: Skeleton3D) -> v
 		var bone_index := _find_bone_case_insensitive(skeleton, candidate)
 		if bone_index < 0:
 			missing.append(profile_name)
+			if profile.is_required(profile_index):
+				missing_required.append(profile_name)
 			continue
 		if used_target_names.has(String(skeleton.get_bone_name(bone_index))):
 			print("RETARGET_PROFILE_DUPLICATE | ", label, " | profile_bone=", profile_name, " | target=", candidate)
@@ -158,8 +161,10 @@ func _dump_humanoid_profile_candidates(label: String, skeleton: Skeleton3D) -> v
 			" | skeleton_bone=", String(skeleton.get_bone_name(bone_index)),
 			" | target_index=", bone_index)
 	missing.sort()
+	missing_required.sort()
 	print("RETARGET_PROFILE_SUMMARY | ", label, " | profile_bones=", profile.get_bone_size(),
 		" | unique_candidates=", mapped, " | unmapped_profile_bones=", ",".join(missing),
+		" | required_bones_missing=", ",".join(missing_required),
 		" | applied=false | import_retarget_ready=false")
 
 func _find_bone_case_insensitive(skeleton: Skeleton3D, requested_name: String) -> int:
