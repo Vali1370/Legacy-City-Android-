@@ -24,19 +24,19 @@ func _build_stage() -> void:
 	env.background_color = Color(0.055, 0.075, 0.10)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.72, 0.76, 0.82)
-	env.ambient_light_energy = 0.85
+	env.ambient_light_energy = 0.68
 	world_env.environment = env
 	add_child(world_env)
 
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-35.0, -25.0, 0.0)
-	key.light_energy = 2.0
+	key.light_energy = 1.45
 	key.shadow_enabled = true
 	add_child(key)
 
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-15.0, 145.0, 0.0)
-	fill.light_energy = 0.65
+	fill.light_energy = 0.8
 	add_child(fill)
 
 	var floor_mesh := PlaneMesh.new()
@@ -51,9 +51,9 @@ func _build_stage() -> void:
 	add_child(floor)
 
 	var camera := Camera3D.new()
-	camera.position = Vector3(0.0, 1.65, 7.8)
-	camera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
-	camera.fov = 48.0
+	camera.position = Vector3(0.0, 1.55, 5.8)
+	camera.look_at(Vector3(0.0, 1.05, 0.0), Vector3.UP)
+	camera.fov = 43.0
 	camera.current = true
 	add_child(camera)
 
