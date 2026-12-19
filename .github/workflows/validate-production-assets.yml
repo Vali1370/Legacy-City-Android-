@@ -9,7 +9,8 @@ on:
       - "scripts/production_asset_gallery.gd"
       - "scripts/world.gd"
       - "scripts/pbr_material_library.gd"
-      - "scripts/validate_pbr_materials.gd"\n      - "scripts/prune_redundant_pbr_maps.py"
+      - "scripts/validate_pbr_materials.gd"
+      - "scripts/prune_redundant_pbr_maps.py"
       - "scripts/audit_rig_animation_compatibility.gd"
       - "scripts/inspect_animation_retarget_source.gd"
       - "scripts/rig_runtime_smoke_test.gd"
@@ -54,6 +55,8 @@ jobs:
             gltf-transform dequantize "$source" "$output"
             mv "$output" "$source"
           done
+      - name: Prune redundant PBR maps in temporary CI checkout
+        run: python3 scripts/prune_redundant_pbr_maps.py
       - name: Import all project resources
         timeout-minutes: 15
         run: godot --headless --path . --editor --quit
