@@ -9,7 +9,7 @@ on:
       - "scripts/production_asset_gallery.gd"
       - "scripts/world.gd"
       - "scripts/pbr_material_library.gd"
-      - "scripts/validate_pbr_materials.gd"
+      - "scripts/validate_pbr_materials.gd"\n      - "scripts/prune_redundant_pbr_maps.py"
       - "scripts/audit_rig_animation_compatibility.gd"
       - "scripts/inspect_animation_retarget_source.gd"
       - "scripts/rig_runtime_smoke_test.gd"
