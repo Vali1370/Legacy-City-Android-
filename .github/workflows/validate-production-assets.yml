@@ -17,6 +17,7 @@ on:
       - "scripts/retarget_visual_review.gd"
       - "scenes/retarget_visual_review.tscn"
       - "scripts/character_parts_visual_review.gd"
+      - "scripts/audit_character_part_skinning.gd"
       - "scenes/character_parts_visual_review.tscn"
       - "scripts/humanoid_visual.gd"
       - "scenes/humanoid_visual.tscn"
@@ -64,6 +65,8 @@ jobs:
         run: godot --headless --path . --editor --quit
       - name: Load and instantiate every GLB
         run: godot --headless --path . --script res://scripts/validate_production_asset_imports.gd
+      - name: Audit clothing and hair skin bindings (read-only)
+        run: godot --headless --path . --script res://scripts/audit_character_part_skinning.gd
       - name: Validate city PBR material loading and world script parsing
         run: godot --headless --path . --script res://scripts/validate_pbr_materials.gd
       - name: Inspect KinemIQ walk clip against player and reference rest poses (read-only)
