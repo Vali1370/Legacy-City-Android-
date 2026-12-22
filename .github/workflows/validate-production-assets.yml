@@ -111,5 +111,6 @@ jobs:
             artifacts/retarget_visual_review.png
             artifacts/character_parts_review.png
             artifacts/character_assembled_review.png
+            artifacts/character_animation_*.png
           if-no-files-found: warn
           retention-days: 14
