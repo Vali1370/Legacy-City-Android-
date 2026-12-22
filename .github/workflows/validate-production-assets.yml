@@ -17,6 +17,7 @@ on:
       - "scripts/retarget_visual_review.gd"
       - "scenes/retarget_visual_review.tscn"
       - "scripts/character_parts_visual_review.gd"
+      - "scripts/character_assembled_visual_review.gd"
       - "scripts/audit_character_part_skinning.gd"
       - "scenes/character_parts_visual_review.tscn"
       - "scripts/humanoid_visual.gd"
@@ -87,6 +88,11 @@ jobs:
         run: |
           set -euo pipefail
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe godot --path . --rendering-method gl_compatibility --resolution 1280x720 res://scenes/character_parts_visual_review.tscn
+      - name: Render assembled player with clothing and hair for visual review
+        shell: bash
+        run: |
+          set -euo pipefail
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe godot --path . --rendering-method gl_compatibility --resolution 1280x720 res://scenes/character_parts_visual_review.tscn
       - name: Upload visual review captures
         if: always()
         uses: actions/upload-artifact@v4
@@ -95,5 +101,6 @@ jobs:
           path: |
             artifacts/retarget_visual_review.png
             artifacts/character_parts_review.png
+            artifacts/character_assembled_review.png
           if-no-files-found: warn
           retention-days: 14
