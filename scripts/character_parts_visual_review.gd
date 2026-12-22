@@ -133,8 +133,8 @@ func _build_stage() -> void:
 	floor.position.y = -0.05
 	add_child(floor)
 	var camera := Camera3D.new()
-	camera.position = Vector3(3.2, 2.4, 5.8)
-	camera.fov = 42.0
+	camera.position = Vector3(2.45, 2.05, 4.15)
+	camera.fov = 40.0
 	camera.current = true
 	add_child(camera)
 	camera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
