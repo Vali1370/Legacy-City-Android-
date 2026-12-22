@@ -87,7 +87,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe godot --path . --rendering-method gl_compatibility --resolution 1280x720 res://scenes/character_parts_visual_review.tscn
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe godot --path . --rendering-method gl_compatibility --resolution 1280x720 res://scenes/character_parts_source_visual_review.tscn
       - name: Render assembled player with clothing and hair for visual review
         shell: bash
         run: |
