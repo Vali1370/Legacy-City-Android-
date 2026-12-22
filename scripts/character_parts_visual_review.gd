@@ -98,6 +98,11 @@ func _test_attached_clothing_animation(body_root: Node3D, skeleton: Skeleton3D, 
 		if not is_instance_valid(mesh) or mesh.get_node_or_null(mesh.skeleton) != skeleton:
 			push_error("CHARACTER_ANIMATION_FAIL | attached mesh lost target skeleton: " + str(mesh.name))
 			return false
+	animation_player.play("idle", 0.0)
+	animation_player.advance(0.05)
+	var baseline_poses: Array[Transform3D] = []
+	for i in range(skeleton.get_bone_count()):
+		baseline_poses.append(skeleton.get_bone_global_pose(i))
 	var required := ["idle", "walk", "run", "jump", "fall", "land"]
 	for clip_name in required:
 		if not animation_player.has_animation(clip_name):
@@ -112,10 +117,10 @@ func _test_attached_clothing_animation(body_root: Node3D, skeleton: Skeleton3D, 
 		var moved_bones := 0
 		for i in range(skeleton.get_bone_count()):
 			var pose := skeleton.get_bone_global_pose(i)
-			if pose.origin.length() > 0.0001 or not pose.basis.is_equal_approx(Basis.IDENTITY):
+			if not pose.is_equal_approx(baseline_poses[i]):
 				moved_bones += 1
-		if moved_bones == 0:
-			push_error("CHARACTER_ANIMATION_FAIL | no evaluated bone pose for " + clip_name)
+		if clip_name != "idle" and moved_bones == 0:
+			push_error("CHARACTER_ANIMATION_FAIL | no bone motion detected for " + clip_name)
 			return false
 		print("CHARACTER_CLOTHING_ANIMATION_OK | ", clip_name, " | evaluated_bones=", moved_bones, " | attached_meshes=", meshes.size())
 	animation_player.play("idle", 0.0)
