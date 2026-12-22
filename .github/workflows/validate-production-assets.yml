@@ -35,7 +35,7 @@ jobs:
   import-check:
     name: Import and load every acquired GLB (no APK export)
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       GODOT_VERSION: "4.4.1"
     steps:
@@ -61,8 +61,15 @@ jobs:
           done
       - name: Prune redundant PBR maps in temporary CI checkout
         run: python3 scripts/prune_redundant_pbr_maps.py
+      - name: Restore Godot import cache
+        uses: actions/cache@v4
+        with:
+          path: .godot/imported
+          key: godot-import-${{ runner.os }}-${{ env.GODOT_VERSION }}-${{ hashFiles('assets/production/**/*.glb', 'assets/production/pbr/**/*') }}
+          restore-keys: |
+            godot-import-${{ runner.os }}-${{ env.GODOT_VERSION }}-
       - name: Import all project resources
-        timeout-minutes: 15
+        timeout-minutes: 30
         run: godot --headless --path . --editor --quit
       - name: Load and instantiate every GLB
         run: godot --headless --path . --script res://scripts/validate_production_asset_imports.gd
