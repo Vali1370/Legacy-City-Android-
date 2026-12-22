@@ -72,10 +72,10 @@ func _build_stage() -> void:
 	add_child(floor)
 	var camera := Camera3D.new()
 	camera.position = Vector3(0.0, 2.1, 10.8)
-	camera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
 	camera.fov = 48.0
 	camera.current = true
 	add_child(camera)
+	camera.look_at(Vector3(0.0, 1.0, 0.0), Vector3.UP)
 
 func _capture() -> void:
 	await get_tree().process_frame
