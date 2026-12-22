@@ -52,10 +52,10 @@ func _build_stage() -> void:
 
 	var camera := Camera3D.new()
 	camera.position = Vector3(0.0, 1.55, 5.8)
-	camera.look_at(Vector3(0.0, 1.05, 0.0), Vector3.UP)
 	camera.fov = 43.0
 	camera.current = true
 	add_child(camera)
+	camera.look_at(Vector3(0.0, 1.05, 0.0), Vector3.UP)
 
 func _add_model(path: String, position: Vector3, title: String) -> Node3D:
 	var packed := load(path) as PackedScene
