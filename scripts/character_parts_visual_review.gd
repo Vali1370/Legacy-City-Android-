@@ -73,10 +73,10 @@ func _ready() -> void:
 		print("CHARACTER_ASSEMBLED_PART | ", part.key, " | meshes_attached=", attached, " | target_skeleton_bones=", body_skeleton.get_bone_count())
 		part_root.queue_free()
 	body_root.position = Vector3.ZERO
-	if not _test_attached_clothing_animation(body_root, body_skeleton, attached_meshes):
+	_build_stage()
+	if not await _test_attached_clothing_animation(body_root, body_skeleton, attached_meshes):
 		get_tree().quit(1)
 		return
-	_build_stage()
 	_capture()
 
 
@@ -123,9 +123,28 @@ func _test_attached_clothing_animation(body_root: Node3D, skeleton: Skeleton3D, 
 			push_error("CHARACTER_ANIMATION_FAIL | no bone motion detected for " + clip_name)
 			return false
 		print("CHARACTER_CLOTHING_ANIMATION_OK | ", clip_name, " | evaluated_bones=", moved_bones, " | attached_meshes=", meshes.size())
+		if clip_name != "idle" and not await _capture_animation_pose(clip_name):
+			return false
 	animation_player.play("idle", 0.0)
 	animation_player.advance(0.05)
 	print("CHARACTER_CLOTHING_ANIMATION_TEST_PASSED | all attached meshes retain player skeleton")
+	return true
+
+func _capture_animation_pose(clip_name: String) -> bool:
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	if image == null or image.is_empty():
+		push_error("CHARACTER_ANIMATION_CAPTURE_FAIL | empty frame for " + clip_name)
+		return false
+	var output_path := "res://artifacts/character_animation_" + clip_name + ".png"
+	var absolute_path := ProjectSettings.globalize_path(output_path)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://artifacts"))
+	var error := image.save_png(absolute_path)
+	if error != OK:
+		push_error("CHARACTER_ANIMATION_CAPTURE_FAIL | " + clip_name + " | error=" + str(error))
+		return false
+	print("CHARACTER_ANIMATION_CAPTURED | ", output_path)
 	return true
 
 func _find_skeleton(node: Node) -> Skeleton3D:
