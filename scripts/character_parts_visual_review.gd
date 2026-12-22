@@ -29,6 +29,7 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	var body_names := _bone_name_set(body_skeleton)
+	var attached_meshes: Array[MeshInstance3D] = []
 	for part in PARTS:
 		var packed := load(str(part.path)) as PackedScene
 		if packed == null:
@@ -63,6 +64,7 @@ func _ready() -> void:
 				return
 			mesh.reparent(body_root, true)
 			mesh.skeleton = mesh.get_path_to(body_skeleton)
+			attached_meshes.append(mesh)
 			attached += 1
 		if attached == 0:
 			push_error("CHARACTER_ASSEMBLY_FAIL | no skinned mesh attached " + str(part.key))
@@ -71,8 +73,55 @@ func _ready() -> void:
 		print("CHARACTER_ASSEMBLED_PART | ", part.key, " | meshes_attached=", attached, " | target_skeleton_bones=", body_skeleton.get_bone_count())
 		part_root.queue_free()
 	body_root.position = Vector3.ZERO
+	if not _test_attached_clothing_animation(body_root, body_skeleton, attached_meshes):
+		get_tree().quit(1)
+		return
 	_build_stage()
 	_capture()
+
+
+func _find_animation_player(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child in node.get_children():
+		var found := _find_animation_player(child)
+		if found != null:
+			return found
+	return null
+
+func _test_attached_clothing_animation(body_root: Node3D, skeleton: Skeleton3D, meshes: Array[MeshInstance3D]) -> bool:
+	var animation_player := _find_animation_player(body_root)
+	if animation_player == null:
+		push_error("CHARACTER_ANIMATION_FAIL | body AnimationPlayer missing")
+		return false
+	for mesh in meshes:
+		if not is_instance_valid(mesh) or mesh.get_node_or_null(mesh.skeleton) != skeleton:
+			push_error("CHARACTER_ANIMATION_FAIL | attached mesh lost target skeleton: " + str(mesh.name))
+			return false
+	var required := ["idle", "walk", "run", "jump", "fall", "land"]
+	for clip_name in required:
+		if not animation_player.has_animation(clip_name):
+			push_error("CHARACTER_ANIMATION_FAIL | missing clip " + clip_name)
+			return false
+		var animation: Animation = animation_player.get_animation(clip_name)
+		if animation == null or animation.length <= 0.0:
+			push_error("CHARACTER_ANIMATION_FAIL | invalid clip " + clip_name)
+			return false
+		animation_player.play(clip_name, 0.0)
+		animation_player.advance(minf(0.18, animation.length * 0.35))
+		var moved_bones := 0
+		for i in range(skeleton.get_bone_count()):
+			var pose := skeleton.get_bone_global_pose(i)
+			if pose.origin.length() > 0.0001 or not pose.basis.is_equal_approx(Basis.IDENTITY):
+				moved_bones += 1
+		if moved_bones == 0:
+			push_error("CHARACTER_ANIMATION_FAIL | no evaluated bone pose for " + clip_name)
+			return false
+		print("CHARACTER_CLOTHING_ANIMATION_OK | ", clip_name, " | evaluated_bones=", moved_bones, " | attached_meshes=", meshes.size())
+	animation_player.play("idle", 0.0)
+	animation_player.advance(0.05)
+	print("CHARACTER_CLOTHING_ANIMATION_TEST_PASSED | all attached meshes retain player skeleton")
+	return true
 
 func _find_skeleton(node: Node) -> Skeleton3D:
 	if node is Skeleton3D:
