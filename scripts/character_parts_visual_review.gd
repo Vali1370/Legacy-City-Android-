@@ -123,14 +123,16 @@ func _test_attached_clothing_animation(body_root: Node3D, skeleton: Skeleton3D, 
 			push_error("CHARACTER_ANIMATION_FAIL | no bone motion detected for " + clip_name)
 			return false
 		print("CHARACTER_CLOTHING_ANIMATION_OK | ", clip_name, " | evaluated_bones=", moved_bones, " | attached_meshes=", meshes.size())
-		if clip_name != "idle" and not await _capture_animation_pose(clip_name):
+		if clip_name != "idle" and not await _capture_animation_pose(animation_player, clip_name, animation.length * 0.65):
 			return false
 	animation_player.play("idle", 0.0)
 	animation_player.advance(0.05)
 	print("CHARACTER_CLOTHING_ANIMATION_TEST_PASSED | all attached meshes retain player skeleton")
 	return true
 
-func _capture_animation_pose(clip_name: String) -> bool:
+func _capture_animation_pose(animation_player: AnimationPlayer, clip_name: String, sample_time: float) -> bool:
+	animation_player.play(clip_name, 0.0)
+	animation_player.advance(clampf(sample_time, 0.0, animation_player.get_animation(clip_name).length - 0.01))
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
